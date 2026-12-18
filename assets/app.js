@@ -269,13 +269,13 @@ function renderHome() {
 
 function startCanvas(canvas) {
   const ctx = canvas.getContext('2d');
-  const N = 90;
+  const N = 150;
   const nodes = Array.from({ length: N }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    // base drift as canvas fraction per frame (same scale as #g6q3zd demo)
-    bvx: (Math.random() - .5) * .0024,
-    bvy: (Math.random() - .5) * .0024,
+    // base drift as canvas fraction per frame (half speed, #g6q3zd scale)
+    bvx: (Math.random() - .5) * .0012,
+    bvy: (Math.random() - .5) * .0012,
     vx: 0, vy: 0,
     r: 1.1 + Math.random() * 1.4,
   }));
