@@ -46,6 +46,8 @@ body {
   position: sticky; top: 76px; align-self: start;
   display: flex; flex-direction: column; gap: 4px;
 }
+body.home #sidebar { display: none; }
+body.home .layout { grid-template-columns: 1fr; }
 .cat-btn {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   padding: 8px 12px;

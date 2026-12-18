@@ -272,18 +272,21 @@ function renderHome() {
   pageCleanup = startCanvas(canvas);
 }
 
-/* ---------- poster background: particle field with soft mouse attraction ---------- */
+/* ---------- poster background: ambient particle field, soft cursor attraction ---------- */
 
 function startCanvas(canvas) {
   const ctx = canvas.getContext('2d');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const N = 70;
+  const N = 80;
   const nodes = Array.from({ length: N }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    vx: (Math.random() - .5) * .0005,
-    vy: (Math.random() - .5) * .0005,
-    r: 1.2 + Math.random() * 1.3,
+    hx: Math.random(),                       // anchor position (canvas fraction)
+    hy: Math.random(),
+    wa: 5 + Math.random() * 12,              // idle wobble amplitude (px)
+    ws: .00022 + Math.random() * .00035,     // idle wobble speed
+    wp: Math.random() * Math.PI * 2,         // idle wobble phase
+    offx: 0, offy: 0,                        // cursor displacement (px)
+    ovx: 0, ovy: 0,
+    r: 1.1 + Math.random() * 1.4,
   }));
   const mouse = { x: -1e4, y: -1e4, active: false };
   const pulses = [];
@@ -300,7 +303,7 @@ function startCanvas(canvas) {
     mouse.x = e.clientX - rect.left;
     mouse.y = e.clientY - rect.top;
     mouse.active = true;
-    if (reduce) { step(); draw(); }
+    if (reduce) draw(0);
   }
   function onLeave() {
     mouse.active = false;
@@ -309,76 +312,85 @@ function startCanvas(canvas) {
   }
   function onDown(e) {
     const rect = canvas.getBoundingClientRect();
-    pulses.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 4, a: .45 });
-    if (reduce) { step(); draw(); }
+    pulses.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 4, a: .4 });
+    if (reduce) draw(0);
+  }
+
+  function pos(n, t) {
+    return {
+      x: n.hx * W + Math.cos(t * n.ws + n.wp) * n.wa + n.offx,
+      y: n.hy * H + Math.sin(t * n.ws * 1.31 + n.wp * 2) * n.wa + n.offy,
+    };
   }
 
   function step() {
     for (const n of nodes) {
-      // soft attraction to cursor (no scattering)
+      const bx = n.hx * W + n.offx;
+      const by = n.hy * H + n.offy;
+      let ax = 0, ay = 0;
+      // gentle attraction to cursor, falls off with distance
       if (mouse.active) {
-        const dx = mouse.x - n.x * W;
-        const dy = mouse.y - n.y * H;
+        const dx = mouse.x - bx;
+        const dy = mouse.y - by;
         const d = Math.hypot(dx, dy);
         if (d < 240 && d > 1) {
-          n.vx += (dx / d) * .000035;
-          n.vy += (dy / d) * .000035;
+          const f = 1 - d / 240;
+          ax += (dx / d) * f * .35;
+          ay += (dy / d) * f * .35;
         }
       }
-      n.vx *= .994;
-      n.vy *= .994;
-      const sp = Math.hypot(n.vx, n.vy);
-      const max = .0008;
-      if (sp > max) { n.vx = (n.vx / sp) * max; n.vy = (n.vy / sp) * max; }
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0) n.x += 1; else if (n.x > 1) n.x -= 1;
-      if (n.y < 0) n.y += 1; else if (n.y > 1) n.y -= 1;
+      // spring back toward the anchor — particles always return home
+      ax -= n.offx * .015;
+      ay -= n.offy * .015;
+      n.ovx = (n.ovx + ax) * .9;
+      n.ovy = (n.ovy + ay) * .9;
+      n.offx += n.ovx;
+      n.offy += n.ovy;
+      const l = Math.hypot(n.offx, n.offy);
+      if (l > 70) { n.offx = (n.offx / l) * 70; n.offy = (n.offy / l) * 70; }
     }
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i];
-      p.r += 7;
-      p.a *= .93;
+      p.r += 6;
+      p.a *= .94;
       if (p.a < .02) pulses.splice(i, 1);
     }
   }
 
-  function draw() {
+  function draw(t) {
     ctx.clearRect(0, 0, W, H);
+    const pts = nodes.map((n) => pos(n, t));
 
     // node-to-node links
     ctx.lineWidth = 1;
     for (let i = 0; i < N; i++) {
       for (let j = i + 1; j < N; j++) {
-        const ax = nodes[i].x * W, ay = nodes[i].y * H;
-        const bx = nodes[j].x * W, by = nodes[j].y * H;
-        const d = Math.hypot(ax - bx, ay - by);
+        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
         if (d < 110) {
           ctx.strokeStyle = '#ffd166';
-          ctx.globalAlpha = (1 - d / 110) * .22;
+          ctx.globalAlpha = (1 - d / 110) * .2;
           ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          ctx.lineTo(bx, by);
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
           ctx.stroke();
         }
       }
     }
 
-    // cursor links (cyan field)
+    // soft field around the cursor
     if (mouse.active) {
-      for (const n of nodes) {
-        const x = n.x * W, y = n.y * H;
-        const d = Math.hypot(x - mouse.x, y - mouse.y);
-        if (d < 200) {
+      for (let i = 0; i < N; i++) {
+        const d = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
+        if (d < 190) {
           ctx.strokeStyle = '#7dd3fc';
-          ctx.globalAlpha = (1 - d / 200) * .5;
+          ctx.globalAlpha = (1 - d / 190) * .4;
           ctx.beginPath();
-          ctx.moveTo(x, y);
+          ctx.moveTo(pts[i].x, pts[i].y);
           ctx.lineTo(mouse.x, mouse.y);
           ctx.stroke();
         }
       }
-      ctx.globalAlpha = .35;
+      ctx.globalAlpha = .5;
       ctx.fillStyle = '#7dd3fc';
       ctx.beginPath();
       ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);
@@ -386,11 +398,11 @@ function startCanvas(canvas) {
     }
 
     // nodes
-    ctx.globalAlpha = .9;
+    ctx.globalAlpha = .85;
     ctx.fillStyle = '#ffd166';
-    for (const n of nodes) {
+    for (const p of pts) {
       ctx.beginPath();
-      ctx.arc(n.x * W, n.y * H, n.r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -406,9 +418,9 @@ function startCanvas(canvas) {
     ctx.globalAlpha = 1;
   }
 
-  function frame() {
+  function frame(now) {
     step();
-    draw();
+    draw(now);
     raf = requestAnimationFrame(frame);
   }
 
@@ -419,9 +431,9 @@ function startCanvas(canvas) {
   canvas.addEventListener('pointerdown', onDown);
 
   if (reduce) {
-    draw();
+    draw(0);
   } else {
-    frame();
+    raf = requestAnimationFrame(frame);
   }
 
   return () => {
@@ -438,6 +450,7 @@ function startCanvas(canvas) {
 
 function render() {
   const page = parseHash();
+  document.body.classList.toggle('home', page === 'home');
   if (pageCleanup) {
     try { pageCleanup(); } catch {}
     pageCleanup = null;
