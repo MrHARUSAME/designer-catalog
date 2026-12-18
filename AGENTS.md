@@ -93,7 +93,15 @@ Do not revisit these without an explicit user request:
   later candidate); README English version = later candidate. Expansion:
   propose the per-category candidate list to the user for approval, then add
   entries via the canonical flow. Both ship as v1.1.0.
-- Deferred improvements (minor, from the v1.0.0 review; non-blocking): guard
-  `build()` after the package.json rewrite in release.js; re-print the notes
-  when `gh release create` fails; Russian plural agreement in «N эффектов» for
-  N=1.
+- Deferred improvements (minor, from the v1.0.0 final review; non-blocking —
+  batch into the v1.1.0 cycle): guard `build()` after the package.json rewrite
+  in release.js (try/catch + friendly message); re-print the notes when
+  `gh release create` fails; Russian plural agreement in «N эффектов» for
+  N=1; append «run `npm run build` first (catalog.json is stale)» to the
+  computeChangelog unknown-slug guard. Also parked — do not touch without
+  coordinated plan+test edits: rename onto a `_`-prefixed name vanishes from
+  the changelog; empty diff proceeds to a release; README row backticks;
+  test-file trailing newlines (plan-pinned strings / pre-existing style).
+- Standing action for the next release: the incremental (prevTag-based)
+  release path has only unit coverage — run `node release.js --dry-run` and
+  eyeball the notes before the first real post-v1.0.0 release.
