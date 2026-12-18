@@ -317,10 +317,10 @@ function startCanvas(canvas) {
             n.vx -= (dx / d) * .8 * f;
             n.vy -= (dy / d) * .8 * f;
           } else {
-            // outer zone: very soft lean toward the cursor
-            const f = (1 - d / 260) * .06;
-            n.vx += ((dx / d) * .6 - n.vx) * f;
-            n.vy += ((dy / d) * .6 - n.vy) * f;
+            // outer zone: very soft lean toward the cursor (reduced by 1/3)
+            const f = (1 - d / 260) * .04;
+            n.vx += ((dx / d) * .4 - n.vx) * f;
+            n.vy += ((dy / d) * .4 - n.vy) * f;
           }
         }
       }
