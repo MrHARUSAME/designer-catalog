@@ -305,15 +305,23 @@ function startCanvas(canvas) {
       // relax back to constant drift
       n.vx += (n.bvx * W - n.vx) * .03;
       n.vy += (n.bvy * H - n.vy) * .03;
-      // light attraction: nearby particles lean toward the cursor (10% blend)
+      // light cursor interaction: soft lean from afar, halo around the point
       if (mouse.active) {
         const dx = mouse.x - n.x;
         const dy = mouse.y - n.y;
         const d = Math.hypot(dx, dy);
         if (d < 260 && d > 1) {
-          const f = (1 - d / 260) * .1;
-          n.vx += ((dx / d) * 1.2 - n.vx) * f;
-          n.vy += ((dy / d) * 1.2 - n.vy) * f;
+          if (d < 60) {
+            // inner zone: repel — particles orbit the cursor, never pile onto it
+            const f = (1 - d / 60) * .15;
+            n.vx -= (dx / d) * .8 * f;
+            n.vy -= (dy / d) * .8 * f;
+          } else {
+            // outer zone: very soft lean toward the cursor
+            const f = (1 - d / 260) * .06;
+            n.vx += ((dx / d) * .6 - n.vx) * f;
+            n.vy += ((dy / d) * .6 - n.vy) * f;
+          }
         }
       }
       n.x += n.vx;
