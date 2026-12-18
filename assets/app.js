@@ -218,6 +218,10 @@ function renderHome() {
   canvas.className = 'home-canvas';
   home.appendChild(canvas);
 
+  const grain = document.createElement('div');
+  grain.className = 'home-grain';
+  home.appendChild(grain);
+
   const content = document.createElement('div');
   content.className = 'home-content';
 
