@@ -273,9 +273,9 @@ function startCanvas(canvas) {
   const nodes = Array.from({ length: N }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    // base drift as canvas fraction per frame (half speed, #g6q3zd scale)
-    bvx: (Math.random() - .5) * .0012,
-    bvy: (Math.random() - .5) * .0012,
+    // base drift as canvas fraction per frame (half speed again)
+    bvx: (Math.random() - .5) * .0006,
+    bvy: (Math.random() - .5) * .0006,
     vx: 0, vy: 0,
     r: 1.1 + Math.random() * 1.4,
   }));
