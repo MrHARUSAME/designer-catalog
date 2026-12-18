@@ -255,6 +255,8 @@ function renderHome() {
 
   const about = document.createElement('div');
   about.className = 'home-about';
+  const aboutInner = document.createElement('div');
+  aboutInner.className = 'home-about-inner';
   const aboutLines = [
     'Это каталог живых UI-эффектов: каждая карточка — рабочий код, а не картинка.',
     'Наводишь — смотришь, жмёшь «код» — забираешь к себе.',
@@ -274,8 +276,9 @@ function renderHome() {
   for (const line of aboutLines) {
     const p = document.createElement('p');
     p.textContent = line;
-    about.appendChild(p);
+    aboutInner.appendChild(p);
   }
+  about.appendChild(aboutInner);
 
   const cta = document.createElement('button');
   cta.className = 'home-cta';

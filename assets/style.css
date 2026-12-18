@@ -206,14 +206,28 @@ body.home .layout { grid-template-columns: 1fr; }
 }
 .stat b { color: var(--accent); }
 .home-about {
+  /* #c8q3mn recipe: rotating glow border */
+  position: relative;
   max-width: 620px;
   margin: 22px auto 30px;
   text-align: left;
-  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 2px;
+}
+.home-about::before {
+  content: "";
+  position: absolute; inset: -150%;
+  background: conic-gradient(#ffd166, transparent 30%, #fb7185 55%, transparent 80%);
+  animation: home-about-spin 3s linear infinite;
+}
+.home-about-inner {
+  position: relative; z-index: 1;
   border-radius: 12px;
-  background: rgba(20, 22, 28, .55);
+  background: rgba(16, 18, 24, .93);
   padding: 18px 22px;
 }
+@keyframes home-about-spin { to { transform: rotate(1turn); } }
 .home-about p {
   margin: 5px 0;
   color: var(--muted);
