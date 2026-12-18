@@ -21,6 +21,8 @@ body {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
+.logo { text-decoration: none; color: inherit; cursor: pointer; }
+.logo:hover h1 span { text-shadow: 0 0 12px rgba(255, 209, 102, .6); }
 .topbar h1 { margin: 0; font-size: 17px; letter-spacing: .14em; }
 .topbar h1 span { color: var(--accent); }
 #search {
