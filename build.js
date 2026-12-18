@@ -59,7 +59,8 @@ function validate(e) {
 
 function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__dirname, 'catalog.json')) {
   if (!fs.existsSync(entriesDir)) throw new Error(`entries directory not found: ${entriesDir}`);
-  const files = fs.readdirSync(entriesDir).filter((f) => f.endsWith('.js')).sort();
+  // Underscore-prefixed files are local scaffolds (e.g. _template.js), not entries.
+  const files = fs.readdirSync(entriesDir).filter((f) => f.endsWith('.js') && !f.startsWith('_')).sort();
   if (files.length === 0) throw new Error(`no entry files in ${entriesDir}`);
   const entries = files.map((f) => loadEntry(path.join(entriesDir, f)));
 

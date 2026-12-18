@@ -39,6 +39,15 @@ test('build: bad id throws', () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('build: skips underscore-prefixed files (templates)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'entries-'));
+  fs.writeFileSync(path.join(dir, 'a.js'), `registerEntry({ id: '#b47k2q', category: 'btn', title: 'x', description: 'x', html: '<b>', css: 'b{}', weight: 'css' });`);
+  fs.writeFileSync(path.join(dir, '_template.js'), `registerEntry({ id: '#PLACEHOLDER', category: 'btn', title: 'x', description: 'x', html: '<b>', css: 'b{}', weight: 'css' });`);
+  const { entries } = build(dir, path.join(dir, 'out.json'));
+  assert.equal(entries.length, 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('build: category letter mismatch throws', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'entries-'));
   fs.writeFileSync(path.join(dir, 'a.js'), `registerEntry({ id: '#b47k2q', category: 'txt', title: 'x', description: 'x', html: '<b>', css: 'b{}', weight: 'css' });`);
