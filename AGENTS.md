@@ -82,9 +82,17 @@ Do not revisit these without an explicit user request:
 - v1.0.0 released (2026-12-19) — baseline: 28 effects, 14 categories, shipped
   through the release pipeline itself (tag `v1.0.0` + GitHub Release with the
   auto-generated changelog).
-- Next: expand the effect catalog — propose the per-category candidate list to
-  the user for approval, then add entries via the canonical flow; the first
-  batch ships as v1.1.0.
+- Next (v1.1.0 cycle): make the catalog bilingual (RU + EN) and expand the
+  effect catalog. Bilingual design ruling (2026-12-19, user directive:
+  «добавить английский язык со следующей версии, дальше вести на 2 языках»):
+  additive entry fields `titleEn` + `descriptionEn` next to the Russian
+  `title`/`description`; catalog format stays `version: 1` (additive, not
+  breaking → ships as a minor); build enforces both languages on every entry,
+  so the existing 28 entries get English backfilled in the same release;
+  catalog UI gets an RU/EN switch; tags stay Russian for now (English tags =
+  later candidate); README English version = later candidate. Expansion:
+  propose the per-category candidate list to the user for approval, then add
+  entries via the canonical flow. Both ship as v1.1.0.
 - Deferred improvements (minor, from the v1.0.0 review; non-blocking): guard
   `build()` after the package.json rewrite in release.js; re-print the notes
   when `gh release create` fails; Russian plural agreement in «N эффектов» for
