@@ -39,6 +39,45 @@ test('searchAll: substring over title/description/tags/id, case-insensitive', ()
   assert.deepEqual(lib.searchAll(entries, ''), []);
 });
 
+test('searchAll: loose word-form matching (stems, prefixes, 1-letter diff)', () => {
+  const entries = [
+    { id: '#m9d4xq', title: 'Каскадное появление списка (anime.js stagger)', description: 'Элементы списка появляются по очереди', tags: ['anime', 'stagger'] },
+    { id: '#b47k2q', title: 'Кнопка с заполнением', description: 'fill on hover', tags: ['кнопка'] },
+  ];
+  // именительный vs родительный: «список» должен находить «спискА»
+  assert.deepEqual(lib.searchAll(entries, 'список').map((e) => e.id), ['#m9d4xq']);
+  // расхождение в одну букву: «кнопке» находит «кнопка»
+  assert.deepEqual(lib.searchAll(entries, 'кнопке').map((e) => e.id), ['#b47k2q']);
+  // префикс слова: «появлен» находит «появление»
+  assert.deepEqual(lib.searchAll(entries, 'появлен').map((e) => e.id), ['#m9d4xq']);
+  // несколько слов: каждый должен совпасть где-то в записи (AND, порядок слов не важен)
+  assert.deepEqual(lib.searchAll(entries, 'список кнопка').map((e) => e.id), []);
+  assert.deepEqual(lib.searchAll(entries, 'появление списк').map((e) => e.id), ['#m9d4xq']);
+  // запрос только из пунктуации — ничего
+  assert.deepEqual(lib.searchAll(entries, '—'), []);
+});
+
+test('searchAll: pins description and tags matching', () => {
+  const entries = [
+    { id: '#x1', title: 'Абстракт', description: 'Золотые искры мерцают на тёмном', tags: [] },
+    { id: '#x2', title: 'Другое', description: 'Обычный текст', tags: ['мерцание'] },
+  ];
+  assert.deepEqual(lib.searchAll(entries, 'искры').map((e) => e.id), ['#x1']);    // description only
+  assert.deepEqual(lib.searchAll(entries, 'мерцание').map((e) => e.id), ['#x2']); // tags only
+});
+
+test('searchAll: optional category labels are searchable', () => {
+  const entries = [{ id: '#g6q3zd', title: 'Сеть частиц на canvas', description: '', tags: [], category: 'bg' }];
+  assert.deepEqual(lib.searchAll(entries, 'фон'), []);
+  assert.deepEqual(lib.searchAll(entries, 'фон', { bg: 'Фоны' }).map((e) => e.id), ['#g6q3zd']);
+});
+
+test('parseRoute: keeps encoded slash inside query intact', () => {
+  const known = ['all'];
+  assert.deepEqual(lib.parseRoute('#search/UI%2FUX/1', known), { name: 'search', query: 'UI/UX', page: 1 });
+  assert.deepEqual(lib.parseRoute('#search/a%2Fb%23c%25/2', known), { name: 'search', query: 'a/b#c%', page: 2 });
+});
+
 test('parseRoute: home / catalog / search / clamp / bad encoding', () => {
   const known = ['all', 'bg', 'btn'];
   assert.deepEqual(lib.parseRoute('', known), { name: 'home' });

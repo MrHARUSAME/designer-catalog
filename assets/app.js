@@ -250,7 +250,7 @@ function renderCatalog(catId, page) {
 }
 
 function renderSearch(query, page) {
-  const results = CatalogLib.searchAll(catalog.entries, query);
+  const results = CatalogLib.searchAll(catalog.entries, query, CATEGORY_LABEL);
   const hasQuery = !!query.trim();
 
   const head = document.createElement('div');
