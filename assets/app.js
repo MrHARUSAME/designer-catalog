@@ -269,17 +269,16 @@ function renderHome() {
 
 function startCanvas(canvas) {
   const ctx = canvas.getContext('2d');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 90;
   const nodes = Array.from({ length: N }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    bx: (Math.random() - .5) * .5,   // base drift velocity (px/frame)
-    by: (Math.random() - .5) * .5,
+    // base drift as canvas fraction per frame (same scale as #g6q3zd demo)
+    bvx: (Math.random() - .5) * .0024,
+    bvy: (Math.random() - .5) * .0024,
     vx: 0, vy: 0,
     r: 1.1 + Math.random() * 1.4,
   }));
-  for (const n of nodes) { n.vx = n.bx; n.vy = n.by; }
   const mouse = { x: -1e4, y: -1e4, active: false };
   let W = 0, H = 0, raf = 0;
 
@@ -292,7 +291,6 @@ function startCanvas(canvas) {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     mouse.active = true;
-    if (reduce) draw();
   }
   function onOut(e) {
     if (!e.relatedTarget) {
@@ -305,8 +303,8 @@ function startCanvas(canvas) {
   function step() {
     for (const n of nodes) {
       // relax back to constant drift
-      n.vx += (n.bx - n.vx) * .03;
-      n.vy += (n.by - n.vy) * .03;
+      n.vx += (n.bvx * W - n.vx) * .03;
+      n.vy += (n.bvy * H - n.vy) * .03;
       // light attraction: nearby particles lean toward the cursor (10% blend)
       if (mouse.active) {
         const dx = mouse.x - n.x;
@@ -314,8 +312,8 @@ function startCanvas(canvas) {
         const d = Math.hypot(dx, dy);
         if (d < 260 && d > 1) {
           const f = (1 - d / 260) * .1;
-          n.vx += ((dx / d) * .5 - n.vx) * f;
-          n.vy += ((dy / d) * .5 - n.vy) * f;
+          n.vx += ((dx / d) * 1.2 - n.vx) * f;
+          n.vy += ((dy / d) * 1.2 - n.vy) * f;
         }
       }
       n.x += n.vx;
@@ -385,12 +383,7 @@ function startCanvas(canvas) {
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', onMove);
   document.addEventListener('mouseleave', onOut);
-
-  if (reduce) {
-    draw();
-  } else {
-    raf = requestAnimationFrame(frame);
-  }
+  raf = requestAnimationFrame(frame);
 
   return () => {
     cancelAnimationFrame(raf);
