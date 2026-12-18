@@ -221,10 +221,6 @@ function renderHome() {
   const content = document.createElement('div');
   content.className = 'home-content';
 
-  const kicker = document.createElement('p');
-  kicker.className = 'home-kicker';
-  kicker.textContent = 'интерактивный каталог';
-
   const title = document.createElement('h1');
   title.className = 'home-title';
   title.append('DESIGNER');
@@ -253,12 +249,36 @@ function renderHome() {
     stats.appendChild(s);
   }
 
+  const about = document.createElement('div');
+  about.className = 'home-about';
+  const aboutLines = [
+    'Это каталог живых UI-эффектов: каждая карточка — рабочий код, а не картинка.',
+    'Наводишь — смотришь, жмёшь «код» — забираешь к себе.',
+    'Стек ванильный: HTML, CSS, JavaScript. Без сборщиков и зависимостей.',
+    'Ховеры и текстовые эффекты живут на CSS keyframes и transform — дёшево для GPU, 60 FPS.',
+    'Фоны и частицы — Canvas 2D: рисуются покадрово и реагируют на курсор.',
+    '3D-сцены — Three.js поверх WebGL: кубы, звёздные полёты, пространства.',
+    'Сложные анимации — anime.js: каскады, пружины, режиссура кадров.',
+    'Скролл-эффекты — IntersectionObserver: блок появляется в кадре — оживает.',
+    'У каждого эффекта есть ID вида #b47k2q и честная цена: css, js, gpu или heavy.',
+    'Как пользоваться: пишешь агенту ID и место — он читает реестр и вставляет код сам.',
+    'Несколько ID на элементе — несколько эффектов подряд.',
+    'Каталог офлайн: библиотеки лежат локально, сервер поднимается командой node server.js.',
+    'Эта страница — тоже демо: канвас на 500 частиц с дрейфом и интерактивом на курсор.',
+    'Ничего не установлено, ничего не оплачено — открой и трогай.',
+  ];
+  for (const line of aboutLines) {
+    const p = document.createElement('p');
+    p.textContent = line;
+    about.appendChild(p);
+  }
+
   const cta = document.createElement('button');
   cta.className = 'home-cta';
   cta.textContent = 'Открыть каталог';
   cta.addEventListener('click', () => navigate('all'));
 
-  content.append(kicker, title, sub, stats, cta);
+  content.append(title, sub, stats, about, cta);
   home.appendChild(content);
   view.appendChild(home);
 
