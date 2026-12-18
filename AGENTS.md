@@ -1,0 +1,82 @@
+# AGENTS.md
+
+Orientation for agents (and humans) working on this repository. The README is the
+user-facing guide; this file is the working map: conventions, frozen decisions,
+hygiene rules, and the backlog.
+
+## What this repo is
+
+Designer Catalog («Каталог карточек») — a local, zero-dependency catalog of
+interactive UI effects with short IDs (`#b47k2q`), live demos, and one registry,
+`catalog.json`. It also ships the OpenCode integration: skills and an agent under
+`opencode/`, installed into `~/.config/opencode` by `install.js`.
+
+- Node.js >= 18, zero npm dependencies; vendor libs (anime.js, three.js) in `vendor/`.
+- `catalog.json` is generated — never hand-edit. `npm run build` regenerates it
+  from `entries/*.js`.
+- This is a public repository: everything committed is public.
+
+## Quickstart
+
+```
+git pull        # sync first, always
+npm test        # green baseline before any change
+npm start       # catalog server on http://localhost:4173 (opens the browser)
+```
+
+## Add an effect
+
+1. Copy `entries/_template.js` → `entries/<category>-<name>.js` (files prefixed
+   `_` are skipped by the build, so the template can live in `entries/`).
+2. Fill the fields: ID, title, agent-facing description, tags, weight, demo
+   html/css/js. CSS selectors start with the 5-character ID code to avoid
+   demo-style collisions.
+3. `npm run build` — validates (ID, category, weight) and rebuilds `catalog.json`.
+   An invalid entry blocks the rebuild; the error names file and reason.
+4. `npm test` — must stay green.
+
+## Release
+
+```
+npm run release [minor|patch|major] [-- --dry-run]
+```
+
+- Kind: `minor` — new effects; `patch` — text/description fixes to existing
+  effects; `major` — breaking changes or removals.
+- The script: checks a clean working tree → runs tests → bumps the version in
+  `package.json` → rebuilds `catalog.json` → commits `release: v<version>` and
+  tags it → pushes → publishes a GitHub Release via `gh`. If `gh` is missing it
+  prints ready-made release notes and a manual release URL instead.
+- `--dry-run` previews the notes without writing, tagging, or pushing.
+- Re-releasing the same version is blocked by the tag guard.
+
+## Frozen decisions
+
+Do not revisit these without an explicit user request:
+
+- **ID scheme:** `#` + one category letter + exactly 5 code characters.
+  Regex: `/^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxyz]{5}$/` — the code
+  alphabet excludes the ambiguous `0 o 1 l i`. The `categories` field of
+  `catalog.json` is the authoritative letter → category map.
+- **`#v3z7mk`** is the user's own glitch recipe (`entries/fx-glitch-text.js`) —
+  never replace, "improve", or re-author it.
+- **Perf doctrine:** native-first (CSS > JavaScript > GPU/WebGL); initial payload
+  <= 150 KB gzip; Lighthouse >= 90 (Performance); heavy demos (`heavy` / `gpu`
+  weights) lazy-mount and are never loaded on initial load. Full checklist:
+  `opencode/skills/web-design/references/checklist.md`.
+- **Schema versions:** `catalog.json` carries two version fields. `version: 1`
+  is the registry FORMAT version (frozen; bump only on a real schema change),
+  while `catalogVersion` is the product version embedded from `package.json` by
+  the build. They move independently.
+
+## Hygiene (public repo)
+
+- No personal data in commits: no local account names, no machine-specific
+  absolute paths, no private notes. Repo paths in installed files go through the
+  `__CATALOG_DIR__` token, substituted at install time only.
+- Never push the `backup-full-history` branch — it is local-only.
+- Quote paths containing spaces or Cyrillic in every command you print.
+
+## Backlog
+
+- v1.0.0 baseline pending

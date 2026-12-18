@@ -33,6 +33,11 @@ test('install: copies skill + agent with substituted catalog path, verify passes
   assert.ok(chk.includes('150') && chk.includes('Lighthouse'), 'checklist.md: perf doctrine missing');
   const skillSrc = fs.readFileSync(path.join(dest, 'skills', 'web-design', 'SKILL.md'), 'utf8');
   assert.ok(skillSrc.includes('дизайн') && skillSrc.includes('анимация'), 'SKILL.md: Russian triggers missing');
+  const cw = fs.readFileSync(path.join(dest, 'skills', 'catalog-work', 'SKILL.md'), 'utf8');
+  assert.ok(!cw.includes('__CATALOG_DIR__'), 'catalog-work: placeholder left');
+  assert.ok(cw.includes(REPO) || cw.includes(repoSlash), 'catalog-work: path not substituted');
+  assert.ok(cw.includes('Каталог карточек') && cw.includes('Designer Catalog'), 'catalog-work: triggers missing');
+  assert.ok(cw.includes('git pull'), 'catalog-work: pull-first rule missing');
   fs.rmSync(dest, { recursive: true, force: true });
 });
 

@@ -2,9 +2,9 @@
 'use strict';
 
 // Portable installer for the OpenCode designer integration.
-// Copies opencode/skills/web-design/** and opencode/agents/designer.md into
-// ~/.config/opencode (or --dest), replacing the __CATALOG_DIR__ token with
-// this repo's absolute path. Zero dependencies, Node >= 18.
+// Copies EVERY skill under opencode/skills/* plus opencode/agents/designer.md
+// into ~/.config/opencode (or --dest), replacing the __CATALOG_DIR__ token
+// with this repo's absolute path. Zero dependencies, Node >= 18.
 // Never touches opencode.json or any file outside the two target trees.
 
 const fs = require('fs');
@@ -15,8 +15,18 @@ const REPO = __dirname;
 const PLACEHOLDER = '__CATALOG_DIR__';
 const DEFAULT_DEST = path.join(os.homedir(), '.config', 'opencode');
 
-const SKILL_SRC = path.join(REPO, 'opencode', 'skills', 'web-design');
+const SKILLS_ROOT = path.join(REPO, 'opencode', 'skills');
 const AGENT_SRC = path.join(REPO, 'opencode', 'agents', 'designer.md');
+
+// Each immediate subdirectory of opencode/skills/ is one skill.
+function listSkills() {
+  if (!fs.existsSync(SKILLS_ROOT)) throw new Error('missing source: ' + SKILLS_ROOT);
+  return fs
+    .readdirSync(SKILLS_ROOT, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
 
 function parseArgs(argv) {
   const opts = { dest: undefined, verify: false };
@@ -64,25 +74,35 @@ function copyTree(srcDir, destDir) {
 }
 
 function installTo(dest) {
-  if (!fs.existsSync(SKILL_SRC)) throw new Error('missing source: ' + SKILL_SRC);
   if (!fs.existsSync(AGENT_SRC)) throw new Error('missing source: ' + AGENT_SRC);
-  let copied = copyTree(SKILL_SRC, path.join(dest, 'skills', 'web-design'));
+  const skills = listSkills();
+  let copied = 0;
+  for (const name of skills) {
+    copied += copyTree(path.join(SKILLS_ROOT, name), path.join(dest, 'skills', name));
+  }
   const agentTarget = path.join(dest, 'agents', 'designer.md');
   fs.mkdirSync(path.dirname(agentTarget), { recursive: true });
   fs.writeFileSync(agentTarget, substitute(fs.readFileSync(AGENT_SRC, 'utf8')));
   copied++;
-  return { copied };
+  return { copied, skills };
 }
 
 function verifyInstall(dest) {
   const problems = [];
-  const skillFile = path.join(dest, 'skills', 'web-design', 'SKILL.md');
   const agentFile = path.join(dest, 'agents', 'designer.md');
-  for (const f of [skillFile, agentFile]) {
-    if (!fs.existsSync(f)) problems.push('missing: ' + f);
+  if (!fs.existsSync(agentFile)) problems.push('missing: ' + agentFile);
+  let skills = [];
+  try {
+    skills = listSkills();
+  } catch (err) {
+    problems.push(err.message);
   }
-  const skillDir = path.join(dest, 'skills', 'web-design');
-  if (fs.existsSync(skillDir)) {
+  // Every skill of the source walk must be installed without leftover placeholders.
+  for (const name of skills) {
+    const skillFile = path.join(dest, 'skills', name, 'SKILL.md');
+    if (!fs.existsSync(skillFile)) problems.push('missing: ' + skillFile);
+    const skillDir = path.join(dest, 'skills', name);
+    if (!fs.existsSync(skillDir)) continue;
     for (const f of walkFiles(skillDir)) {
       if (fs.readFileSync(f, 'utf8').includes(PLACEHOLDER)) problems.push('placeholder left: ' + f);
     }
@@ -116,8 +136,8 @@ function main() {
     process.exit(1);
   }
   try {
-    const { copied } = installTo(dest);
-    console.log('Installed ' + copied + ' file(s) into ' + dest);
+    const { copied, skills } = installTo(dest);
+    console.log('Installed ' + copied + ' file(s), ' + skills.length + ' skill(s) into ' + dest);
     console.log('Catalog path baked in: ' + REPO);
     console.log('OpenCode reloads config live — run /reload or start a new session to apply.');
   } catch (err) {
