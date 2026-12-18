@@ -269,7 +269,7 @@ function renderSearch(query, page) {
   if (results.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-note';
-    empty.textContent = 'Ничего не найдено. Попробуй другой запрос.';
+    empty.textContent = `Ничего не найдено по запросу «${query}». Попробуй другой запрос.`;
     view.appendChild(empty);
     return;
   }
@@ -514,7 +514,12 @@ function render() {
   renderSidebar(r.name === 'catalog' ? r.cat : '');
   if (r.name === 'home') renderHome();
   else if (r.name === 'catalog') renderCatalog(r.cat, r.page);
-  else renderSearch(r.query, r.page);
+  else {
+    // Keep the search box in sync with the URL so deep links / reloads show
+    // the active query and Enter re-searches the same string.
+    search.value = r.query;
+    renderSearch(r.query, r.page);
+  }
 }
 
 search.addEventListener('keydown', (e) => {
