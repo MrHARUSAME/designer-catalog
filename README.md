@@ -23,6 +23,49 @@ node server.js
 | `npm start` | запустить сервер |
 | `npm run build` | пересобрать `catalog.json` из папки `entries/` |
 | `npm test` | запустить тесты |
+| `npm run install:opencode` | установить скилл и агента в OpenCode (`~/.config/opencode`) |
+
+## Установка интеграции в OpenCode
+
+В репозитории лежит скилл `web-design` и агент `designer` для OpenCode.
+Установка — одна команда (нужен Node ≥18):
+
+```
+node install.js            # или: npm run install:opencode
+node install.js --verify   # проверка установки
+```
+
+Инсталлятор копирует `opencode/skills/web-design/` и `opencode/agents/designer.md`
+в `~/.config/opencode/`, подставляя в них плейсхолдер `__CATALOG_DIR__` — абсолютный путь
+к этому репозиторию на текущей машине. Остальные конфиги не трокает: `opencode.json`
+(провайдеры, модель, ключи) остаётся только на машине и в репозиторий не входит.
+
+После установки в OpenCode выполни `/reload` (или открой новую сессию) — конфиг обычно
+перезагружается сам, но совсем новые папки вотчер может не заметить.
+
+### Через агента (по ссылке на GitHub)
+
+Дай агенту ссылку на репозиторий — он выполнит:
+
+```
+git clone <URL репозитория> && cd designer-catalog && node install.js && node install.js --verify
+```
+
+затем `/reload` в OpenCode. Опционально для браузера каталога: `node server.js` →
+http://localhost:4173.
+
+### Вручную (без инсталлятора)
+
+1. Скопируй `opencode/skills/web-design/` → `~/.config/opencode/skills/web-design/`.
+2. Скопируй `opencode/agents/designer.md` → `~/.config/opencode/agents/designer.md`.
+3. В скопированных файлах замени `__CATALOG_DIR__` на абсолютный путь к этому репозиторию.
+
+### Замечания
+
+- Повторный запуск `node install.js` перезаписывает установленные копии — репозиторий есть
+  источник истины, ручные правки установленных файлов будут потеряны.
+- Перенос на другой компьютер = скопировать/склонировать репозиторий → `node install.js`.
+- Пути с пробелами и кириллицей в командах бери в кавычки.
 
 ## Формат ID
 
@@ -81,5 +124,7 @@ catalog.json  реестр: ID → код + описание + вес (един�
 assets/       UI каталога
 server.js     статический сервер + /api/health
 build.js      валидация и сборка catalog.json
-test/         тесты сервера и реестра
+install.js    установка скилла и агента в OpenCode
+opencode/     исходники интеграции: skills/web-design/ + agents/designer.md
+test/         тесты сервера, реестра и инсталлятора
 ```

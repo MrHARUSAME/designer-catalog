@@ -23,6 +23,16 @@ test('install: copies skill + agent with substituted catalog path, verify passes
   }
   const v = run(['--dest', dest, '--verify']);
   assert.equal(v.status, 0, v.stdout + v.stderr);
+  for (const ref of ['catalog.md', 'checklist.md', 'anti-patterns.md']) {
+    const p = path.join(dest, 'skills', 'web-design', 'references', ref);
+    assert.ok(fs.existsSync(p), 'missing installed reference: ' + ref);
+  }
+  const cat = fs.readFileSync(path.join(dest, 'skills', 'web-design', 'references', 'catalog.md'), 'utf8');
+  assert.ok(cat.includes('2-9abcdefhjkmnpqrstuvwxyz'), 'catalog.md: ID alphabet missing');
+  const chk = fs.readFileSync(path.join(dest, 'skills', 'web-design', 'references', 'checklist.md'), 'utf8');
+  assert.ok(chk.includes('150') && chk.includes('Lighthouse'), 'checklist.md: perf doctrine missing');
+  const skillSrc = fs.readFileSync(path.join(dest, 'skills', 'web-design', 'SKILL.md'), 'utf8');
+  assert.ok(skillSrc.includes('дизайн') && skillSrc.includes('анимация'), 'SKILL.md: Russian triggers missing');
   fs.rmSync(dest, { recursive: true, force: true });
 });
 
