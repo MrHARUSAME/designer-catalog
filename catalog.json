@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-18T16:48:17.192Z",
+  "generated": "2026-12-18T16:51:48.306Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -155,6 +155,109 @@
       "js": "const wrap = root.querySelector('.c5t8hv-wrap');\nconst card = root.querySelector('.c5t8hv-card');\nfunction onMove(e) {\n  const r = wrap.getBoundingClientRect();\n  const px = (e.clientX - r.left) / r.width - .5;\n  const py = (e.clientY - r.top) / r.height - .5;\n  card.style.transition = \"transform 0s\";\n  card.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 14).toFixed(2)}deg)`;\n}\nfunction onLeave() {\n  card.style.transition = \"\";\n  card.style.transform = \"\";\n}\nwrap.addEventListener('pointermove', onMove);\nwrap.addEventListener('pointerleave', onLeave);\nreturn () => {\n  wrap.removeEventListener('pointermove', onMove);\n  wrap.removeEventListener('pointerleave', onLeave);\n};"
     },
     {
+      "id": "#d2k8vn",
+      "slug": "desktop-acrylic",
+      "category": "desktop",
+      "title": "Акрильная панель (эмуляция Fluent Acrylic)",
+      "tags": [
+        "desktop",
+        "acrylic",
+        "fluent",
+        "mica",
+        "blur"
+      ],
+      "weight": "gpu",
+      "description": "Матовое «акриловое» стекло Windows-приложений: размытие + лёгкий шум + светлая кромка. В вебе — backdrop-filter; в десктопе — PyQt-Fluent-Widgets (Acrylic/Mica), WinUI Mica, Electron с vibrancy. Применяй на боковых панелях и модалках.",
+      "html": "<div class=\"d2k8vn-stage\">\n  <div class=\"d2k8vn-acrylic\">\n    <h3>Боковая панель</h3>\n    <p>blur + noise + светлая кромка</p>\n  </div>\n</div>",
+      "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%),\n    repeating-linear-gradient(45deg, #23262e 0 12px, #1b1e27 12px 24px);\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
+      "js": null
+    },
+    {
+      "id": "#d7n3wt",
+      "slug": "desktop-neon-panel",
+      "category": "desktop",
+      "title": "Неоновая тёмная панель",
+      "tags": [
+        "desktop",
+        "neon",
+        "dark",
+        "glow"
+      ],
+      "weight": "gpu",
+      "description": "Тёмная панель с неоновой кромкой и свечением акцентов — «игровая» эстетика десктоп-лаунчеров. В Electron/Tauri CSS переносится 1:1; в Qt — через QGraphicsEffect Glow. Свечение — box-shadow (дорого), ограничь 1-2 элементами.",
+      "html": "<div class=\"d7n3wt-panel\">\n  <div class=\"d7n3wt-row\"><span class=\"d7n3wt-dot\"></span>Сессия активна</div>\n  <button class=\"d7n3wt-btn\">Запустить</button>\n</div>",
+      "css": ".d7n3wt-panel {\n  width: 240px; padding: 20px 22px; border-radius: 14px;\n  background: #0e1016;\n  border: 1px solid rgba(125, 211, 252, .5);\n  box-shadow: 0 0 18px rgba(125, 211, 252, .25), inset 0 0 24px rgba(125, 211, 252, .06);\n  color: #e8eaf0;\n}\n.d7n3wt-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 14px; }\n.d7n3wt-dot {\n  width: 8px; height: 8px; border-radius: 50%; background: #4ade80;\n  box-shadow: 0 0 8px #4ade80;\n  animation: d7n3wt-pulse 1.6s ease-in-out infinite;\n}\n@keyframes d7n3wt-pulse { 50% { opacity: .4; } }\n.d7n3wt-btn {\n  width: 100%; padding: 11px; border-radius: 10px; cursor: pointer;\n  border: 1px solid #7dd3fc; background: rgba(125, 211, 252, .12);\n  color: #7dd3fc; font: 700 14px/1 system-ui, sans-serif;\n  transition: box-shadow .2s ease, background .2s ease;\n}\n.d7n3wt-btn:hover {\n  background: rgba(125, 211, 252, .22);\n  box-shadow: 0 0 14px rgba(125, 211, 252, .45);\n}",
+      "js": null
+    },
+    {
+      "id": "#f8h3jd",
+      "slug": "form-floating-label",
+      "category": "form",
+      "title": "Плавающая подпись поля",
+      "tags": [
+        "input",
+        "label",
+        "floating",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Подпись внутри поля при фокусе или вводе улетает наверх рамки — экономит место и выглядит современно. Стандарт для форм логина/регистрации. Чистый CSS (:placeholder-shown), без JS.",
+      "html": "<div class=\"f8h3jd-field\">\n  <input class=\"f8h3jd-input\" type=\"text\" placeholder=\" \">\n  <label class=\"f8h3jd-label\">Ваш e-mail</label>\n</div>",
+      "css": ".f8h3jd-field { position: relative; width: 240px; }\n.f8h3jd-input {\n  width: 100%; padding: 15px 14px;\n  background: transparent; color: #e8eaf0;\n  border: 1px solid #2b2f3a; border-radius: 10px;\n  font: 15px/1 system-ui, sans-serif; outline: none;\n  transition: border-color .2s ease;\n}\n.f8h3jd-input:focus { border-color: #ffd166; }\n.f8h3jd-label {\n  position: absolute; left: 12px; top: 15px;\n  padding: 0 4px; color: #9aa0ae; pointer-events: none;\n  font-size: 15px; transition: all .2s ease;\n}\n.f8h3jd-input:focus + .f8h3jd-label,\n.f8h3jd-input:not(:placeholder-shown) + .f8h3jd-label {\n  top: -8px; font-size: 11px; color: #ffd166;\n  background: #14161c; border-radius: 4px;\n}",
+      "js": null
+    },
+    {
+      "id": "#f3v7we",
+      "slug": "form-shake-error",
+      "category": "form",
+      "title": "Тряска поля при ошибке",
+      "tags": [
+        "input",
+        "error",
+        "shake",
+        "validation"
+      ],
+      "weight": "gpu",
+      "description": "Поле «трясётся» при ошибке валидации — телесный отклик без alert-ов. Применяй при неверном пароле/email. keyframes translateX — дёшево; триггер сбрасывается после анимации.",
+      "html": "<div class=\"f3v7we-field\">\n  <input class=\"f3v7we-input\" type=\"text\" placeholder=\"Введите email\">\n  <button class=\"f3v7we-go\">Отправить</button>\n</div>",
+      "css": ".f3v7we-field { display: flex; gap: 10px; align-items: center; }\n.f3v7we-input {\n  width: 200px; padding: 12px 14px;\n  background: #0e1016; color: #e8eaf0;\n  border: 1px solid #2b2f3a; border-radius: 10px;\n  font: 14px/1 system-ui, sans-serif; outline: none;\n}\n.f3v7we-field.error .f3v7we-input {\n  border-color: #fb7185;\n  animation: f3v7we-shake .4s ease;\n}\n@keyframes f3v7we-shake {\n  0%, 100% { transform: translateX(0); }\n  20% { transform: translateX(-7px); }\n  40% { transform: translateX(7px); }\n  60% { transform: translateX(-5px); }\n  80% { transform: translateX(5px); }\n}\n.f3v7we-go {\n  padding: 12px 18px; border-radius: 10px;\n  border: 1px solid #fb7185; background: none; color: #fb7185;\n  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n}",
+      "js": "const field = root.querySelector('.f3v7we-field');\nconst go = root.querySelector('.f3v7we-go');\nlet timer = 0;\nfunction onClick() {\n  field.classList.remove(\"error\");\n  void field.offsetWidth; // перезапуск анимации\n  field.classList.add(\"error\");\n  clearTimeout(timer);\n  timer = setTimeout(() => field.classList.remove(\"error\"), 450);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
+    },
+    {
+      "id": "#v8t5hs",
+      "slug": "fx-glass-card",
+      "category": "fx",
+      "title": "Стеклянная карточка (glassmorphism)",
+      "tags": [
+        "glass",
+        "blur",
+        "backdrop",
+        "card"
+      ],
+      "weight": "gpu",
+      "description": "Полупрозрачная карточка с размытием фона за ней — «стекло» в духе VisionOS/Fluent. Применяй на панелях поверх яркого фона (видео, градиенты). backdrop-filter — GPU, но на слабых устройствах добавь fallback-цвет.",
+      "html": "<div class=\"v8t5hs-stage\">\n  <div class=\"v8t5hs-card\">\n    <h3>Стеклянная панель</h3>\n    <p>blur(14px) + saturate поверх цветного фона.</p>\n  </div>\n</div>",
+      "css": ".v8t5hs-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden;\n  border-radius: 8px;\n  background:\n    radial-gradient(circle at 20% 20%, #fb7185 0 60px, transparent 61px),\n    radial-gradient(circle at 80% 30%, #7dd3fc 0 70px, transparent 71px),\n    radial-gradient(circle at 50% 90%, #ffd166 0 80px, transparent 81px),\n    #14161c;\n}\n.v8t5hs-card {\n  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);\n  padding: 20px 28px; border-radius: 16px;\n  background: rgba(255, 255, 255, .08);\n  border: 1px solid rgba(255, 255, 255, .22);\n  backdrop-filter: blur(14px) saturate(1.4);\n  -webkit-backdrop-filter: blur(14px) saturate(1.4);\n  color: #e8eaf0;\n}\n.v8t5hs-card h3 { margin: 0 0 6px; font-size: 16px; }\n.v8t5hs-card p { margin: 0; font-size: 13px; color: rgba(232,234,240,.8); }",
+      "js": null
+    },
+    {
+      "id": "#v3z7mk",
+      "slug": "fx-glitch-text",
+      "category": "fx",
+      "title": "Глитч-текст",
+      "tags": [
+        "glitch",
+        "text",
+        "cyber",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Текст «рвётся» на цветные слои со сдвигами — кибер-эффект для заголовков и статусов ошибок. Применяй дозированно (1 элемент на экран). Чистый CSS: два псевдоэлемента с clip-path анимациями.",
+      "html": "<span class=\"v3z7mk-glitch\" data-text=\"ГЛИТЧ\">ГЛИТЧ</span>",
+      "css": ".v3z7mk-glitch {\n  position: relative; display: inline-block;\n  font: 800 34px/1 system-ui, sans-serif; color: #e8eaf0;\n  letter-spacing: .02em;\n}\n.v3z7mk-glitch::before,\n.v3z7mk-glitch::after {\n  content: attr(data-text);\n  position: absolute; inset: 0;\n  overflow: hidden;\n}\n.v3z7mk-glitch::before {\n  color: #7dd3fc; z-index: -1;\n  animation: v3z7mk-a 2.4s steps(2, end) infinite;\n}\n.v3z7mk-glitch::after {\n  color: #fb7185; z-index: -2;\n  animation: v3z7mk-b 2.4s steps(2, end) infinite;\n}\n@keyframes v3z7mk-a {\n  0%, 86% { clip-path: inset(0 0 100% 0); transform: none; }\n  88% { clip-path: inset(10% 0 60% 0); transform: translate(-4px, -2px); }\n  92% { clip-path: inset(50% 0 20% 0); transform: translate(3px, 2px); }\n  96% { clip-path: inset(20% 0 40% 0); transform: translate(-2px, 1px); }\n  100% { clip-path: inset(0 0 100% 0); transform: none; }\n}\n@keyframes v3z7mk-b {\n  0%, 86% { clip-path: inset(100% 0 0 0); transform: none; }\n  89% { clip-path: inset(60% 0 10% 0); transform: translate(4px, 2px); }\n  93% { clip-path: inset(20% 0 50% 0); transform: translate(-3px, -2px); }\n  97% { clip-path: inset(40% 0 30% 0); transform: translate(2px, -1px); }\n  100% { clip-path: inset(100% 0 0 0); transform: none; }\n}",
+      "js": null
+    },
+    {
       "id": "#h5v2kq",
       "slug": "hover-like-bounce",
       "category": "hover",
@@ -187,6 +290,108 @@
       "html": "<button class=\"h8n4wz-btn\">Кликни по мне</button>",
       "css": ".h8n4wz-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #7dd3fc; border-radius: 10px;\n  background: transparent; color: #7dd3fc;\n  font: 600 15px/1 system-ui, sans-serif; cursor: pointer;\n}\n.h8n4wz-ripple {\n  position: absolute; border-radius: 50%; pointer-events:none;\n  background: rgba(125, 211, 252, .45);\n  transform: scale(0); opacity: 1;\n  animation: h8n4wz-rip .6s ease-out forwards;\n}\n@keyframes h8n4wz-rip {\n  to { transform: scale(3); opacity: 0; }\n}",
       "js": "const btn = root.querySelector('.h8n4wz-btn');\nfunction onClick(e) {\n  const r = btn.getBoundingClientRect();\n  const size = Math.max(r.width, r.height);\n  const dot = document.createElement(\"span\");\n  dot.className = \"h8n4wz-ripple\";\n  dot.style.width = dot.style.height = size + \"px\";\n  dot.style.left = (e.clientX - r.left - size / 2) + \"px\";\n  dot.style.top = (e.clientY - r.top - size / 2) + \"px\";\n  btn.appendChild(dot);\n  dot.addEventListener(\"animationend\", () => dot.remove());\n}\nbtn.addEventListener('click', onClick);\nreturn () => {\n  btn.removeEventListener('click', onClick);\n  btn.querySelectorAll(\".h8n4wz-ripple\").forEach((d) => d.remove());\n};"
+    },
+    {
+      "id": "#l8j3pk",
+      "slug": "loader-blob",
+      "category": "loader",
+      "title": "Морфирующий блоб",
+      "tags": [
+        "loader",
+        "blob",
+        "morph",
+        "css"
+      ],
+      "weight": "gpu",
+      "description": "Мягкая «капля» плавно перетекает из формы в форму — живой, органичный лоадер для креативных интерфейсов. Применяй в прелоадах и пустых состояниях. border-radius + rotate, GPU-friendly.",
+      "html": "<div class=\"l8j3pk-blob\"></div>",
+      "css": ".l8j3pk-blob {\n  width: 72px; height: 72px;\n  background: linear-gradient(135deg, #7dd3fc, #c084fc);\n  border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%;\n  animation: l8j3pk-morph 4s ease-in-out infinite, l8j3pk-turn 7s linear infinite;\n}\n@keyframes l8j3pk-morph {\n  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%; }\n  33% { border-radius: 40% 60% 45% 55% / 60% 45% 55% 40%; }\n  66% { border-radius: 55% 45% 60% 40% / 45% 55% 50% 50%; }\n}\n@keyframes l8j3pk-turn { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#l7v6xr",
+      "slug": "loader-orbit",
+      "category": "loader",
+      "title": "Орбитальный спиннер",
+      "tags": [
+        "loader",
+        "spinner",
+        "orbit",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Три точки вращаются по орбите с разными задержками — «планетарный» лоадер вместо скучного кружка. Применяй при загрузке данных и прелоадах. Только transform rotate — дёшево.",
+      "html": "<div class=\"l7v6xr-orbit\">\n  <div class=\"l7v6xr-arm\"><span class=\"l7v6xr-dot\"></span></div>\n  <div class=\"l7v6xr-arm a2\"><span class=\"l7v6xr-dot s2\"></span></div>\n  <div class=\"l7v6xr-arm a3\"><span class=\"l7v6xr-dot s3\"></span></div>\n</div>",
+      "css": ".l7v6xr-orbit { position: relative; width: 64px; height: 64px; }\n.l7v6xr-arm { position: absolute; inset: 0; animation: l7v6xr-spin 1.6s linear infinite; }\n.l7v6xr-arm.a2 { animation-delay: -.53s; }\n.l7v6xr-arm.a3 { animation-delay: -1.06s; }\n.l7v6xr-dot {\n  position: absolute; top: 0; left: 50%; margin-left: -6px;\n  width: 12px; height: 12px; border-radius: 50%; background: #ffd166;\n}\n.l7v6xr-dot.s2 { width: 9px; height: 9px; margin-left: -4.5px; background: #7dd3fc; }\n.l7v6xr-dot.s3 { width: 6px; height: 6px; margin-left: -3px; background: #fb7185; }\n@keyframes l7v6xr-spin { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#m9d4xq",
+      "slug": "motion-stagger-list",
+      "category": "motion",
+      "title": "Каскадное появление списка (anime.js stagger)",
+      "tags": [
+        "anime",
+        "stagger",
+        "list",
+        "timeline"
+      ],
+      "weight": "js",
+      "description": "Элементы списка появляются по очереди со сдвигом — порядок читается как «визитная карточка». anime.js stagger делает это одной строкой. Применяй к карточкам фич, шагам онбординга. Библиотека 17 КБ, грузи лениво.",
+      "html": "<ul class=\"m9d4xq-list\">\n  <li>Собираем идею</li>\n  <li>Проектируем сцену</li>\n  <li>Анимируем слои</li>\n  <li>Проверяем на устройстве</li>\n</ul>",
+      "css": ".m9d4xq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }\n.m9d4xq-list li {\n  padding: 12px 18px; border-radius: 10px;\n  background: #14161c; border: 1px solid #23262e;\n  color: #e8eaf0; font-size: 14px;\n  opacity: 0;\n}",
+      "js": "if (!window.anime) throw new Error(\"anime.js не загружен\");\nanime({\n  targets: root.querySelectorAll(\".m9d4xq-list li\"),\n  opacity: [0, 1],\n  translateX: [-24, 0],\n  duration: 500,\n  delay: anime.stagger(120),\n  easing: \"easeOutCubic\",\n});"
+    },
+    {
+      "id": "#m2v7qa",
+      "slug": "motion-timeline-bounce",
+      "category": "motion",
+      "title": "Таймлайн с прыжками (anime.js sequence)",
+      "tags": [
+        "anime",
+        "timeline",
+        "sequence",
+        "bounce"
+      ],
+      "weight": "js",
+      "description": "Цепочка ключевых кадров: подскок, поворот, нажатие — режиссура движения одной секвенцией. Так строят «фирменные» анимации логотипов. anime.timeline() = таймлайн с offset-ами. Библиотека 17 КБ.",
+      "html": "<div class=\"m2v7qa-stage\"><span class=\"m2v7qa-chip\">✦</span></div>",
+      "css": ".m2v7qa-stage { display: flex; align-items: center; justify-content: center; height: 120px; }\n.m2v7qa-chip {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: 56px; height: 56px; border-radius: 16px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font-size: 24px;\n}",
+      "js": "if (!window.anime) throw new Error(\"anime.js не загружен\");\nconst chip = root.querySelector(\".m2v7qa-chip\");\nanime.timeline({ loop: true })\n  .add({ targets: chip, translateY: [-28, 0], duration: 450, easing: \"easeInQuad\" })\n  .add({ targets: chip, scaleX: [1, 1.25, 1], scaleY: [1, .75, 1], duration: 180, easing: \"easeOutQuad\" }, \"-=60\")\n  .add({ targets: chip, rotate: [0, 180], duration: 400, easing: \"easeInOutQuad\" })\n  .add({ targets: chip, rotate: 180, translateY: [0, -10, 0], duration: 500, easing: \"easeOutElastic(1, .5)\" }, \"+=300\");"
+    },
+    {
+      "id": "#n9m4kq",
+      "slug": "nav-burger-morph",
+      "category": "nav",
+      "title": "Морфинг бургера в крестик",
+      "tags": [
+        "burger",
+        "menu",
+        "morph",
+        "css"
+      ],
+      "weight": "gpu",
+      "description": "Три полоски бургера складываются в крестик при открытии меню — маленький, но приятный отклик. Стандарт мобильной навигации. Только transform/opacity трёх span.",
+      "html": "<button class=\"n9m4kq-burger\" aria-label=\"Открыть меню\"><span></span><span></span><span></span></button>",
+      "css": ".n9m4kq-burger {\n  padding: 14px; border-radius: 12px; cursor: pointer;\n  background: #14161c; border: 1px solid #23262e;\n}\n.n9m4kq-burger span {\n  display: block; width: 26px; height: 2px; margin: 5px 0;\n  background: #ffd166; border-radius: 2px;\n  transition: transform .3s cubic-bezier(.22,.61,.36,1), opacity .2s ease;\n}\n.n9m4kq-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }\n.n9m4kq-burger.open span:nth-child(2) { opacity: 0; }\n.n9m4kq-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }",
+      "js": "const burger = root.querySelector('.n9m4kq-burger');\nfunction onClick() {\n  burger.classList.toggle(\"open\");\n  const open = burger.classList.contains(\"open\");\n  burger.setAttribute(\"aria-label\", open ? \"Закрыть меню\" : \"Открыть меню\");\n}\nburger.addEventListener('click', onClick);\nreturn () => burger.removeEventListener('click', onClick);"
+    },
+    {
+      "id": "#n5w2tc",
+      "slug": "nav-underline-slide",
+      "category": "nav",
+      "title": "Скользящее подчёркивание меню",
+      "tags": [
+        "nav",
+        "underline",
+        "slide",
+        "tabs"
+      ],
+      "weight": "gpu",
+      "description": "Под активным пунктом меню едет подсвеченная черта — тактильный ориентир в табах и навигации. Только transform/width с transition; позиция считается по offsetLeft пункта. Без библиотек.",
+      "html": "<nav class=\"n5w2tc-nav\">\n  <button class=\"n5w2tc-item on\">Главная</button>\n  <button class=\"n5w2tc-item\">Проекты</button>\n  <button class=\"n5w2tc-item\">Контакты</button>\n  <span class=\"n5w2tc-bar\"></span>\n</nav>",
+      "css": ".n5w2tc-nav {\n  position: relative; display: flex; gap: 4px; padding: 6px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 12px;\n}\n.n5w2tc-item {\n  padding: 10px 16px; border: none; background: none;\n  color: #9aa0ae; font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n  transition: color .2s ease;\n}\n.n5w2tc-item.on { color: #e8eaf0; }\n.n5w2tc-bar {\n  position: absolute; bottom: 4px; left: 0; height: 2px;\n  background: #ffd166; border-radius: 2px;\n  transition: transform .3s cubic-bezier(.22,.61,.36,1), width .3s cubic-bezier(.22,.61,.36,1);\n}",
+      "js": "const nav = root.querySelector('.n5w2tc-nav');\nconst bar = root.querySelector('.n5w2tc-bar');\nfunction moveBar(item) {\n  bar.style.width = item.offsetWidth + \"px\";\n  bar.style.transform = `translateX(${item.offsetLeft}px)`;\n}\nfunction onClick(e) {\n  const item = e.target.closest(\".n5w2tc-item\");\n  if (!item) return;\n  nav.querySelectorAll(\".n5w2tc-item\").forEach((i) => i.classList.remove(\"on\"));\n  item.classList.add(\"on\");\n  moveBar(item);\n}\nnav.addEventListener('click', onClick);\nmoveBar(nav.querySelector(\".n5w2tc-item.on\"));\nreturn () => nav.removeEventListener('click', onClick);"
     },
     {
       "id": "#s4k9nz",

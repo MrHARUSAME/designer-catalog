@@ -4,7 +4,7 @@ registerEntry({
   title: 'Плавающая подпись поля',
   tags: ['input', 'label', 'floating', 'css'],
   weight: 'css',
-  description: 'Подпись внутри поля при фокусе или вводе улетает наверх рамки — экономит место и выглядит современно. Стандарт для формlogin/регистрации. Чистый CSS (:placeholder-shown), без JS.',
+  description: 'Подпись внутри поля при фокусе или вводе улетает наверх рамки — экономит место и выглядит современно. Стандарт для форм логина/регистрации. Чистый CSS (:placeholder-shown), без JS.',
   html: [
     '<div class="f8h3jd-field">',
     '  <input class="f8h3jd-input" type="text" placeholder=" ">',
