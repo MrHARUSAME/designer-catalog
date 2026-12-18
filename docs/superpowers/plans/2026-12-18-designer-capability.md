@@ -260,7 +260,8 @@ git commit -m "feat: web-design skill content, designer agent body, install/migr
 Scan the working tree AND every commit in history:
 
 ```powershell
-$pattern = '(sk-[A-Za-z0-9]|api[_-]?key|token|secret|password|bearer|192\.168\.|mrharusame)'
+# pattern = secret-looking prefixes (sk-, api key, token, secret, password, bearer,
+# local IPs 192.168.*) + the machine's local account name, case-insensitive
 git grep -I -n -i -E $pattern -- .                      # working tree (tracked files)
 git grep -I -n -i -E $pattern @(git rev-list --all)     # full history
 ```
@@ -268,12 +269,14 @@ git grep -I -n -i -E $pattern @(git rev-list --all)     # full history
 Handling findings:
 - Real secrets (keys/tokens/passwords/local IPs): must NOT reach the remote. If found in history,
   rewrite/squash history (or start a fresh repo) BEFORE push — escalate to the user.
-- User-specific paths (`C:\Users\...` containing the username): the `mrharusame` pattern catches them;
-  replace with `<repo>` / relative wording in tracked docs (likely hits: docs/superpowers plans).
+- User-specific paths (`C:\Users\...` containing the account name): the account-name pattern
+  catches them; replace with `<repo>` / relative wording in tracked docs (likely hits:
+  docs/superpowers plans), then rewrite history so old blobs are clean too.
 - Confirm `.gitignore` covers `.superpowers/` and `node_modules/`; confirm nothing tracked matches
   `git ls-files | Select-String "node_modules|opencode\.json|\.env"` → empty.
-- Accepted by design: git author `MrHARUSAME <mrmrharusame@local>` (public handle, fake local email);
-  the username appearing in prose is cleaned per the rule above.
+- Git author/committer metadata is sanitized before push: name = the public GitHub handle,
+  email = GitHub noreply form (local account name must not become public). The original
+  history is kept on a local-only backup branch, never pushed.
 
 - [ ] **Step 1: Real install + verify**
 

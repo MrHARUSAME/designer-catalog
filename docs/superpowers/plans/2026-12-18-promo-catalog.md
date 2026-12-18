@@ -1,7 +1,7 @@
 # Designer Promo Catalog — Implementation Plan
 
 **Date:** 2026-12-18
-**Project root:** `designer-catalog\` (outside the current workspace; own git repo)
+**Project root:** the `designer-catalog` repo (own git repo)
 **Goal:** A local, zero-dependency catalog of interactive UI effects. One command (`node server.js`) starts a server on `http://localhost:4173`, opens the browser, and shows cards with live demos. Each card has a copyable short ID (`#` + category letter + 5-char code). The same registry (`catalog.json`) is the single source of truth for the future `designer` agent: the user gives IDs + target elements, the agent decodes them via `catalog.json`.
 
 **Promo scope (approved by user):** 2 demos per category × 14 categories = **28 cards**. If the user likes it, we expand later.
@@ -137,7 +137,7 @@ Browser execution (in `app.js`): mount = clear sandbox → inject `<style>` with
 
 **Files:** `package.json`, `server.js`, `test/server.test.js`, `.gitignore`
 
-1. `git init` in `designer-catalog`.
+1. `git init` in the `designer-catalog` repo folder.
 2. Write `package.json`:
 
 ```json
