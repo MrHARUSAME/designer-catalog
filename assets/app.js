@@ -133,7 +133,6 @@ function buildCard(entry) {
     }
   });
 
-  mount(card, entry);
   return card;
 }
 
@@ -195,8 +194,17 @@ function renderCatalog(catId) {
 
   const cards = document.createElement('div');
   cards.className = 'cards';
-  for (const e of entries) cards.appendChild(buildCard(e));
+  const built = [];
+  for (const e of entries) {
+    const card = buildCard(e);
+    built.push([card, e]);
+    cards.appendChild(card);
+  }
   view.appendChild(cards);
+  // Mount demos only after the cards are in the DOM: canvas effects measure the
+  // stage on init, and getBoundingClientRect() returns 0 for detached nodes
+  // (which would size the canvas to 1x1 and stretch it into a solid block).
+  for (const [card, e] of built) mount(card, e);
 
   const empty = document.createElement('div');
   empty.className = 'empty-note';
