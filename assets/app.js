@@ -255,6 +255,9 @@ function renderHome() {
 
   const about = document.createElement('div');
   about.className = 'home-about';
+  const aboutBorder = document.createElement('div');
+  aboutBorder.className = 'home-about-border';
+  about.appendChild(aboutBorder);
   const aboutInner = document.createElement('div');
   aboutInner.className = 'home-about-inner';
   const aboutLines = [
