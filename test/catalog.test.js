@@ -54,3 +54,13 @@ test('build: category letter mismatch throws', () => {
   assert.throws(() => build(dir, path.join(dir, 'out.json')), /implies category/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('build: embeds catalogVersion from package.json', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const out = path.join(os.tmpdir(), `catalog-ver-${Date.now()}.json`);
+  build(path.join(ROOT, 'entries'), out);
+  const written = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.equal(written.catalogVersion, pkg.version);
+  assert.equal(written.version, 1);
+  fs.rmSync(out, { force: true });
+});

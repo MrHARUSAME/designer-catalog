@@ -71,8 +71,11 @@ function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__d
     seen.add(e.id);
   }
 
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
+
   const catalog = {
     version: 1,
+    catalogVersion: pkg.version,
     generated: new Date().toISOString(),
     categories: CATEGORY_LETTER,
     entries: entries.map((e) => ({
