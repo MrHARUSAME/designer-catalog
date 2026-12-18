@@ -2,7 +2,23 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Designer Catalog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designer Catalog — каталог эффектов</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="vendor/anime.min.js" defer></script>
+<script src="vendor/three.min.js" defer></script>
+<script src="assets/app.js" defer></script>
 </head>
-<body>loading…</body>
+<body>
+<header class="topbar">
+  <h1>DESIGNER<span>CATALOG</span></h1>
+  <input id="search" type="search" placeholder="Поиск: ID, название, тег…" autocomplete="off">
+</header>
+<div class="layout">
+  <nav id="sidebar"></nav>
+  <main id="grid">
+    <div id="empty" hidden>Ничего не найдено. Попробуй другой запрос.</div>
+  </main>
+</div>
+</body>
 </html>
