@@ -20,7 +20,7 @@ const CATEGORY_LETTER = {
 };
 
 // Code charset excludes ambiguous chars: 0 o 1 l i
-const ID_RE = /^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxy]{5}$/;
+const ID_RE = /^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxyz]{5}$/;
 const WEIGHTS = ['css', 'js', 'gpu', 'heavy'];
 
 function loadEntry(file) {

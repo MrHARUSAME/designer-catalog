@@ -34,7 +34,7 @@ Code charset **excludes ambiguous chars** `0 o 1 l i`. Allowed: digits `2-9` and
 Validation regex (used in `build.js` and tests):
 
 ```
-ID_RE  = /^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxy]{5}$/
+ID_RE  = /^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxyz]{5}$/
 ```
 
 All 28 frozen IDs:

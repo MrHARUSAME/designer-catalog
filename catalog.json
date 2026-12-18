@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-18T16:40:17.421Z",
+  "generated": "2026-12-18T16:45:06.168Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -34,6 +34,125 @@
       "html": "<button class=\"b47k2q-btn\">Наведи на меня</button>",
       "css": ".b47k2q-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #ffd166;\n  background: transparent; color: #ffd166;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  border-radius: 10px; cursor: pointer;\n  transition: color .25s ease;\n}\n.b47k2q-btn::before {\n  content: \"\"; position: absolute; inset: 0; z-index: -1;\n  background: #ffd166; transform: translateX(-101%);\n  transition: transform .3s cubic-bezier(.22,.61,.36,1);\n}\n.b47k2q-btn:hover { color: #0b0c10; }\n.b47k2q-btn:hover::before { transform: translateX(0); }",
       "js": null
+    },
+    {
+      "id": "#b9w3te",
+      "slug": "btn-magnet",
+      "category": "btn",
+      "title": "Магнитная кнопка",
+      "tags": [
+        "button",
+        "magnet",
+        "cursor",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Кнопка «тянется» к курсору и пружинисто возвращается на место. Отражает внимание пользователя к действию. Применяй на единственном главном действии страницы. Стоимость низкая: только transform.",
+      "html": "<button class=\"b9w3te-btn\">Наведи курсор</button>",
+      "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
+      "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#c8q3mn",
+      "slug": "card-glow-border",
+      "category": "card",
+      "title": "Светящаяся вращающаяся рамка",
+      "tags": [
+        "border",
+        "glow",
+        "conic-gradient",
+        "css"
+      ],
+      "weight": "gpu",
+      "description": "По периметру карточки бежит светящийся градиент — «живая» рамка, привлекает внимание к важному блоку. Применяй на выделенных карточках (тариф, фичa). Чистый CSS: вращается псевдоэлемент под маской, transform-friendly.",
+      "html": "<div class=\"c8q3mn-wrap\"><div class=\"c8q3mn-inner\"><h3>Выделенный тариф</h3><p>Рамка вращается — блок сразу бросается в глаза.</p></div></div>",
+      "css": ".c8q3mn-wrap {\n  position: relative; border-radius: 16px; overflow: hidden; padding: 2px;\n}\n.c8q3mn-wrap::before {\n  content: \"\"; position: absolute; inset: -150%;\n  background: conic-gradient(#ffd166, transparent 30%, #fb7185 55%, transparent 80%);\n  animation: c8q3mn-spin 3s linear infinite;\n}\n.c8q3mn-inner {\n  position: relative; z-index: 1; border-radius: 14px;\n  background: #14161c; padding: 22px 26px; color: #e8eaf0;\n}\n.c8q3mn-inner h3 { margin: 0 0 8px; font-size: 17px; }\n.c8q3mn-inner p { margin: 0; font-size: 13.5px; color: #9aa0ae; }\n@keyframes c8q3mn-spin { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#c5t8hv",
+      "slug": "card-tilt-3d",
+      "category": "card",
+      "title": "3D-наклон карточки к курсору",
+      "tags": [
+        "tilt",
+        "3d",
+        "perspective",
+        "js"
+      ],
+      "weight": "gpu",
+      "description": "Карточка наклоняется вслед за курсором (rotateX/rotateY с перспективой) — ощущение объёма без WebGL. Применяй на карточках проектов, тарифов, товаров. Только transform — GPU-friendly.",
+      "html": "<div class=\"c5t8hv-wrap\"><div class=\"c5t8hv-card\"><h3>Карточка проекта</h3><p>Наведи курсор — карточка наклоняется к нему и возвращается на место.</p></div></div>",
+      "css": ".c5t8hv-wrap { perspective: 800px; }\n.c5t8hv-card {\n  width: 260px; padding: 22px 24px; border-radius: 14px;\n  background: linear-gradient(160deg, #1b1e27, #14161c);\n  border: 1px solid #2b2f3a; color: #e8eaf0;\n  will-change: transform; transform-style: preserve-3d;\n  transition: transform .18s ease-out;\n}\n.c5t8hv-card h3 { margin: 0 0 8px; font-size: 17px; color: #ffd166; }\n.c5t8hv-card p { margin: 0; font-size: 13.5px; color: #9aa0ae; }",
+      "js": "const wrap = root.querySelector('.c5t8hv-wrap');\nconst card = root.querySelector('.c5t8hv-card');\nfunction onMove(e) {\n  const r = wrap.getBoundingClientRect();\n  const px = (e.clientX - r.left) / r.width - .5;\n  const py = (e.clientY - r.top) / r.height - .5;\n  card.style.transition = \"transform 0s\";\n  card.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 14).toFixed(2)}deg)`;\n}\nfunction onLeave() {\n  card.style.transition = \"\";\n  card.style.transform = \"\";\n}\nwrap.addEventListener('pointermove', onMove);\nwrap.addEventListener('pointerleave', onLeave);\nreturn () => {\n  wrap.removeEventListener('pointermove', onMove);\n  wrap.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#h5v2kq",
+      "slug": "hover-like-bounce",
+      "category": "hover",
+      "title": "Лайк-кнопка с прыжком иконки",
+      "tags": [
+        "like",
+        "micro",
+        "toggle",
+        "js"
+      ],
+      "weight": "gpu",
+      "description": "Клик — сердечко «подпрыгивает» и загорается цветом, счётчик увеличивается. Классическая микро-награда: пользователь видит откликсистемы на действие. Применяй в лайках, подписках, добавлении в избранное. Только transform/opacity — дёшево.",
+      "html": "<button class=\"h5v2kq-like\" aria-pressed=\"false\"><span class=\"h5v2kq-ico\">&#9825;</span><span class=\"h5v2kq-num\">128</span></button>",
+      "css": ".h5v2kq-like {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 10px 18px; border-radius: 999px;\n  border: 1px solid #23262e; background: #14161c; color: #9aa0ae;\n  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.h5v2kq-ico { font-size: 18px; line-height: 1; display: inline-block; }\n.h5v2kq-like.on { color: #fb7185; border-color: #fb7185; }\n.h5v2kq-like.on .h5v2kq-ico { color: #fb7185; animation: h5v2kq-pop .45s cubic-bezier(.22,.61,.36,1); }\n@keyframes h5v2kq-pop {\n  0% { transform: scale(1); }\n  40% { transform: scale(1.5); }\n  70% { transform: scale(.9); }\n  100% { transform: scale(1); }\n}",
+      "js": "const btn = root.querySelector('.h5v2kq-like');\nconst num = root.querySelector('.h5v2kq-num');\nlet count = 128;\nfunction onClick() {\n  const on = btn.classList.toggle(\"on\");\n  btn.setAttribute(\"aria-pressed\", String(on));\n  count += on ? 1 : -1;\n  num.textContent = String(count);\n}\nbtn.addEventListener('click', onClick);\nreturn () => btn.removeEventListener('click', onClick);"
+    },
+    {
+      "id": "#h8n4wz",
+      "slug": "hover-ripple",
+      "category": "hover",
+      "title": "Ripple-эффект по клику",
+      "tags": [
+        "ripple",
+        "click",
+        "material",
+        "js"
+      ],
+      "weight": "gpu",
+      "description": "Из точки клика расходится круговая волна — материал-дизайн отклика. Показывает, что система «приняла» нажатие. Применяй на кнопках и списках в плотных интерфейсах. Только transform/opacity, удаляется после анимации.",
+      "html": "<button class=\"h8n4wz-btn\">Кликни по мне</button>",
+      "css": ".h8n4wz-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #7dd3fc; border-radius: 10px;\n  background: transparent; color: #7dd3fc;\n  font: 600 15px/1 system-ui, sans-serif; cursor: pointer;\n}\n.h8n4wz-ripple {\n  position: absolute; border-radius: 50%; pointer-events:none;\n  background: rgba(125, 211, 252, .45);\n  transform: scale(0); opacity: 1;\n  animation: h8n4wz-rip .6s ease-out forwards;\n}\n@keyframes h8n4wz-rip {\n  to { transform: scale(3); opacity: 0; }\n}",
+      "js": "const btn = root.querySelector('.h8n4wz-btn');\nfunction onClick(e) {\n  const r = btn.getBoundingClientRect();\n  const size = Math.max(r.width, r.height);\n  const dot = document.createElement(\"span\");\n  dot.className = \"h8n4wz-ripple\";\n  dot.style.width = dot.style.height = size + \"px\";\n  dot.style.left = (e.clientX - r.left - size / 2) + \"px\";\n  dot.style.top = (e.clientY - r.top - size / 2) + \"px\";\n  btn.appendChild(dot);\n  dot.addEventListener(\"animationend\", () => dot.remove());\n}\nbtn.addEventListener('click', onClick);\nreturn () => {\n  btn.removeEventListener('click', onClick);\n  btn.querySelectorAll(\".h8n4wz-ripple\").forEach((d) => d.remove());\n};"
+    },
+    {
+      "id": "#t2n5kw",
+      "slug": "txt-split-reveal",
+      "category": "txt",
+      "title": "Посимвольное появление заголовка",
+      "tags": [
+        "split",
+        "reveal",
+        "typography",
+        "js"
+      ],
+      "weight": "gpu",
+      "description": "Заголовок разбивается на буквы, и они всплывают по очереди с лёгким сдвигом — «кинематографичный» вход текста. Применяй на hero-заголовках и крупных акцентах. Только opacity/transform, без библиотек.",
+      "html": "<h2 class=\"t2n5kw-title\">Слово за словом</h2>",
+      "css": ".t2n5kw-title {\n  margin: 0; font: 800 clamp(24px, 4vw, 40px)/1.15 system-ui, sans-serif;\n  letter-spacing: -.01em; color: #e8eaf0;\n}\n.t2n5kw-title span {\n  display: inline-block; opacity: 0;\n  transform: translateY(.6em);\n  animation: t2n5kw-in .5s cubic-bezier(.22,.61,.36,1) forwards;\n}\n@keyframes t2n5kw-in {\n  to { opacity: 1; transform: translateY(0); }\n}",
+      "js": "const title = root.querySelector('.t2n5kw-title');\nconst text = title.textContent;\ntitle.textContent = \"\";\nconst frag = document.createDocumentFragment();\n[...text].forEach((ch, i) => {\n  const s = document.createElement(\"span\");\n  s.textContent = ch === \" \" ? \"\\u00A0\" : ch;\n  s.style.animationDelay = (i * 35) + \"ms\";\n  frag.appendChild(s);\n});\ntitle.appendChild(frag);"
+    },
+    {
+      "id": "#t7x4qa",
+      "slug": "txt-typewriter",
+      "category": "txt",
+      "title": "Эффект печатной машинки",
+      "tags": [
+        "typewriter",
+        "typing",
+        "caret",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Текст «печатается» посимвольно с мигающим кареткой-курсором. Живой акцент для подзаголовков и статусов. Применяй дозированно: один раз за экран. Интервал очищается при перемонтировании демо.",
+      "html": "<span class=\"t7x4qa-text\"></span><span class=\"t7x4qa-caret\"></span>",
+      "css": ".t7x4qa-text { font: 600 20px/1.4 ui-monospace, Consolas, monospace; color: #e8eaf0; }\n.t7x4qa-caret {\n  display: inline-block; width: 2px; height: 1.2em;\n  margin-left: 3px; vertical-align: text-bottom;\n  background: #ffd166; animation: t7x4qa-blink 1s steps(1) infinite;\n}\n@keyframes t7x4qa-blink { 50% { opacity: 0; } }",
+      "js": "const textEl = root.querySelector('.t7x4qa-text');\nconst phrase = \"Скорость — это уважение к пользователю.\";\nlet i = 0;\nconst timer = setInterval(() => {\n  textEl.textContent = phrase.slice(0, ++i);\n  if (i >= phrase.length) clearInterval(timer);\n}, 45);\nreturn () => clearInterval(timer);"
     }
   ]
 }
