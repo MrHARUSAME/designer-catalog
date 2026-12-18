@@ -20,7 +20,6 @@ const CATEGORY_LABEL = {
 };
 
 const PAGES = [
-  { id: 'home', label: 'Плакат' },
   { id: 'all', label: 'Все эффекты' },
   ...CATEGORY_ORDER.map((c) => ({ id: c, label: CATEGORY_LABEL[c] })),
 ];
