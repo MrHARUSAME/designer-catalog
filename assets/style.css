@@ -207,7 +207,7 @@ body.home .layout { grid-template-columns: 1fr; }
 .stat b { color: var(--accent); }
 .home-about {
   position: relative;
-  max-width: 620px;
+  max-width: 780px;
   margin: 22px auto 30px;
   text-align: left;
 }
