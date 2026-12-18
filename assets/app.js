@@ -269,7 +269,7 @@ function renderHome() {
 
 function startCanvas(canvas) {
   const ctx = canvas.getContext('2d');
-  const N = 150;
+  const N = 250;
   const nodes = Array.from({ length: N }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
