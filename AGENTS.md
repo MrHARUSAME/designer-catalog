@@ -79,4 +79,13 @@ Do not revisit these without an explicit user request:
 
 ## Backlog
 
-- v1.0.0 baseline pending
+- v1.0.0 released (2026-12-19) — baseline: 28 effects, 14 categories, shipped
+  through the release pipeline itself (tag `v1.0.0` + GitHub Release with the
+  auto-generated changelog).
+- Next: expand the effect catalog — propose the per-category candidate list to
+  the user for approval, then add entries via the canonical flow; the first
+  batch ships as v1.1.0.
+- Deferred improvements (minor, from the v1.0.0 review; non-blocking): guard
+  `build()` after the package.json rewrite in release.js; re-print the notes
+  when `gh release create` fails; Russian plural agreement in «N эффектов» for
+  N=1.
