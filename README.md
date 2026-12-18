@@ -48,7 +48,7 @@ node install.js --verify   # проверка установки
 Дай агенту ссылку на репозиторий — он выполнит:
 
 ```
-git clone <URL репозитория> && cd designer-catalog && node install.js && node install.js --verify
+git clone https://github.com/MrHARUSAME/designer-catalog && cd designer-catalog && node install.js && node install.js --verify
 ```
 
 затем `/reload` в OpenCode. Опционально для браузера каталога: `node server.js` →
