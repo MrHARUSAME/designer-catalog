@@ -30,13 +30,11 @@ const search = document.getElementById('search');
 
 let catalog = null;
 let pageCleanup = null;
-let searchQuery = '';
 
 /* ---------- routing ---------- */
 
-function parseHash() {
-  const h = (location.hash || '#home').slice(1);
-  return PAGES.some((p) => p.id === h) ? h : 'home';
+function route() {
+  return CatalogLib.parseRoute(location.hash, PAGES.map((p) => p.id));
 }
 
 function navigate(id) {
@@ -92,8 +90,6 @@ function mount(card, entry) {
 function buildCard(entry) {
   const card = document.createElement('article');
   card.className = 'card';
-  card.dataset.search = [entry.id, entry.title, entry.description, (entry.tags || []).join(' '), CATEGORY_LABEL[entry.category]]
-    .join(' ').toLowerCase();
 
   card.innerHTML = `
     <div class="card-head">
@@ -164,19 +160,77 @@ function renderSidebar(active) {
 
 /* ---------- catalog pages ---------- */
 
-function applyFilter() {
-  const q = searchQuery.trim().toLowerCase();
-  let any = false;
-  for (const card of view.querySelectorAll('.card')) {
-    const show = !q || card.dataset.search.includes(q);
-    card.style.display = show ? '' : 'none';
-    if (show) any = true;
+// Renders one page of cards (30 per page) plus the pager when needed.
+// Shared by category pages and the search results page.
+function renderCardsPage(entries, page, hashForPage) {
+  const pages = CatalogLib.pageCount(entries.length);
+  const current = Math.min(Math.max(1, page), pages);
+  const slice = CatalogLib.pageSlice(entries, current);
+
+  const cards = document.createElement('div');
+  cards.className = 'cards';
+  const built = [];
+  for (const e of slice) {
+    const card = buildCard(e);
+    built.push([card, e]);
+    cards.appendChild(card);
   }
-  const empty = view.querySelector('.empty-note');
-  if (empty) empty.hidden = any || q === '';
+  view.appendChild(cards);
+  // Mount demos only after the cards are in the DOM: canvas effects measure the
+  // stage on init, and getBoundingClientRect() returns 0 for detached nodes
+  // (which would size the canvas to 1x1 and stretch it into a solid block).
+  for (const [card, e] of built) mount(card, e);
+
+  if (pages > 1) {
+    const pager = document.createElement('nav');
+    pager.className = 'pager';
+    pager.setAttribute('aria-label', 'Страницы');
+    renderPager(pager, pages, current, hashForPage);
+    view.appendChild(pager);
+  }
+  if (current > 1) cards.scrollIntoView({ block: 'start' });
 }
 
-function renderCatalog(catId) {
+function renderPager(container, pages, current, hashForPage) {
+  const mkButton = (label, target, opts) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    if (opts && opts.disabled) b.disabled = true;
+    else if (opts && opts.active) b.className = 'active';
+    else b.addEventListener('click', () => { location.hash = hashForPage(target); });
+    return b;
+  };
+
+  container.appendChild(mkButton('‹', current - 1, { disabled: current <= 1 }));
+
+  const nums = [];
+  if (pages <= 7) {
+    for (let n = 1; n <= pages; n++) nums.push(n);
+  } else {
+    nums.push(1);
+    const from = Math.max(2, current - 1);
+    const to = Math.min(pages - 1, current + 1);
+    if (from > 2) nums.push('gap');
+    for (let n = from; n <= to; n++) nums.push(n);
+    if (to < pages - 1) nums.push('gap');
+    nums.push(pages);
+  }
+  for (const n of nums) {
+    if (n === 'gap') {
+      const s = document.createElement('span');
+      s.className = 'pager-gap';
+      s.textContent = '…';
+      container.appendChild(s);
+    } else {
+      container.appendChild(mkButton(String(n), n, { active: n === current }));
+    }
+  }
+
+  container.appendChild(mkButton('›', current + 1, { disabled: current >= pages }));
+}
+
+function renderCatalog(catId, page) {
   const entries = catId === 'all'
     ? catalog.entries
     : catalog.entries.filter((e) => e.category === catId);
@@ -192,27 +246,35 @@ function renderCatalog(catId) {
   head.append(h1, sub);
   view.appendChild(head);
 
-  const cards = document.createElement('div');
-  cards.className = 'cards';
-  const built = [];
-  for (const e of entries) {
-    const card = buildCard(e);
-    built.push([card, e]);
-    cards.appendChild(card);
+  renderCardsPage(entries, page, (n) => '#' + catId + '/' + n);
+}
+
+function renderSearch(query, page) {
+  const results = CatalogLib.searchAll(catalog.entries, query);
+  const hasQuery = !!query.trim();
+
+  const head = document.createElement('div');
+  head.className = 'page-head';
+  const h1 = document.createElement('h1');
+  h1.textContent = 'Результаты поиска';
+  const sub = document.createElement('p');
+  sub.textContent = !hasQuery
+    ? 'Введи запрос в строку поиска и нажми Enter.'
+    : `Найдено по запросу «${query}» — ${results.length}.`;
+  head.append(h1, sub);
+  view.appendChild(head);
+
+  if (!hasQuery) return;
+
+  if (results.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-note';
+    empty.textContent = 'Ничего не найдено. Попробуй другой запрос.';
+    view.appendChild(empty);
+    return;
   }
-  view.appendChild(cards);
-  // Mount demos only after the cards are in the DOM: canvas effects measure the
-  // stage on init, and getBoundingClientRect() returns 0 for detached nodes
-  // (which would size the canvas to 1x1 and stretch it into a solid block).
-  for (const [card, e] of built) mount(card, e);
 
-  const empty = document.createElement('div');
-  empty.className = 'empty-note';
-  empty.hidden = true;
-  empty.textContent = 'Ничего не найдено. Попробуй другой запрос.';
-  view.appendChild(empty);
-
-  applyFilter();
+  renderCardsPage(results, page, (n) => '#search/' + encodeURIComponent(query) + '/' + n);
 }
 
 /* ---------- home poster ---------- */
@@ -442,25 +504,24 @@ function startCanvas(canvas) {
 /* ---------- router ---------- */
 
 function render() {
-  const page = parseHash();
-  document.body.classList.toggle('home', page === 'home');
+  const r = route();
+  document.body.classList.toggle('home', r.name === 'home');
   if (pageCleanup) {
     try { pageCleanup(); } catch {}
     pageCleanup = null;
   }
   view.innerHTML = '';
-  renderSidebar(page);
-  if (page === 'home') renderHome();
-  else renderCatalog(page);
+  renderSidebar(r.name === 'catalog' ? r.cat : '');
+  if (r.name === 'home') renderHome();
+  else if (r.name === 'catalog') renderCatalog(r.cat, r.page);
+  else renderSearch(r.query, r.page);
 }
 
-search.addEventListener('input', () => {
-  searchQuery = search.value;
-  if (parseHash() === 'home') {
-    navigate('all'); // home has no cards to filter — jump to catalog
-    return;
-  }
-  applyFilter();
+search.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const q = search.value.trim();
+  if (!q) return;
+  location.hash = '#search/' + encodeURIComponent(q) + '/1';
 });
 
 window.addEventListener('hashchange', render);

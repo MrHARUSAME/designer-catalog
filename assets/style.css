@@ -160,6 +160,23 @@ body.home .layout { grid-template-columns: 1fr; }
 .page-head { margin-bottom: 16px; }
 .page-head h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
 .page-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.cards { scroll-margin-top: 76px; }
+.pager {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  justify-content: center; align-items: center;
+  margin: 26px 0 8px;
+}
+.pager button {
+  min-width: 36px; padding: 7px 10px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: none; color: var(--muted);
+  font: inherit; font-size: 14px;
+  cursor: pointer;
+}
+.pager button:hover:not(:disabled) { background: var(--surface); color: var(--text); }
+.pager button.active { color: var(--accent); border-color: var(--accent); }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager-gap { color: var(--muted); padding: 0 2px; }
 .home {
   position: relative;
   min-height: calc(100vh - 120px);
