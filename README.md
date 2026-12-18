@@ -24,6 +24,7 @@ node server.js
 | `npm run build` | пересобрать `catalog.json` из папки `entries/` |
 | `npm test` | запустить тесты |
 | `npm run install:opencode` | установить скилл и агента в OpenCode (`~/.config/opencode`) |
+| npm run release | выпустить новую версию: changelog, тег, GitHub Release |
 
 ## Установка интеграции в OpenCode
 
@@ -115,6 +116,34 @@ http://localhost:4173.
 Ошибка в шаблоне? `build.js` укажет файл и причину — каталог не пересобирается, пока
 есть невалидные эффекты.
 
+## Релизы
+
+Выпуск новой версии — одна команда:
+
+```
+npm run release                # minor (по умолчанию)
+npm run release patch          # patch
+npm run release major          # major
+npm run release -- --dry-run   # предпросмотр заметок: ничего не пишет и не тегирует
+```
+
+Какой kind выбирать:
+
+- **minor** — добавлены новые эффекты;
+- **patch** — правки описаний и текстов существующих эффектов;
+- **major** — ломающие изменения или удаление эффектов.
+
+Полный поток: проверка чистого рабочего дерева → тесты → bump версии в `package.json`
+→ пересборка `catalog.json` → коммит `release: v<version>` и тег `v<version>` → push →
+GitHub Release через `gh` CLI. Заметки (changelog) строятся автоматически из diff папки
+`entries/` между предыдущим тегом и HEAD; первый выпуск помечается как «Первый публичный
+релиз». Повторно выпустить ту же версию нельзя — тег-защита остановит скрипт.
+
+Если `gh` не найден (ни в PATH, ни в `%USERPROFILE%\.local\bin\`), скрипт напечатает
+готовые заметки и ссылку для ручного релиза:
+`https://github.com/MrHARUSAME/designer-catalog/releases/new/v<version>`. Откройте её,
+выберите тег `v<version>`, вставьте заметки и нажмите «Publish release».
+
 ## Структура
 
 ```
@@ -124,6 +153,7 @@ catalog.json  реестр: ID → код + описание + вес (един�
 assets/       UI каталога
 server.js     статический сервер + /api/health
 build.js      валидация и сборка catalog.json
+release.js  выпуск версий: changelog + тег + GitHub Release
 install.js    установка скилла и агента в OpenCode
 opencode/     исходники интеграции: skills/web-design/ + agents/designer.md
 test/         тесты сервера, реестра и инсталлятора
