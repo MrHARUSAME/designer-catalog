@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "generated": "2026-12-18T16:40:17.421Z",
+  "categories": {
+    "3": "3d",
+    "b": "btn",
+    "h": "hover",
+    "t": "txt",
+    "c": "card",
+    "g": "bg",
+    "s": "scroll",
+    "x": "transition",
+    "l": "loader",
+    "f": "form",
+    "n": "nav",
+    "v": "fx",
+    "m": "motion",
+    "d": "desktop"
+  },
+  "entries": [
+    {
+      "id": "#b47k2q",
+      "slug": "btn-hover-fill",
+      "category": "btn",
+      "title": "Заливка кнопки при наведении",
+      "tags": [
+        "button",
+        "hover",
+        "fill",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Фон кнопки заполняется цветом слева направо при наведении курсора. Чистый CSS, анимация на transform (GPU), почти нулевая стоимость. Применяй на главных кнопках действия: «Сканировать», «Купить», «Начать».",
+      "html": "<button class=\"b47k2q-btn\">Наведи на меня</button>",
+      "css": ".b47k2q-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #ffd166;\n  background: transparent; color: #ffd166;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  border-radius: 10px; cursor: pointer;\n  transition: color .25s ease;\n}\n.b47k2q-btn::before {\n  content: \"\"; position: absolute; inset: 0; z-index: -1;\n  background: #ffd166; transform: translateX(-101%);\n  transition: transform .3s cubic-bezier(.22,.61,.36,1);\n}\n.b47k2q-btn:hover { color: #0b0c10; }\n.b47k2q-btn:hover::before { transform: translateX(0); }",
+      "js": null
+    }
+  ]
+}
