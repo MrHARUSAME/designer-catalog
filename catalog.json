@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T19:55:11.110Z",
+  "generated": "2026-12-19T20:54:59.214Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -231,15 +231,15 @@
         "css"
       ],
       "weight": "css",
-      "description": "Три гигантских скруглённых слоя медленно вращаются внутри маски сцены — их края колышутся, как волны. Чистый CSS, без JS.",
+      "description": "Три куполообразных слоя медленно покачиваются внутри маски сцены — их края колышутся, как волны. Чистый CSS, без JS.",
       "i18n": {
         "en": {
           "title": "Layered waves",
-          "description": "Three giant rounded layers slowly rotate inside a masked stage — their edges sway like waves. Pure CSS, no JS."
+          "description": "Three dome-shaped layers slowly rock inside a masked stage — their edges sway like waves. Pure CSS, no JS."
         }
       },
       "html": "<div class=\"w5k8n-stage\">\n  <span class=\"w5k8n-wave w5k8n-wave-1\"></span>\n  <span class=\"w5k8n-wave w5k8n-wave-2\"></span>\n  <span class=\"w5k8n-wave w5k8n-wave-3\"></span>\n</div>",
-      "css": ".w5k8n-stage {\n  position: relative; overflow: hidden; width: 100%; height: 170px;\n  border-radius: 8px; background: linear-gradient(180deg, #0b1220, #111c33);\n}\n.w5k8n-wave {\n  position: absolute; left: 50%; aspect-ratio: 1; width: 190%;\n  border-radius: 38%;\n  will-change: transform;\n}\n.w5k8n-wave-1 { bottom: -78%; background: rgba(99, 102, 241, .28); animation: w5k8n-spin 16s linear infinite; }\n.w5k8n-wave-2 { bottom: -72%; background: rgba(56, 189, 248, .24); animation: w5k8n-spin 12s linear infinite reverse; }\n.w5k8n-wave-3 { bottom: -66%; background: rgba(125, 211, 252, .2); animation: w5k8n-spin 8s linear infinite; }\n@keyframes w5k8n-spin {\n  from { transform: translateX(-50%) rotate(0deg); }\n  to { transform: translateX(-50%) rotate(360deg); }\n}",
+      "css": ".w5k8n-stage {\n  position: relative; overflow: hidden; width: 100%; height: 170px;\n  border-radius: 8px; background: linear-gradient(180deg, #0b1220, #111c33);\n}\n.w5k8n-wave {\n  position: absolute; left: 50%;\n  border-radius: 50% 50% 0 0 / 100% 100% 0 0;\n  will-change: transform;\n}\n.w5k8n-wave-1 { width: 170%; height: 240px; bottom: -125px; background: rgba(99, 102, 241, .28); animation: w5k8n-rock 16s ease-in-out infinite; }\n.w5k8n-wave-2 { width: 155%; height: 200px; bottom: -100px; background: rgba(56, 189, 248, .24); animation: w5k8n-rock 12s ease-in-out infinite reverse; }\n.w5k8n-wave-3 { width: 140%; height: 170px; bottom: -80px; background: rgba(125, 211, 252, .2); animation: w5k8n-rock 8s ease-in-out infinite; }\n@keyframes w5k8n-rock {\n  0%, 100% { transform: translateX(-50%) rotate(-5deg); }\n  50% { transform: translateX(-50%) rotate(5deg); }\n}",
       "js": null
     },
     {
@@ -818,7 +818,7 @@
       },
       "html": "<div class=\"m3k7q-stage\">\n  <label class=\"m3k7q-field\">\n    <span class=\"m3k7q-label\">{{label}}</span>\n    <input class=\"m3k7q-input\" type=\"password\" placeholder=\"••••••••\" autocomplete=\"off\">\n    <span class=\"m3k7q-track\"><span class=\"m3k7q-fill\" data-level=\"0\"></span></span>\n  </label>\n</div>",
       "css": ".m3k7q-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.m3k7q-field { width: 220px; display: flex; flex-direction: column; gap: 8px; }\n.m3k7q-label { color: #8b93a7; font: 500 12px system-ui, sans-serif; }\n.m3k7q-input {\n  padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3d;\n  background: #14161c; color: #e8ecf5; outline: none;\n  font: 500 14px system-ui, sans-serif;\n}\n.m3k7q-input:focus { border-color: #7dd3fc; }\n.m3k7q-track { height: 6px; border-radius: 3px; background: #1c202b; overflow: hidden; }\n.m3k7q-fill {\n  display: block; height: 100%; width: 0; border-radius: 3px;\n  background: #fb7185; transition: width .35s ease, background-color .35s ease;\n}\n.m3k7q-fill[data-level=\"1\"] { width: 25%; background: #fb7185; }\n.m3k7q-fill[data-level=\"2\"] { width: 50%; background: #fbbf24; }\n.m3k7q-fill[data-level=\"3\"] { width: 75%; background: #a3e635; }\n.m3k7q-fill[data-level=\"4\"] { width: 100%; background: #ffd166; }",
-      "js": "const input = root.querySelector(\".m3k7q-input\");\nconst fill = root.querySelector(\".m3k7q-fill\");\nfunction score(v) {\n  let s = 0;\n  if (v.length >= 8) s++;\n  if (v.length >= 12) s++;\n  if (/\\d/.test(v)) s++;\n  if (/[^a-zA-Z0-9]/.test(v)) s++;\n  return v ? Math.min(s, 4) : 0;\n}\nfunction onInput() {\n  fill.dataset.level = String(score(input.value));\n}\ninput.addEventListener(\"input\", onInput);\nreturn () => input.removeEventListener(\"input\", onInput);"
+      "js": "const input = root.querySelector(\".m3k7q-input\");\nconst fill = root.querySelector(\".m3k7q-fill\");\nfunction score(v) {\n  let s = 0;\n  if (v.length >= 8) s++;\n  if (v.length >= 12) s++;\n  if (v.length >= 16) s++;\n  if (/\\d/.test(v)) s++;\n  if (/[^a-zA-Z0-9]/.test(v)) s++;\n  return v ? Math.min(s, 4) : 0;\n}\nfunction onInput() {\n  fill.dataset.level = String(score(input.value));\n}\ninput.addEventListener(\"input\", onInput);\nreturn () => input.removeEventListener(\"input\", onInput);"
     },
     {
       "id": "#f3v7we",
@@ -1761,7 +1761,7 @@
         "p3": "Третья"
       },
       "html": "<div class=\"k3m7v-stage\">\n  <div class=\"k3m7v-scroll\">\n    <section class=\"k3m7v-panel k3m7v-p1\">{{p1}}</section>\n    <section class=\"k3m7v-panel k3m7v-p2\">{{p2}}</section>\n    <section class=\"k3m7v-panel k3m7v-p3\">{{p3}}</section>\n  </div>\n</div>",
-      "css": ".k3m7v-stage {\n  width: 100%; height: 170px; border-radius: 8px;\n  background: #0e1016; overflow: hidden;\n}\n.k3m7v-scroll { height: 100%; overflow-y: auto; padding: 12px; box-sizing: border-box; }\n.k3m7v-panel {\n  position: sticky; height: 146px; margin-bottom: 12px;\n  display: grid; place-items: center; border-radius: 12px;\n  color: #e8ecf5; font: 600 14px system-ui, sans-serif;\n}\n.k3m7v-p1 { top: 0; background: #1a2030; }\n.k3m7v-p2 { top: 14px; background: #232b45; }\n.k3m7v-p3 { top: 28px; background: #2e3a5c; }",
+      "css": ".k3m7v-stage {\n  width: 100%; height: 170px; border-radius: 8px;\n  background: #0e1016; overflow: hidden;\n}\n.k3m7v-scroll { height: 100%; overflow-y: auto; padding: 12px; box-sizing: border-box; }\n.k3m7v-panel {\n  position: sticky; height: 86px; margin-bottom: 12px;\n  display: grid; place-items: start center; padding-top: 4px;\n  border-radius: 12px; color: #e8ecf5;\n  font: 600 14px system-ui, sans-serif;\n}\n.k3m7v-p1 { top: 0; background: #1a2030; }\n.k3m7v-p2 { top: 24px; background: #232b45; }\n.k3m7v-p3 { top: 48px; background: #2e3a5c; }",
       "js": null
     },
     {

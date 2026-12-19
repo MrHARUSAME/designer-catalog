@@ -52,6 +52,7 @@ registerEntry({
     '  let s = 0;',
     '  if (v.length >= 8) s++;',
     '  if (v.length >= 12) s++;',
+    '  if (v.length >= 16) s++;',
     '  if (/\\d/.test(v)) s++;',
     '  if (/[^a-zA-Z0-9]/.test(v)) s++;',
     '  return v ? Math.min(s, 4) : 0;',
