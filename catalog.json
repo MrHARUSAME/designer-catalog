@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.2.2",
-  "generated": "2026-12-19T17:47:23.376Z",
+  "generated": "2026-12-19T17:48:37.268Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -713,6 +713,35 @@
       },
       "html": "<label class=\"fy7rzj-toggle\">\n  <input type=\"checkbox\" class=\"fy7rzj-input\" aria-label=\"{{label}}\">\n  <span class=\"fy7rzj-track\"><span class=\"fy7rzj-knob\"></span></span>\n  <span class=\"fy7rzj-label\">{{label}}</span>\n</label>",
       "css": ".fy7rzj-toggle {\n  position: relative; display: inline-flex; align-items: center; gap: 12px;\n  color: #e8eaf0; font: 500 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.fy7rzj-input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.fy7rzj-track {\n  position: relative; flex: none; width: 52px; height: 28px;\n  border-radius: 999px; background: #23262e; border: 1px solid #2a2e38;\n  transition: background .25s ease, border-color .25s ease;\n}\n.fy7rzj-knob {\n  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;\n  border-radius: 50%; background: #8a8f9c;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;\n}\n.fy7rzj-input:checked + .fy7rzj-track { background: #ffd166; border-color: #ffd166; }\n.fy7rzj-input:checked + .fy7rzj-track .fy7rzj-knob { transform: translateX(24px); background: #0b0c10; }\n.fy7rzj-input:focus-visible + .fy7rzj-track { outline: 2px solid #ffd166; outline-offset: 2px; }",
+      "js": null
+    },
+    {
+      "id": "#v2k9qm",
+      "slug": "fx-crt-scanlines",
+      "category": "fx",
+      "title": "CRT-сканлайны с мерцанием",
+      "tags": [
+        "crt",
+        "retro",
+        "scanlines",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Эмуляция старого монитора: горизонтальные сканлайны, бегущая полоса и лёгкое мерцание текста. Чистый CSS поверх тёмного «экрана».",
+      "i18n": {
+        "en": {
+          "title": "CRT scanlines with flicker",
+          "description": "An old-monitor emulation: horizontal scanlines, a rolling band and a subtle text flicker. Pure CSS over a dark screen.",
+          "demo": {
+            "screenText": "SYSTEM ONLINE"
+          }
+        }
+      },
+      "demo": {
+        "screenText": "РЕЖИМ ОНЛАЙН"
+      },
+      "html": "<div class=\"v2k9qm-screen\">\n  <div class=\"v2k9qm-glow\"></div>\n  <div class=\"v2k9qm-text\">{{screenText}}</div>\n  <div class=\"v2k9qm-scan\"></div>\n</div>",
+      "css": ".v2k9qm-screen {\n  position: relative; width: 100%; height: 170px; overflow: hidden;\n  border-radius: 8px; background: #05070c;\n  display: grid; place-items: center;\n}\n.v2k9qm-glow {\n  position: absolute; inset: 0;\n  background: radial-gradient(ellipse at 50% 45%, rgba(125, 211, 252, .12), transparent 60%);\n}\n.v2k9qm-text {\n  position: relative; color: #9ef0ff;\n  font: 600 16px ui-monospace, SFMono-Regular, Menlo, monospace;\n  letter-spacing: .18em; text-shadow: 0 0 8px rgba(125, 211, 252, .8);\n  animation: v2k9qm-flicker 3s ease infinite;\n}\n.v2k9qm-scan {\n  position: absolute; inset: 0; pointer-events: none;\n  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 3px);\n}\n.v2k9qm-scan::after {\n  content: \"\"; position: absolute; left: 0; right: 0; height: 28px;\n  top: 0; background: linear-gradient(transparent, rgba(125, 211, 252, .08), transparent);\n  animation: v2k9qm-roll 4s linear infinite;\n}\n@keyframes v2k9qm-flicker {\n  0%, 91%, 94%, 96%, 100% { opacity: 1; }\n  92% { opacity: .82; }\n  95% { opacity: .9; }\n}\n@keyframes v2k9qm-roll {\n  from { transform: translateY(-30px); }\n  to { transform: translateY(180px); }\n}",
       "js": null
     },
     {
@@ -1498,6 +1527,37 @@
       "js": "const demo = root.querySelector('.x4k9nz-demo');\nconst go = root.querySelector('.x4k9nz-go');\nlet timer = 0;\nfunction onClick() {\n  if (demo.classList.contains(\"run\")) return;\n  demo.classList.add(\"run\");\n  timer = setTimeout(() => {\n    demo.classList.toggle(\"b\");\n    demo.classList.toggle(\"a\");\n  }, 450);\n  setTimeout(() => demo.classList.remove(\"run\"), 950);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
     },
     {
+      "id": "#x7h4kq",
+      "slug": "transition-page-flip",
+      "category": "transition",
+      "title": "Переворот страницы",
+      "tags": [
+        "transition",
+        "flip",
+        "3d",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Панель переворачивается на 180° по клику — checkbox-hack, preserve-3d и backface-visibility. Без JS.",
+      "i18n": {
+        "en": {
+          "title": "Page flip",
+          "description": "The panel flips 180° on click — checkbox hack, preserve-3d and backface-visibility. No JS.",
+          "demo": {
+            "front": "Side A",
+            "back": "Side B"
+          }
+        }
+      },
+      "demo": {
+        "front": "Сторона А",
+        "back": "Сторона Б"
+      },
+      "html": "<label class=\"x7h4kq-flip\">\n  <input type=\"checkbox\" class=\"x7h4kq-input\">\n  <div class=\"x7h4kq-scene\">\n    <div class=\"x7h4kq-inner\">\n      <div class=\"x7h4kq-face x7h4kq-front\">{{front}}</div>\n      <div class=\"x7h4kq-face x7h4kq-back\">{{back}}</div>\n    </div>\n  </div>\n</label>",
+      "css": ".x7h4kq-flip { display: block; width: 100%; cursor: pointer; }\n.x7h4kq-input { position: absolute; opacity: 0; pointer-events: none; }\n.x7h4kq-scene { position: relative; width: 100%; height: 170px; perspective: 800px; }\n.x7h4kq-inner {\n  position: absolute; inset: 0; transform-style: preserve-3d;\n  transition: transform .7s cubic-bezier(.4, .1, .2, 1);\n}\n.x7h4kq-input:checked ~ .x7h4kq-scene .x7h4kq-inner { transform: rotateY(180deg); }\n.x7h4kq-face {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  border-radius: 10px; backface-visibility: hidden;\n  font: 600 16px system-ui, sans-serif; color: #0b0c10;\n}\n.x7h4kq-front { background: linear-gradient(160deg, #ffd166, #e8a63e); }\n.x7h4kq-back {\n  background: linear-gradient(160deg, #7dd3fc, #4fb3e8);\n  transform: rotateY(180deg);\n}",
+      "js": null
+    },
+    {
       "id": "#trrv5u",
       "slug": "txt-marker-highlight",
       "category": "txt",
@@ -1530,6 +1590,35 @@
       "html": "<p class=\"trrv5u-line\">{{pre}}<mark class=\"trrv5u-mark\">{{phrase}}</mark>{{post}}</p>",
       "css": ".trrv5u-line { margin: 0; max-width: 340px; color: #e8eaf0; font: 500 18px/1.6 system-ui, sans-serif; }\n.trrv5u-mark {\n  color: inherit; background: none;\n  background-image: linear-gradient(100deg, rgba(255, 209, 102, .65), rgba(255, 209, 102, .45));\n  background-repeat: no-repeat;\n  background-position: 0 92%;\n  background-size: 0% 40%;\n  transition: background-size .45s cubic-bezier(.22, .61, .36, 1);\n}\n.trrv5u-line:hover .trrv5u-mark { background-size: 100% 40%; }",
       "js": null
+    },
+    {
+      "id": "#t9v3mc",
+      "slug": "txt-scramble",
+      "category": "txt",
+      "title": "Scramble-дешифровка текста",
+      "tags": [
+        "text",
+        "scramble",
+        "decode",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Текст «расшифровывается» посимвольно: случайные глифы оседают в буквы слева направо. Запуск при монтировании и при наведении курсора.",
+      "i18n": {
+        "en": {
+          "title": "Text scramble decode",
+          "description": "The text decodes character by character: random glyphs settle into letters from left to right. Runs on mount and on hover.",
+          "demo": {
+            "word": "DECODED"
+          }
+        }
+      },
+      "demo": {
+        "word": "РАСШИФРОВКА"
+      },
+      "html": "<div class=\"t9v3mc-stage\"><span class=\"t9v3mc-word\">{{word}}</span></div>",
+      "css": ".t9v3mc-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.t9v3mc-word {\n  color: #ffd166; font: 700 20px ui-monospace, SFMono-Regular, Menlo, monospace;\n  letter-spacing: .12em; min-height: 1.2em;\n}",
+      "js": "const el = root.querySelector('.t9v3mc-word');\nconst GLYPHS = \"░▒▓<>#%&$@!?/\\\\|_-=+*\";\nconst WORD = d.word;\nlet timer = 0;\nfunction run() {\n  clearInterval(timer);\n  let frame = 0;\n  timer = setInterval(() => {\n    frame++;\n    const settled = Math.floor(frame / 3);\n    let out = \"\";\n    for (let i = 0; i < WORD.length; i++) {\n      if (i < settled || WORD[i] === \" \") out += WORD[i];\n      else out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n    }\n    el.textContent = out;\n    if (settled >= WORD.length) clearInterval(timer);\n  }, 40);\n}\nrun();\nroot.addEventListener('pointerenter', run);\nreturn () => {\n  clearInterval(timer);\n  root.removeEventListener('pointerenter', run);\n};"
     },
     {
       "id": "#t2n5kw",
