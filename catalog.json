@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.2.1",
-  "generated": "2026-12-19T16:13:35.822Z",
+  "generated": "2026-12-19T16:24:56.444Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -673,7 +673,7 @@
         "caption": "Рассвет в горах"
       },
       "html": "<figure class=\"h4sb7a-card\">\n  <div class=\"h4sb7a-frame\"><div class=\"h4sb7a-img\"></div></div>\n  <figcaption class=\"h4sb7a-caption\">{{caption}}</figcaption>\n</figure>",
-      "css": ".h4sb7a-card { margin: 0; width: 100%; max-width: 300px; }\n.h4sb7a-frame { overflow: hidden; border-radius: 14px; border: 1px solid #23262e; }\n.h4sb7a-img {\n  aspect-ratio: 16 / 10;\n  background: linear-gradient(160deg, #1b2a4a 0%, #7a4a63 45%, #d98e5f 75%, #f2c078 100%);\n  transform: scale(1);\n  transition: transform .5s cubic-bezier(.22,.61,.36,1);\n}\n.h4sb7a-frame:hover .h4sb7a-img { transform: scale(1.08); }\n.h4sb7a-caption { margin-top: 10px; color: #8a8f9c; font-size: 13px; }",
+      "css": ".h4sb7a-card { margin: 0; width: 100%; max-width: 300px; }\n.h4sb7a-frame { overflow: hidden; border-radius: 14px; border: 1px solid #23262e; }\n.h4sb7a-img {\n  aspect-ratio: 16 / 10;\n  background:\n    radial-gradient(circle at 68% 34%, #ffe3b0 0 4.5%, rgba(255,227,176,.4) 5.5%, rgba(255,227,176,0) 10%),\n    conic-gradient(from 115deg at 22% 108%, #241a2e 0 70deg, rgba(0,0,0,0) 70deg),\n    conic-gradient(from 245deg at 80% 112%, #1d1526 0 75deg, rgba(0,0,0,0) 75deg),\n    linear-gradient(160deg, #1b2a4a 0%, #7a4a63 45%, #d98e5f 75%, #f2c078 100%);\n  transform: scale(1);\n  transition: transform .6s cubic-bezier(.22,.61,.36,1);\n}\n.h4sb7a-frame:hover .h4sb7a-img { transform: scale(1.12); }\n.h4sb7a-caption { margin-top: 10px; color: #8a8f9c; font-size: 13px; }",
       "js": null
     },
     {
