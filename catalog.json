@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T19:48:31.681Z",
+  "generated": "2026-12-19T19:55:11.110Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1534,7 +1534,7 @@
       },
       "html": "<div class=\"s7k4v-stage\">\n  <nav class=\"s7k4v-toc\">\n    <span class=\"s7k4v-item\">{{s1}}</span>\n    <span class=\"s7k4v-item\">{{s2}}</span>\n    <span class=\"s7k4v-item\">{{s3}}</span>\n  </nav>\n  <div class=\"s7k4v-scroll\">\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s1}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s2}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s3}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n  </div>\n</div>",
       "css": ".s7k4v-stage {\n  display: grid; grid-template-columns: 110px 1fr; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016; overflow: hidden;\n}\n.s7k4v-toc {\n  display: flex; flex-direction: column; gap: 2px; padding: 12px 0;\n  border-right: 1px solid #1c202b;\n}\n.s7k4v-item {\n  padding: 6px 12px; border-left: 2px solid transparent;\n  color: #8b93a7; font: 500 12px system-ui, sans-serif;\n  transition: color .25s ease, border-color .25s ease;\n}\n.s7k4v-item.active { color: #ffd166; border-left-color: #ffd166; }\n.s7k4v-scroll { height: 170px; overflow-y: auto; padding: 12px 16px; box-sizing: border-box; }\n.s7k4v-sec { min-height: 130px; }\n.s7k4v-head { margin: 0 0 8px; color: #e8ecf5; font: 600 13px system-ui, sans-serif; }\n.s7k4v-text { height: 8px; margin: 0 0 8px; border-radius: 4px; background: #1c202b; }\n.s7k4v-text:nth-child(3) { width: 85%; }\n.s7k4v-text:nth-child(4) { width: 60%; }",
-      "js": "const scroll = root.querySelector(\".s7k4v-scroll\");\nconst items = Array.from(root.querySelectorAll(\".s7k4v-item\"));\nconst secs = Array.from(root.querySelectorAll(\".s7k4v-sec\"));\nfunction onScroll() {\n  const top = scroll.getBoundingClientRect().top;\n  let active = 0;\n  for (let i = 0; i < secs.length; i++) {\n    if (secs[i].getBoundingClientRect().top - top <= 24) active = i;\n  }\n  items.forEach((it, i) => it.classList.toggle(\"active\", i === active));\n}\nscroll.addEventListener(\"scroll\", onScroll, { passive: true });\nonScroll();\nreturn () => scroll.removeEventListener(\"scroll\", onScroll);"
+      "js": "const scroll = root.querySelector(\".s7k4v-scroll\");\nconst items = Array.from(root.querySelectorAll(\".s7k4v-item\"));\nconst secs = Array.from(root.querySelectorAll(\".s7k4v-sec\"));\nfunction onScroll() {\n  const top = scroll.getBoundingClientRect().top;\n  let active = 0;\n  for (let i = 0; i < secs.length; i++) {\n    if (secs[i].getBoundingClientRect().top - top <= 24) active = i;\n  }\n  if (scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2) active = secs.length - 1;\n  items.forEach((it, i) => it.classList.toggle(\"active\", i === active));\n}\nscroll.addEventListener(\"scroll\", onScroll, { passive: true });\nonScroll();\nreturn () => scroll.removeEventListener(\"scroll\", onScroll);"
     },
     {
       "id": "#n5w2tc",

@@ -68,6 +68,7 @@ registerEntry({
     '  for (let i = 0; i < secs.length; i++) {',
     '    if (secs[i].getBoundingClientRect().top - top <= 24) active = i;',
     '  }',
+    '  if (scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2) active = secs.length - 1;',
     '  items.forEach((it, i) => it.classList.toggle("active", i === active));',
     '}',
     'scroll.addEventListener("scroll", onScroll, { passive: true });',
