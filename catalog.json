@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T18:12:29.400Z",
+  "generated": "2026-12-19T19:35:41.184Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -19,6 +19,37 @@
     "d": "desktop"
   },
   "entries": [
+    {
+      "id": "#3k7d4m",
+      "slug": "3d-book-cover",
+      "category": "3d",
+      "title": "3D-книга",
+      "tags": [
+        "3d",
+        "book",
+        "cover",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Обложка открывается на hover, как в настоящем переплёте — perspective и rotateY с осью на корешке, у внутренней стороны своя оборотная сторона. Чистый CSS.",
+      "i18n": {
+        "en": {
+          "title": "3D book",
+          "description": "The cover opens on hover like a real binding — perspective and rotateY hinged on the spine, the inside gets its own reverse face. Pure CSS.",
+          "demo": {
+            "cover": "Cover",
+            "page": "Page"
+          }
+        }
+      },
+      "demo": {
+        "cover": "Обложка",
+        "page": "Страница"
+      },
+      "html": "<div class=\"k7d4m-stage\">\n  <div class=\"k7d4m-book\">\n    <div class=\"k7d4m-page\">{{page}}</div>\n    <div class=\"k7d4m-cover\">\n      <div class=\"k7d4m-front\">{{cover}}</div>\n      <div class=\"k7d4m-back\"></div>\n    </div>\n  </div>\n</div>",
+      "css": ".k7d4m-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.k7d4m-book { position: relative; width: 150px; height: 108px; perspective: 700px; }\n.k7d4m-page {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  background: #dfe6f2; color: #39415a; border-radius: 3px 8px 8px 3px;\n  font: 600 14px system-ui, sans-serif;\n}\n.k7d4m-cover {\n  position: absolute; inset: 0; transform-style: preserve-3d;\n  transform-origin: left center;\n  transition: transform .9s cubic-bezier(.3, .1, .2, 1);\n}\n.k7d4m-book:hover .k7d4m-cover { transform: rotateY(-160deg); }\n.k7d4m-front, .k7d4m-back {\n  position: absolute; inset: 0; backface-visibility: hidden;\n  display: grid; place-items: center; border-radius: 3px 8px 8px 3px;\n}\n.k7d4m-front {\n  background: linear-gradient(150deg, #2b3550, #171c2b); color: #ffd166;\n  font: 600 14px system-ui, sans-serif;\n}\n.k7d4m-back { background: linear-gradient(150deg, #1a2030, #12151f); transform: rotateY(180deg); }\n.k7d4m-back::after {\n  content: \"\"; width: 60%; height: 44%; border-radius: 2px;\n  background: repeating-linear-gradient(0deg, #2a3247 0 2px, transparent 2px 10px);\n}",
+      "js": null
+    },
     {
       "id": "#3uvm22",
       "slug": "3d-carousel",
@@ -322,6 +353,35 @@
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
     },
     {
+      "id": "#bq4s8m",
+      "slug": "btn-rotating-border",
+      "category": "btn",
+      "title": "Кнопка с вращающейся обводкой",
+      "tags": [
+        "button",
+        "border",
+        "conic-gradient",
+        "css"
+      ],
+      "weight": "css",
+      "description": "По периметру бежит световой градиент — вращающийся conic-gradient под обрезом кнопки, на hover ускоряется. Без JS.",
+      "i18n": {
+        "en": {
+          "title": "Button with rotating border",
+          "description": "A light gradient runs around the perimeter — a rotating conic-gradient clipped by the button, speeding up on hover. No JS.",
+          "demo": {
+            "label": "Click me"
+          }
+        }
+      },
+      "demo": {
+        "label": "Кликните"
+      },
+      "html": "<div class=\"q4s8m-stage\">\n  <button class=\"q4s8m-btn\" type=\"button\">\n    <span class=\"q4s8m-inner\">{{label}}</span>\n  </button>\n</div>",
+      "css": ".q4s8m-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.q4s8m-btn {\n  position: relative; padding: 2px; border: 0; border-radius: 12px;\n  background: none; overflow: hidden; cursor: pointer;\n}\n.q4s8m-btn::before {\n  content: \"\"; position: absolute; inset: -60%;\n  background: conic-gradient(#ffd166, transparent 30%, #7dd3fc 50%, transparent 80%, #ffd166);\n  animation: q4s8m-spin 3s linear infinite;\n}\n.q4s8m-btn:hover::before { animation-duration: 1.2s; }\n.q4s8m-inner {\n  position: relative; display: block; padding: 12px 28px; border-radius: 10px;\n  background: #12151f; color: #e8ecf5;\n  font: 600 14px system-ui, sans-serif;\n}\n@keyframes q4s8m-spin { to { transform: rotate(360deg); } }",
+      "js": null
+    },
+    {
       "id": "#b2x8mq",
       "slug": "btn-spring-press",
       "category": "btn",
@@ -440,6 +500,37 @@
       "js": null
     },
     {
+      "id": "#cq7m4v",
+      "slug": "card-slide-panel",
+      "category": "card",
+      "title": "Карточка с выезжающей панелью",
+      "tags": [
+        "card",
+        "hover",
+        "panel",
+        "css"
+      ],
+      "weight": "css",
+      "description": "При наведении снизу выезжает панель деталей — transform с плавным easing поверх тела карточки. Без JS.",
+      "i18n": {
+        "en": {
+          "title": "Card with slide-up panel",
+          "description": "A details panel slides up from below on hover — transform with smooth easing over the card body. No JS.",
+          "demo": {
+            "title": "Report",
+            "detail": "Ready to download"
+          }
+        }
+      },
+      "demo": {
+        "title": "Отчёт",
+        "detail": "Готов к скачиванию"
+      },
+      "html": "<div class=\"q7m4v-stage\">\n  <div class=\"q7m4v-card\">\n    <div class=\"q7m4v-body\">\n      <div class=\"q7m4v-title\">{{title}}</div>\n      <div class=\"q7m4v-line\"></div>\n      <div class=\"q7m4v-line q7m4v-line-short\"></div>\n    </div>\n    <div class=\"q7m4v-panel\">{{detail}}</div>\n  </div>\n</div>",
+      "css": ".q7m4v-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.q7m4v-card {\n  position: relative; width: 220px; height: 128px; overflow: hidden;\n  border-radius: 12px; background: #14161c; border: 1px solid #23262e;\n  cursor: pointer;\n}\n.q7m4v-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }\n.q7m4v-title { color: #e8ecf5; font: 600 14px system-ui, sans-serif; }\n.q7m4v-line { height: 8px; border-radius: 4px; background: #232b3f; }\n.q7m4v-line-short { width: 60%; }\n.q7m4v-panel {\n  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px;\n  transform: translateY(100%);\n  transition: transform .45s cubic-bezier(.2, .7, .3, 1);\n  background: rgba(255, 209, 102, .95); color: #0b0c10;\n  font: 600 13px system-ui, sans-serif;\n}\n.q7m4v-card:hover .q7m4v-panel { transform: translateY(0); }",
+      "js": null
+    },
+    {
       "id": "#c5t8hv",
       "slug": "card-tilt-3d",
       "category": "card",
@@ -501,6 +592,29 @@
       "html": "<div class=\"d2k8vn-stage\">\n  <div class=\"d2k8vn-acrylic\">\n    <h3>{{panelTitle}}</h3>\n    <p>{{panelText}}</p>\n  </div>\n</div>",
       "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    radial-gradient(circle at 20% 28%, rgba(72, 142, 255, .5) 0 14%, rgba(72, 142, 255, 0) 38%),\n    radial-gradient(circle at 42% 82%, rgba(255, 122, 84, .42) 0 13%, rgba(255, 122, 84, 0) 36%),\n    radial-gradient(circle at 66% 38%, rgba(158, 92, 255, .38) 0 12%, rgba(158, 92, 255, 0) 34%),\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%);\n}\n.d2k8vn-acrylic::after {\n  content: \"\"; position: absolute; inset: 0; border-radius: inherit;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23n)%27 opacity=%270.6%27/%3E%3C/svg%3E\");\n  opacity: .07; pointer-events: none;\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
       "js": null
+    },
+    {
+      "id": "#dk8w3p",
+      "slug": "desktop-magnify-dock",
+      "category": "desktop",
+      "title": "Док с лупой",
+      "tags": [
+        "dock",
+        "magnify",
+        "cursor",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Иконки увеличиваются тем сильнее, чем ближе курсор — гауссова кривая от расстояния, классический док macOS. Listener снимается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Magnifying dock",
+          "description": "Icons grow the closer the cursor is — a gaussian falloff from distance, the classic macOS dock. The listener is removed on remount."
+        }
+      },
+      "html": "<div class=\"k8w3p-stage\">\n  <div class=\"k8w3p-dock\">\n    <span class=\"k8w3p-icon k8w3p-c1\"></span>\n    <span class=\"k8w3p-icon k8w3p-c2\"></span>\n    <span class=\"k8w3p-icon k8w3p-c3\"></span>\n    <span class=\"k8w3p-icon k8w3p-c4\"></span>\n    <span class=\"k8w3p-icon k8w3p-c5\"></span>\n    <span class=\"k8w3p-icon k8w3p-c6\"></span>\n  </div>\n</div>",
+      "css": ".k8w3p-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.k8w3p-dock {\n  display: flex; align-items: flex-end; gap: 10px;\n  padding: 10px 14px; border-radius: 14px;\n  background: rgba(20, 22, 28, .8); border: 1px solid #23262e;\n}\n.k8w3p-icon {\n  width: 34px; height: 34px; border-radius: 9px;\n  transform-origin: bottom center; will-change: transform;\n}\n.k8w3p-c1 { background: #ffd166; }\n.k8w3p-c2 { background: #7dd3fc; }\n.k8w3p-c3 { background: #fb7185; }\n.k8w3p-c4 { background: #9ef0ff; }\n.k8w3p-c5 { background: #a3e635; }\n.k8w3p-c6 { background: #c4b5fd; }",
+      "js": "const stage = root.querySelector(\".k8w3p-stage\");\nconst icons = Array.from(root.querySelectorAll(\".k8w3p-icon\"));\nconst SIGMA = 48;\nfunction onMove(ev) {\n  for (const ic of icons) {\n    const r = ic.getBoundingClientRect();\n    const dx = ev.clientX - (r.left + r.width / 2);\n    const dy = ev.clientY - (r.top + r.height / 2);\n    const k = Math.exp(-(dx * dx + dy * dy) / (2 * SIGMA * SIGMA));\n    ic.style.transform = \"scale(\" + (1 + 0.8 * k).toFixed(3) + \")\";\n  }\n}\nfunction onLeave() {\n  for (const ic of icons) ic.style.transform = \"\";\n}\nstage.addEventListener(\"pointermove\", onMove);\nstage.addEventListener(\"pointerleave\", onLeave);\nreturn () => {\n  stage.removeEventListener(\"pointermove\", onMove);\n  stage.removeEventListener(\"pointerleave\", onLeave);\n};"
     },
     {
       "id": "#d7n3wt",
