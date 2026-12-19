@@ -9,13 +9,15 @@ registerEntry({
     en: {
       title: 'Acrylic panel (Fluent Acrylic emulation)',
       description: 'The matte acrylic glass of Windows apps: blur, light noise and a bright edge. On the web it is backdrop-filter; on desktop, Fluent Acrylic/Mica or Electron with vibrancy.',
+      demo: { panelTitle: 'Sidebar panel', panelText: 'blur + noise + light edge' },
     },
   },
+  demo: { panelTitle: 'Боковая панель', panelText: 'blur + noise + светлая кромка' },
   html: [
     '<div class="d2k8vn-stage">',
     '  <div class="d2k8vn-acrylic">',
-    '    <h3>Боковая панель</h3>',
-    '    <p>blur + noise + светлая кромка</p>',
+    '    <h3>{{panelTitle}}</h3>',
+    '    <p>{{panelText}}</p>',
     '  </div>',
     '</div>',
   ].join('\n'),

@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Glitch text',
       description: 'The text tears into cyan and magenta layers with constant flicker — a cyber effect for headlines and statuses. Pure CSS: two pseudo-copies with clip strips; keep it to one element per screen.',
+      demo: { glitch: 'GLITCH' },
     },
   },
-  html: '<span class="v3z7mk-glitch" data-text="ГЛИТЧ">ГЛИТЧ</span>',
+  demo: { glitch: 'ГЛИТЧ' },
+  html: '<span class="v3z7mk-glitch" data-text="{{glitch}}">{{glitch}}</span>',
   css: [
     '.v3z7mk-glitch {',
     '  position: relative; display: inline-block;',

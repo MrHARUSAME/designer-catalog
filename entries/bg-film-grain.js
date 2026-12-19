@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Film grain overlay',
       description: 'A thin animated film-grain noise drifts over the background — a cinematic texture without any JS. SVG feTurbulence in a data-URI, zero network weight.',
+      demo: { label: 'Grain over content' },
     },
   },
-  html: '<div class="g3z7mk-stage"><span class="g3z7mk-label">Зерно поверх контента</span></div>',
+  demo: { label: 'Зерно поверх контента' },
+  html: '<div class="g3z7mk-stage"><span class="g3z7mk-label">{{label}}</span></div>',
   css: [
     '.g3z7mk-stage {',
     '  position: relative; width: 100%; height: 160px; overflow: hidden;',

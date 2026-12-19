@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Per-character title reveal',
       description: 'The headline splits into letters that pop in one after another — a cinematic text entrance. Opacity/transform only, with per-letter delays.',
+      demo: { title: 'Word by word' },
     },
   },
-  html: '<h2 class="t2n5kw-title">Слово за словом</h2>',
+  demo: { title: 'Слово за словом' },
+  html: '<h2 class="t2n5kw-title">{{title}}</h2>',
   css: [
     '.t2n5kw-title {',
     '  margin: 0; font: 800 clamp(24px, 4vw, 40px)/1.15 system-ui, sans-serif;',

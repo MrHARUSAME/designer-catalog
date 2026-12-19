@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Button fill on hover',
       description: 'The button fill sweeps in from left to right as the cursor hovers it. Pure CSS on transform — near-zero cost.',
+      demo: { cta: 'Hover me' },
     },
   },
-  html: '<button class="b47k2q-btn">Наведи на меня</button>',
+  demo: { cta: 'Наведи на меня' },
+  html: '<button class="b47k2q-btn">{{cta}}</button>',
   css: [
     '.b47k2q-btn {',
     '  position: relative; overflow: hidden;',

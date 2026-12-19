@@ -9,13 +9,15 @@ registerEntry({
     en: {
       title: 'Sliding menu underline',
       description: 'A highlighted line glides under the active menu item — a tactile anchor in tabs. Its position comes from the item\'s offsetLeft; transform/width with a transition.',
+      demo: { navHome: 'Home', navProjects: 'Projects', navContacts: 'Contacts' },
     },
   },
+  demo: { navHome: 'Главная', navProjects: 'Проекты', navContacts: 'Контакты' },
   html: [
     '<nav class="n5w2tc-nav">',
-    '  <button class="n5w2tc-item on">Главная</button>',
-    '  <button class="n5w2tc-item">Проекты</button>',
-    '  <button class="n5w2tc-item">Контакты</button>',
+    '  <button class="n5w2tc-item on">{{navHome}}</button>',
+    '  <button class="n5w2tc-item">{{navProjects}}</button>',
+    '  <button class="n5w2tc-item">{{navContacts}}</button>',
     '  <span class="n5w2tc-bar"></span>',
     '</nav>',
   ].join('\n'),

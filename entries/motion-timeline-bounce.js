@@ -9,8 +9,10 @@ registerEntry({
     en: {
       title: 'Timeline with bounces (anime.js sequence)',
       description: 'A chain of keyframes — hop, spin, press — plays as one sequence, the way signature logo animations are built. anime.timeline() with offsets; 17 KB library.',
+      demo: { errLib: 'anime.js is not loaded' },
     },
   },
+  demo: { errLib: 'anime.js не загружен' },
   html: '<div class="m2v7qa-stage"><span class="m2v7qa-chip">✦</span></div>',
   css: [
     '.m2v7qa-stage { display: flex; align-items: center; justify-content: center; height: 120px; }',
@@ -22,7 +24,7 @@ registerEntry({
     '}',
   ].join('\n'),
   js: [
-    'if (!window.anime) throw new Error("anime.js не загружен");',
+    'if (!window.anime) throw new Error(d.errLib);',
     'const chip = root.querySelector(".m2v7qa-chip");',
     'anime.timeline({ loop: true })',
     '  .add({ targets: chip, translateY: [-28, 0], duration: 450, easing: "easeInQuad" })',

@@ -9,12 +9,14 @@ registerEntry({
     en: {
       title: 'Error shake on field',
       description: 'The field shakes on a validation error — a bodily response without alerts. Cheap translateX keyframes; the trigger resets after the animation.',
+      demo: { placeholder: 'Enter your email', submit: 'Submit' },
     },
   },
+  demo: { placeholder: 'Введите email', submit: 'Отправить' },
   html: [
     '<div class="f3v7we-field">',
-    '  <input class="f3v7we-input" type="text" placeholder="Введите email">',
-    '  <button class="f3v7we-go">Отправить</button>',
+    '  <input class="f3v7we-input" type="text" placeholder="{{placeholder}}">',
+    '  <button class="f3v7we-go">{{submit}}</button>',
     '</div>',
   ].join('\n'),
   css: [

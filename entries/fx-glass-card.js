@@ -9,13 +9,15 @@ registerEntry({
     en: {
       title: 'Glass card (glassmorphism)',
       description: 'A translucent card blurs whatever is behind it — VisionOS/Fluent-style glass. backdrop-filter is GPU work; add a fallback color for weak devices.',
+      demo: { cardTitle: 'Glass panel', cardText: 'blur(14px) + saturate over a colorful background.' },
     },
   },
+  demo: { cardTitle: 'Стеклянная панель', cardText: 'blur(14px) + saturate поверх цветного фона.' },
   html: [
     '<div class="v8t5hs-stage">',
     '  <div class="v8t5hs-card">',
-    '    <h3>Стеклянная панель</h3>',
-    '    <p>blur(14px) + saturate поверх цветного фона.</p>',
+    '    <h3>{{cardTitle}}</h3>',
+    '    <p>{{cardText}}</p>',
     '  </div>',
     '</div>',
   ].join('\n'),

@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: '3D card tilt toward cursor',
       description: 'The card tilts with the cursor via rotateX/rotateY and perspective, then eases back when the cursor leaves. Volume without WebGL, transform-only.',
+      demo: { cardTitle: 'Project card', cardText: 'Hover — the card tilts toward the cursor and eases back.' },
     },
   },
-  html: '<div class="c5t8hv-wrap"><div class="c5t8hv-card"><h3>Карточка проекта</h3><p>Наведи курсор — карточка наклоняется к нему и возвращается на место.</p></div></div>',
+  demo: { cardTitle: 'Карточка проекта', cardText: 'Наведи курсор — карточка наклоняется к нему и возвращается на место.' },
+  html: '<div class="c5t8hv-wrap"><div class="c5t8hv-card"><h3>{{cardTitle}}</h3><p>{{cardText}}</p></div></div>',
   css: [
     '.c5t8hv-wrap { perspective: 800px; }',
     '.c5t8hv-card {',

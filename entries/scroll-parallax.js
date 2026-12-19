@@ -9,13 +9,15 @@ registerEntry({
     en: {
       title: 'Parallax background layer',
       description: 'The background scrolls slower than the content, giving the scene depth. Transform-only on scroll via a passive listener, no libraries.',
+      demo: { front: 'Foreground', hint: 'Scroll — the background moves slower than the text' },
     },
   },
+  demo: { front: 'Передний план', hint: 'Прокрути — фон медленнее текста' },
   html: [
     '<div class="s4k9nz-scroll">',
     '  <div class="s4k9nz-layer s4k9nz-back"></div>',
-    '  <div class="s4k9nz-front"><span>Передний план</span></div>',
-    '  <div class="s4k9nz-space">Прокрути — фон медленнее текста</div>',
+    '  <div class="s4k9nz-front"><span>{{front}}</span></div>',
+    '  <div class="s4k9nz-space">{{hint}}</div>',
     '</div>',
   ].join('\n'),
   css: [

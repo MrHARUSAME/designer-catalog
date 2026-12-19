@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Click ripple effect',
       description: 'A circular wave spreads from the click point and fades — the press is visibly accepted. It runs on transform/opacity and removes itself after the animation.',
+      demo: { cta: 'Click me' },
     },
   },
-  html: '<button class="h8n4wz-btn">Кликни по мне</button>',
+  demo: { cta: 'Кликни по мне' },
+  html: '<button class="h8n4wz-btn">{{cta}}</button>',
   css: [
     '.h8n4wz-btn {',
     '  position: relative; overflow: hidden;',

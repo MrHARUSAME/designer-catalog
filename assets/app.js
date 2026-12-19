@@ -1,6 +1,6 @@
 'use strict';
 
-const { t, tList, lang, setLang, entryText, onLangChange, initLang, LANGS } = CatalogI18n;
+const { t, tList, lang, setLang, entryText, htmlWithDemo, demoStrings, onLangChange, initLang, LANGS } = CatalogI18n;
 
 const CATEGORY_ORDER = ['btn', 'hover', 'txt', 'card', 'bg', '3d', 'scroll', 'transition', 'loader', 'form', 'nav', 'fx', 'motion', 'desktop'];
 
@@ -58,10 +58,10 @@ function mount(card, entry) {
   document.head.appendChild(style);
   stage._style = style;
 
-  stage.innerHTML = entry.html;
+  stage.innerHTML = htmlWithDemo(entry);
   if (entry.js) {
     try {
-      const cleanup = new Function('root', entry.js)(stage);
+      const cleanup = new Function('root', 'd', entry.js)(stage, demoStrings(entry));
       if (typeof cleanup === 'function') stage._cleanup = cleanup;
     } catch (err) {
       const note = document.createElement('div');
@@ -112,7 +112,7 @@ function buildCard(entry) {
     pre.hidden = !pre.hidden;
     toggle.innerHTML = pre.hidden ? `${t('code')} &#9656;` : `${t('code')} &#9662;`;
     if (!pre.hidden && !pre.textContent) {
-      pre.textContent = `<!-- HTML -->\n${entry.html}\n\n/* CSS */\n${entry.css}\n\n// JS\n${entry.js || t('noJs')}`;
+      pre.textContent = `<!-- HTML -->\n${htmlWithDemo(entry)}\n\n/* CSS */\n${entry.css}\n\n// JS\n${entry.js || t('noJs')}`;
     }
   });
 

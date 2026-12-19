@@ -9,12 +9,14 @@ registerEntry({
     en: {
       title: 'Floating field label',
       description: 'On focus and input the label inside the field flies up onto the border — saves space and looks modern. Pure CSS on :placeholder-shown, no JS.',
+      demo: { label: 'Your e-mail' },
     },
   },
+  demo: { label: 'Ваш e-mail' },
   html: [
     '<div class="f8h3jd-field">',
     '  <input class="f8h3jd-input" type="text" placeholder=" ">',
-    '  <label class="f8h3jd-label">Ваш e-mail</label>',
+    '  <label class="f8h3jd-label">{{label}}</label>',
     '</div>',
   ].join('\n'),
   css: [

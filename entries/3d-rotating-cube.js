@@ -9,15 +9,17 @@ registerEntry({
     en: {
       title: 'Rotating cube (Three.js)',
       description: 'A wireframe cube spins in 3D — the base brick of a WebGL scene. Swap the geometry for your own model and disable it on weak PCs; this is explicitly request-heavy 3D.',
+      demo: { errLib: 'Three.js is not loaded' },
     },
   },
+  demo: { errLib: 'Three.js не загружен' },
   html: '<div class="th35x8kp-stage"></div>',
   css: [
     '.th35x8kp-stage { width: 100%; height: 170px; overflow: hidden; background: #0e1016; }',
     '.th35x8kp-stage canvas { display: block; width: 100%; height: 100%; }',
   ].join('\n'),
   js: [
-    'if (!window.THREE) throw new Error("Three.js не загружен");',
+    'if (!window.THREE) throw new Error(d.errLib);',
     "const stage = root.querySelector('.th35x8kp-stage');",
     'const w = stage.clientWidth || 300, h = stage.clientHeight || 170;',
     'const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });',

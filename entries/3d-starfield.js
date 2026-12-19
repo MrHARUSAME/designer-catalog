@@ -9,15 +9,17 @@ registerEntry({
     en: {
       title: 'Starfield flight (Three.js)',
       description: 'Thousands of points fly toward the camera — a space-flight backdrop for tech and game landing pages. A Points mesh that is cheap on the GPU; on weak machines swap in CSS stars.',
+      demo: { errLib: 'Three.js is not loaded' },
     },
   },
+  demo: { errLib: 'Three.js не загружен' },
   html: '<div class="th38n2vj-stage"></div>',
   css: [
     '.th38n2vj-stage { width: 100%; height: 170px; overflow: hidden; background: #05060a; }',
     '.th38n2vj-stage canvas { display: block; width: 100%; height: 100%; }',
   ].join('\n'),
   js: [
-    'if (!window.THREE) throw new Error("Three.js не загружен");',
+    'if (!window.THREE) throw new Error(d.errLib);',
     "const stage = root.querySelector('.th38n2vj-stage');",
     'const w = stage.clientWidth || 300, h = stage.clientHeight || 170;',
     'const renderer = new THREE.WebGLRenderer({ antialias: true });',

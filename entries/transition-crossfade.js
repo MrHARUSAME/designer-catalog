@@ -9,13 +9,15 @@ registerEntry({
     en: {
       title: 'Crossfade between panels',
       description: 'Two panels melt into each other through opacity — the softest transition between screen states. Opacity only.',
+      demo: { panelA: 'Panel A', panelB: 'Panel B', cta: 'Swap panel' },
     },
   },
+  demo: { panelA: 'Панель A', panelB: 'Панель B', cta: 'Сменить панель' },
   html: [
     '<div class="x9d2ft-demo">',
-    '  <div class="x9d2ft-panel x9d2ft-on"><span>Панель A</span></div>',
-    '  <div class="x9d2ft-panel"><span>Панель B</span></div>',
-    '  <button class="x9d2ft-go">Сменить панель</button>',
+    '  <div class="x9d2ft-panel x9d2ft-on"><span>{{panelA}}</span></div>',
+    '  <div class="x9d2ft-panel"><span>{{panelB}}</span></div>',
+    '  <button class="x9d2ft-go">{{cta}}</button>',
     '</div>',
   ].join('\n'),
   css: [

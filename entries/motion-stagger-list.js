@@ -9,14 +9,28 @@ registerEntry({
     en: {
       title: 'Staggered list reveal (anime.js stagger)',
       description: 'List items appear one after another with a delay, so the order reads like a showreel. anime.js stagger does it in one line; lazily load the 17 KB library.',
+      demo: {
+        step1: 'Gather the idea',
+        step2: 'Design the scene',
+        step3: 'Animate the layers',
+        step4: 'Check on device',
+        errLib: 'anime.js is not loaded',
+      },
     },
+  },
+  demo: {
+    step1: 'Собираем идею',
+    step2: 'Проектируем сцену',
+    step3: 'Анимируем слои',
+    step4: 'Проверяем на устройстве',
+    errLib: 'anime.js не загружен',
   },
   html: [
     '<ul class="m9d4xq-list">',
-    '  <li>Собираем идею</li>',
-    '  <li>Проектируем сцену</li>',
-    '  <li>Анимируем слои</li>',
-    '  <li>Проверяем на устройстве</li>',
+    '  <li>{{step1}}</li>',
+    '  <li>{{step2}}</li>',
+    '  <li>{{step3}}</li>',
+    '  <li>{{step4}}</li>',
     '</ul>',
   ].join('\n'),
   css: [
@@ -29,7 +43,7 @@ registerEntry({
     '}',
   ].join('\n'),
   js: [
-    'if (!window.anime) throw new Error("anime.js не загружен");',
+    'if (!window.anime) throw new Error(d.errLib);',
     'anime({',
     '  targets: root.querySelectorAll(".m9d4xq-list li"),',
     '  opacity: [0, 1],',

@@ -9,8 +9,10 @@ registerEntry({
     en: {
       title: 'Typewriter effect',
       description: 'The text types itself out character by character next to a blinking caret. A living accent for subtitles and statuses; its timer is cleaned up on remount.',
+      demo: { phrase: 'Speed is respect for the user.' },
     },
   },
+  demo: { phrase: 'Скорость — это уважение к пользователю.' },
   html: '<span class="t7x4qa-text"></span><span class="t7x4qa-caret"></span>',
   css: [
     '.t7x4qa-text { font: 600 20px/1.4 ui-monospace, Consolas, monospace; color: #e8eaf0; }',
@@ -23,7 +25,7 @@ registerEntry({
   ].join('\n'),
   js: [
     "const textEl = root.querySelector('.t7x4qa-text');",
-    'const phrase = "Скорость — это уважение к пользователю.";',
+    'const phrase = d.phrase;',
     'let i = 0;',
     'const timer = setInterval(() => {',
     '  textEl.textContent = phrase.slice(0, ++i);',

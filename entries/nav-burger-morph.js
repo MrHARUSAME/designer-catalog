@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Burger-to-close morph',
       description: 'The burger\'s three bars fold into a cross as the menu opens — a pleasant touch for mobile navigation. Transform/opacity on three spans only.',
+      demo: { openMenu: 'Open menu', closeMenu: 'Close menu' },
     },
   },
-  html: '<button class="n9m4kq-burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>',
+  demo: { openMenu: 'Открыть меню', closeMenu: 'Закрыть меню' },
+  html: '<button class="n9m4kq-burger" aria-label="{{openMenu}}"><span></span><span></span><span></span></button>',
   css: [
     '.n9m4kq-burger {',
     '  padding: 14px; border-radius: 12px; cursor: pointer;',
@@ -31,7 +33,7 @@ registerEntry({
     'function onClick() {',
     '  burger.classList.toggle("open");',
     '  const open = burger.classList.contains("open");',
-    '  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");',
+    '  burger.setAttribute("aria-label", open ? d.closeMenu : d.openMenu);',
     '}',
     "burger.addEventListener('click', onClick);",
     "return () => burger.removeEventListener('click', onClick);",

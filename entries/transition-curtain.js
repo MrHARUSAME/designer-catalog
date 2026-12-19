@@ -9,14 +9,16 @@ registerEntry({
     en: {
       title: 'Curtain transition between screens',
       description: 'A curtain closes left to right, the content swaps underneath, then it sweeps away right — a cinematic screen change. Transform scaleX only.',
+      demo: { screen1: 'Screen 1', screen2: 'Screen 2', cta: 'Transition' },
     },
   },
+  demo: { screen1: 'Экран 1', screen2: 'Экран 2', cta: 'Переход' },
   html: [
     '<div class="x4k9nz-demo">',
-    '  <div class="x4k9nz-panel x4k9nz-on"><span>Экран 1</span></div>',
-    '  <div class="x4k9nz-panel x4k9nz-b"><span>Экран 2</span></div>',
+    '  <div class="x4k9nz-panel x4k9nz-on"><span>{{screen1}}</span></div>',
+    '  <div class="x4k9nz-panel x4k9nz-b"><span>{{screen2}}</span></div>',
     '  <div class="x4k9nz-curtain"></div>',
-    '  <button class="x4k9nz-go">Переход</button>',
+    '  <button class="x4k9nz-go">{{cta}}</button>',
     '</div>',
   ].join('\n'),
   css: [

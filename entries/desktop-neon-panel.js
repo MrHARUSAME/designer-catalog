@@ -9,12 +9,14 @@ registerEntry({
     en: {
       title: 'Neon dark panel',
       description: 'A dark panel with a neon edge and glowing accents — the gaming look of desktop launchers. The glow is box-shadow (expensive), so limit it to one or two elements; in Electron/Tauri the CSS ports 1:1.',
+      demo: { status: 'Session active', cta: 'Launch' },
     },
   },
+  demo: { status: 'Сессия активна', cta: 'Запустить' },
   html: [
     '<div class="d7n3wt-panel">',
-    '  <div class="d7n3wt-row"><span class="d7n3wt-dot"></span>Сессия активна</div>',
-    '  <button class="d7n3wt-btn">Запустить</button>',
+    '  <div class="d7n3wt-row"><span class="d7n3wt-dot"></span>{{status}}</div>',
+    '  <button class="d7n3wt-btn">{{cta}}</button>',
     '</div>',
   ].join('\n'),
   css: [

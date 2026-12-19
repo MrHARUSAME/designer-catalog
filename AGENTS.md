@@ -30,9 +30,14 @@ npm start       # catalog server on http://localhost:4173 (opens the browser)
    `_` are skipped by the build, so the template can live in `entries/`).
 2. Fill the fields: ID, title, agent-facing description, tags, weight, demo
    html/css/js. CSS selectors start with the 5-character ID code to avoid
-   demo-style collisions. Every entry also carries an English translation in
-   the additive `i18n: { en: { title, description } }` map (required by the
-   build); descriptions stay ≤ 2 sentences about the demoed interaction, tags
+   demo-style collisions. Demo markup is language-neutral: translatable
+   strings live in `{{tokens}}` and their texts in the `demo` dict (RU
+   default); hardcoded Cyrillic in `html` is forbidden by the build, and
+   demo strings used in `js` are read from the injected `d` dict (the
+   resolved demo dict of the active language). Every entry also carries
+   English translations in the additive `i18n: { en: { title, description,
+   demo } }` map (required by the build, which also checks the `demo` key
+   set); descriptions stay ≤ 2 sentences about the demoed interaction, tags
    are not translated.
 3. `npm run build` — validates (ID, category, weight) and rebuilds `catalog.json`.
    An invalid entry blocks the rebuild; the error names file and reason.

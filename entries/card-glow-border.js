@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Glowing rotating border',
       description: 'A glowing gradient runs around the card perimeter — a living frame for the block that matters. Pure CSS: a rotating pseudo-element masked under the card.',
+      demo: { planTitle: 'Featured plan', planText: 'The rotating frame makes the block impossible to miss.' },
     },
   },
-  html: '<div class="c8q3mn-wrap"><div class="c8q3mn-inner"><h3>Выделенный тариф</h3><p>Рамка вращается — блок сразу бросается в глаза.</p></div></div>',
+  demo: { planTitle: 'Выделенный тариф', planText: 'Рамка вращается — блок сразу бросается в глаза.' },
+  html: '<div class="c8q3mn-wrap"><div class="c8q3mn-inner"><h3>{{planTitle}}</h3><p>{{planText}}</p></div></div>',
   css: [
     '.c8q3mn-wrap {',
     '  position: relative; border-radius: 16px; overflow: hidden; padding: 2px;',

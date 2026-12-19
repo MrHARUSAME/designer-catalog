@@ -9,14 +9,26 @@ registerEntry({
     en: {
       title: 'Reveal from below on scroll',
       description: 'Elements rise from below and fade in as they enter the viewport — the signature move of living landing pages. IntersectionObserver without libraries; the block is unobserved after firing.',
+      demo: {
+        line1: 'Scroll this block down…',
+        line2: '…and the blocks rise as they appear.',
+        line3: 'Each one shifts up and fades in.',
+        line4: 'A classic scroll-storytelling block.',
+      },
     },
+  },
+  demo: {
+    line1: 'Прокрути этот блок вниз…',
+    line2: '…и блоки всплывают по мере появления.',
+    line3: 'Каждый сдвигается вверх и проявляется.',
+    line4: 'Классический scroll-storytelling-блок.',
   },
   html: [
     '<div class="s7m2wq-scroll">',
-    '  <p class="s7m2wq-item">Прокрути этот блок вниз…</p>',
-    '  <p class="s7m2wq-item">…и блоки всплывают по мере появления.</p>',
-    '  <p class="s7m2wq-item">Каждый сдвигается вверх и проявляется.</p>',
-    '  <p class="s7m2wq-item">Классический scroll-storytelling-блок.</p>',
+    '  <p class="s7m2wq-item">{{line1}}</p>',
+    '  <p class="s7m2wq-item">{{line2}}</p>',
+    '  <p class="s7m2wq-item">{{line3}}</p>',
+    '  <p class="s7m2wq-item">{{line4}}</p>',
     '</div>',
   ].join('\n'),
   css: [

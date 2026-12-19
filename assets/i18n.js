@@ -213,6 +213,30 @@
     return current;
   }
 
+  // Demo content: markup holds {{key}} tokens; the strings live in per-language
+  // dicts — entry.demo (ru default) + entry.i18n.<lang>.demo. The build
+  // enforces key completeness, so adding a language never touches markup.
+  function demoTokens(html) {
+    const seen = [];
+    for (const m of String(html || '').matchAll(/\{\{(\w+)\}\}/g)) {
+      if (!seen.includes(m[1])) seen.push(m[1]);
+    }
+    return seen;
+  }
+
+  function demoStrings(entry, langCode) {
+    const code = langCode || current;
+    const base = (entry && entry.demo) || {};
+    const tr = entry && entry.i18n && entry.i18n[code] && entry.i18n[code].demo;
+    return Object.assign({}, base, tr || {});
+  }
+
+  function htmlWithDemo(entry, langCode) {
+    const d = demoStrings(entry, langCode);
+    return String((entry && entry.html) || '')
+      .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in d ? String(d[k]) : m));
+  }
+
   // Resolves a localized entry field; falls back to the default (top-level)
   // field when the translation is missing, so nothing ever renders blank.
   function entryText(entry, field, langCode) {
@@ -221,7 +245,7 @@
     return (tr && tr[field]) || (entry && entry[field]);
   }
 
-  const api = { LANGS, DEFAULT_LANG, STORAGE_KEY, UI, t, tList, lang, setLang, onLangChange, initLang, entryText };
+  const api = { LANGS, DEFAULT_LANG, STORAGE_KEY, UI, t, tList, lang, setLang, onLangChange, initLang, entryText, demoTokens, demoStrings, htmlWithDemo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CatalogI18n = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

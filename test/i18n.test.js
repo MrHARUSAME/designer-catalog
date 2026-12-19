@@ -50,6 +50,30 @@ test('i18n: entryText falls back to default language', () => {
   assert.equal(i18n.entryText({ title: 'a', description: 'b' }, 'title', 'en'), 'a');
 });
 
+test('i18n: demoTokens lists unique {{keys}} in first-seen order', () => {
+  assert.deepStrictEqual(i18n.demoTokens('<b>{{a}}</b><i>{{b}}</i>{{a}}'), ['a', 'b']);
+  assert.deepStrictEqual(i18n.demoTokens('<b>plain</b>'), []);
+});
+
+test('i18n: demoStrings merges the ru demo dict with the active language demo', () => {
+  const e = { demo: { cta: 'Нажми', phrase: 'Фраза' }, i18n: { en: { demo: { cta: 'Click' } } } };
+  assert.deepStrictEqual(i18n.demoStrings(e, 'ru'), { cta: 'Нажми', phrase: 'Фраза' });
+  assert.deepStrictEqual(i18n.demoStrings(e, 'en'), { cta: 'Click', phrase: 'Фраза' }); // per-key fallback
+  assert.deepStrictEqual(i18n.demoStrings({ demo: { a: '1' } }, 'en'), { a: '1' });
+  assert.deepStrictEqual(i18n.demoStrings({}, 'en'), {});
+});
+
+test('i18n: htmlWithDemo substitutes {{tokens}} and keeps markup intact', () => {
+  const e = {
+    html: '<button class="x">{{cta}}</button>',
+    demo: { cta: 'Наведи' },
+    i18n: { en: { demo: { cta: 'Hover' } } },
+  };
+  assert.equal(i18n.htmlWithDemo(e, 'ru'), '<button class="x">Наведи</button>');
+  assert.equal(i18n.htmlWithDemo(e, 'en'), '<button class="x">Hover</button>');
+  assert.equal(i18n.htmlWithDemo({ html: '<b>plain</b>' }, 'en'), '<b>plain</b>');
+});
+
 test('i18n: tList returns the whole string list, not a plural form', () => {
   i18n.setLang('ru');
   const ru = i18n.tList('about');

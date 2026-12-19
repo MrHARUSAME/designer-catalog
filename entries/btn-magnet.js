@@ -9,9 +9,11 @@ registerEntry({
     en: {
       title: 'Magnetic button',
       description: 'The button leans toward the cursor and springs back when it leaves. Transform-only, so it stays cheap on the page\'s main action.',
+      demo: { cta: 'Point your cursor' },
     },
   },
-  html: '<button class="b9w3te-btn">Наведи курсор</button>',
+  demo: { cta: 'Наведи курсор' },
+  html: '<button class="b9w3te-btn">{{cta}}</button>',
   css: [
     '.b9w3te-btn {',
     '  padding: 16px 36px; border: none; border-radius: 999px;',

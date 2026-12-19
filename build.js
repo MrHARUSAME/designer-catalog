@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { demoTokens } = require('./assets/i18n.js');
 
 const CATEGORY_LETTER = {
   b: 'btn',
@@ -65,6 +66,36 @@ function validate(e) {
       }
     }
   }
+  // Demo markup is language-neutral: no hardcoded Cyrillic, every {{token}}
+  // resolves from the demo dict, and every required language ships the same
+  // key set (so a missing translation fails the build, not the eye).
+  if (/[А-Яа-яЁё]/.test(e.html)) {
+    throw new Error(`${label}: html contains hardcoded Cyrillic — move demo strings into the "demo" dict`);
+  }
+  const ruDemo = e.demo || {};
+  for (const tok of demoTokens(e.html)) {
+    if (typeof ruDemo[tok] !== 'string' || !ruDemo[tok].trim()) {
+      throw new Error(`${label}: html token {{${tok}}} has no "demo.${tok}" string`);
+    }
+  }
+  if (e.demo != null) {
+    const keys = Object.keys(ruDemo);
+    for (const lang of REQUIRED_I18N) {
+      const trDemo = e.i18n && e.i18n[lang] && e.i18n[lang].demo;
+      if (!trDemo || typeof trDemo !== 'object') {
+        throw new Error(`${label}: missing "i18n.${lang}.demo"`);
+      }
+      const trKeys = Object.keys(trDemo);
+      if (trKeys.length !== keys.length || keys.some((k) => !(k in trDemo))) {
+        throw new Error(`${label}: "i18n.${lang}.demo" key set must match "demo"`);
+      }
+      for (const k of keys) {
+        if (typeof trDemo[k] !== 'string' || !trDemo[k].trim()) {
+          throw new Error(`${label}: empty "i18n.${lang}.demo.${k}"`);
+        }
+      }
+    }
+  }
 }
 
 function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__dirname, 'catalog.json')) {
@@ -97,6 +128,7 @@ function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__d
       weight: e.weight,
       description: e.description,
       i18n: e.i18n,
+      demo: e.demo != null ? e.demo : undefined,
       html: e.html,
       css: e.css,
       js: typeof e.js === 'string' ? e.js : null,
