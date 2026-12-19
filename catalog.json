@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.2.1",
-  "generated": "2026-12-19T16:38:46.741Z",
+  "generated": "2026-12-19T17:11:59.831Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -401,7 +401,7 @@
         "panelText": "blur + noise + светлая кромка"
       },
       "html": "<div class=\"d2k8vn-stage\">\n  <div class=\"d2k8vn-acrylic\">\n    <h3>{{panelTitle}}</h3>\n    <p>{{panelText}}</p>\n  </div>\n</div>",
-      "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%),\n    repeating-linear-gradient(45deg, #23262e 0 12px, #1b1e27 12px 24px);\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
+      "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    radial-gradient(circle at 20% 28%, rgba(72, 142, 255, .5) 0 14%, rgba(72, 142, 255, 0) 38%),\n    radial-gradient(circle at 42% 82%, rgba(255, 122, 84, .42) 0 13%, rgba(255, 122, 84, 0) 36%),\n    radial-gradient(circle at 66% 38%, rgba(158, 92, 255, .38) 0 12%, rgba(158, 92, 255, 0) 34%),\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%);\n}\n.d2k8vn-acrylic::after {\n  content: \"\"; position: absolute; inset: 0; border-radius: inherit;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23n)%27 opacity=%270.6%27/%3E%3C/svg%3E\");\n  opacity: .07; pointer-events: none;\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
       "js": null
     },
     {
