@@ -1,0 +1,51 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert');
+const i18n = require('../assets/i18n.js');
+
+function sortedKeys(obj) {
+  return Object.keys(obj).sort();
+}
+
+test('i18n: ru/en dictionaries have identical key sets and non-empty values', () => {
+  assert.deepStrictEqual(sortedKeys(i18n.UI.en), sortedKeys(i18n.UI.ru));
+  for (const dict of [i18n.UI.ru, i18n.UI.en]) {
+    for (const [k, v] of Object.entries(dict)) {
+      if (Array.isArray(v)) {
+        assert.ok(v.length >= 2, `${k}: plural forms missing`);
+        for (const form of v) assert.ok(typeof form === 'string' && form.trim(), `${k}: empty form`);
+      } else {
+        assert.ok(typeof v === 'string' && v.trim(), `${k}: empty value`);
+      }
+    }
+  }
+});
+
+test('i18n: t interpolates {vars} and picks RU plural forms', () => {
+  i18n.setLang('ru');
+  assert.equal(i18n.t('effectsCount', { n: 1 }), '1 эффект');
+  assert.equal(i18n.t('effectsCount', { n: 3 }), '3 эффекта');
+  assert.equal(i18n.t('effectsCount', { n: 21 }), '21 эффект'); // numbers ending in 1 take the singular
+  assert.equal(i18n.t('effectsCount', { n: 25 }), '25 эффектов');
+  assert.equal(
+    i18n.t('catPageSub', { cat: 'Фоны', n: 2 }),
+    'Категория Фоны · 2 демо. Клик по ID копирует его для задачи агенту.'
+  );
+});
+
+test('i18n: setLang ignores unknown codes; lang() and EN plurals reflect active', () => {
+  i18n.setLang('en');
+  assert.equal(i18n.lang(), 'en');
+  assert.equal(i18n.t('effectsCount', { n: 1 }), '1 effect');
+  i18n.setLang('de');
+  assert.equal(i18n.lang(), 'en');
+  i18n.setLang('ru');
+  assert.equal(i18n.lang(), 'ru');
+});
+
+test('i18n: entryText falls back to default language', () => {
+  const e = { title: 'Рус', description: 'Оп', i18n: { en: { title: 'Eng', description: 'Desc' } } };
+  assert.equal(i18n.entryText(e, 'title'), 'Рус');
+  assert.equal(i18n.entryText(e, 'title', 'en'), 'Eng');
+  assert.equal(i18n.entryText({ title: 'a', description: 'b' }, 'title', 'en'), 'a');
+});
