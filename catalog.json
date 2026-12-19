@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.2.2",
-  "generated": "2026-12-19T17:14:59.951Z",
+  "generated": "2026-12-19T17:39:08.657Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -53,6 +53,29 @@
       "html": "<div class=\"th3uvm22-stage\">\n  <div class=\"th3uvm22-ring\">\n    <div class=\"th3uvm22-panel\">{{p1}}</div>\n    <div class=\"th3uvm22-panel\">{{p2}}</div>\n    <div class=\"th3uvm22-panel\">{{p3}}</div>\n    <div class=\"th3uvm22-panel\">{{p4}}</div>\n  </div>\n</div>",
       "css": ".th3uvm22-stage {\n  width: 100%; height: 200px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: #0e1016; border-radius: 14px;\n  perspective: 900px;\n}\n.th3uvm22-ring {\n  position: relative; width: 150px; height: 90px;\n  transform-style: preserve-3d;\n  animation: th3uvm22-spin 16s linear infinite;\n}\n.th3uvm22-stage:hover .th3uvm22-ring { animation-play-state: paused; }\n.th3uvm22-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font: 600 14px/1 system-ui, sans-serif;\n  backface-visibility: hidden;\n}\n.th3uvm22-panel:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(2) { transform: rotateY(90deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(3) { transform: rotateY(180deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(4) { transform: rotateY(270deg) translateZ(160px); }\n@keyframes th3uvm22-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }",
       "js": null
+    },
+    {
+      "id": "#3h7k2m",
+      "slug": "3d-parallax-layers",
+      "category": "3d",
+      "title": "Параллакс 3D-слоёв за курсором",
+      "tags": [
+        "parallax",
+        "3d",
+        "cursor",
+        "layers"
+      ],
+      "weight": "js",
+      "description": "Слои на разной глубине смещаются за курсором — лёгкий 3D-параллакс без библиотек. perspective + preserve-3d, в покое rAF не работает.",
+      "i18n": {
+        "en": {
+          "title": "3D layers parallax on cursor",
+          "description": "Layers at different depths shift behind the cursor — a light 3D parallax with no libraries. perspective + preserve-3d; rAF stays idle at rest."
+        }
+      },
+      "html": "<div class=\"t3h7k2m-stage\"><div class=\"t3h7k2m-scene\"><div class=\"t3h7k2m-layer t3h7k2m-l1\"></div><div class=\"t3h7k2m-layer t3h7k2m-l2\"></div><div class=\"t3h7k2m-layer t3h7k2m-l3\"></div></div></div>",
+      "css": ".t3h7k2m-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden;\n  border-radius: 8px; background: #0e1016; perspective: 600px;\n}\n.t3h7k2m-scene {\n  position: absolute; inset: 0; transform-style: preserve-3d;\n  will-change: transform;\n}\n.t3h7k2m-layer { position: absolute; border-radius: 10px; }\n.t3h7k2m-l1 {\n  left: 8%; top: 20%; width: 44%; height: 62%;\n  background: linear-gradient(135deg, #1c2333, #12151f);\n  transform: translateZ(-70px);\n}\n.t3h7k2m-l2 {\n  left: 30%; top: 32%; width: 40%; height: 48%;\n  background: linear-gradient(135deg, #26304a, #171c2b);\n  transform: translateZ(0);\n}\n.t3h7k2m-l3 {\n  left: 54%; top: 14%; width: 32%; height: 40%;\n  background: linear-gradient(135deg, #ffd166, #e8a63e);\n  transform: translateZ(70px);\n}",
+      "js": "const stage = root.querySelector('.t3h7k2m-stage');\nconst scene = root.querySelector('.t3h7k2m-scene');\nlet tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;\nfunction tick() {\n  cx += (tx - cx) * .12;\n  cy += (ty - cy) * .12;\n  scene.style.transform =\n    `rotateX(${(-cy * 16).toFixed(2)}deg) rotateY(${(cx * 20).toFixed(2)}deg)`;\n  if (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) {\n    raf = requestAnimationFrame(tick);\n  } else {\n    raf = 0;\n  }\n}\nfunction kick() { if (!raf) raf = requestAnimationFrame(tick); }\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  tx = (e.clientX - r.left) / r.width - .5;\n  ty = (e.clientY - r.top) / r.height - .5;\n  kick();\n}\nfunction onLeave() { tx = 0; ty = 0; kick(); }\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\nreturn () => {\n  cancelAnimationFrame(raf);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
     },
     {
       "id": "#35x8kp",
@@ -166,6 +189,29 @@
       "js": null
     },
     {
+      "id": "#g7k2vd",
+      "slug": "bg-particle-network-2v",
+      "category": "bg",
+      "title": "Сеть частиц на canvas 2v",
+      "tags": [
+        "particles",
+        "network",
+        "canvas",
+        "background"
+      ],
+      "weight": "js",
+      "description": "Настроенный вариант #g6q3zd: дрейф, двухзонная реакция курсора и голубые лучи к указателю — как на домашней странице. Ванильный canvas, rAF останавливается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Particle network canvas 2v",
+          "description": "The tuned variant of #g6q3zd: drift, a two-zone cursor reaction and blue rays to the pointer — the home-page feel in a card. Vanilla canvas, rAF paused on remount."
+        }
+      },
+      "html": "<div class=\"g7k2vd-stage\"><canvas class=\"g7k2vd-canvas\"></canvas></div>",
+      "css": ".g7k2vd-stage { position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px; background: #0e1016; }\n.g7k2vd-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }",
+      "js": "const stage = root.querySelector('.g7k2vd-stage');\nconst canvas = root.querySelector('.g7k2vd-canvas');\nconst ctx = canvas.getContext(\"2d\");\nconst N = 120;\nlet W = 0, H = 0, raf = 0;\nfunction resize() {\n  const r = stage.getBoundingClientRect();\n  W = canvas.width = Math.max(1, r.width);\n  H = canvas.height = Math.max(1, r.height);\n}\nresize();\nconst nodes = Array.from({ length: N }, () => ({\n  x: Math.random() * W, y: Math.random() * H,\n  bvx: (Math.random() - .5) * .0004,\n  bvy: (Math.random() - .5) * .0004,\n  vx: 0, vy: 0,\n  r: .9 + Math.random() * 1.1,\n}));\nconst mouse = { x: -1e4, y: -1e4, active: false };\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  mouse.x = e.clientX - r.left;\n  mouse.y = e.clientY - r.top;\n  mouse.active = true;\n}\nfunction onLeave() { mouse.active = false; mouse.x = -1e4; mouse.y = -1e4; }\nfunction step() {\n  for (const n of nodes) {\n    n.vx += (n.bvx * W - n.vx) * .03;\n    n.vy += (n.bvy * H - n.vy) * .03;\n    if (mouse.active) {\n      const dx = mouse.x - n.x, dy = mouse.y - n.y;\n      const d = Math.hypot(dx, dy);\n      if (d < 140 && d > 1) {\n        if (d < 40) {\n          const f = (1 - d / 40) * .15;\n          n.vx -= (dx / d) * .8 * f;\n          n.vy -= (dy / d) * .8 * f;\n        } else {\n          const f = (1 - d / 140) * .04;\n          n.vx += ((dx / d) * .4 - n.vx) * f;\n          n.vy += ((dy / d) * .4 - n.vy) * f;\n        }\n      }\n    }\n    n.x += n.vx; n.y += n.vy;\n    if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;\n    if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;\n  }\n}\nfunction draw() {\n  ctx.clearRect(0, 0, W, H);\n  ctx.lineWidth = 1;\n  ctx.strokeStyle = \"#ffd166\";\n  for (let i = 0; i < N; i++) {\n    for (let j = i + 1; j < N; j++) {\n      const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);\n      if (d < 70) {\n        ctx.globalAlpha = (1 - d / 70) * .25;\n        ctx.beginPath();\n        ctx.moveTo(nodes[i].x, nodes[i].y);\n        ctx.lineTo(nodes[j].x, nodes[j].y);\n        ctx.stroke();\n      }\n    }\n  }\n  if (mouse.active) {\n    ctx.strokeStyle = \"#7dd3fc\";\n    for (const n of nodes) {\n      const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);\n      if (d < 110) {\n        ctx.globalAlpha = (1 - d / 110) * .4;\n        ctx.beginPath();\n        ctx.moveTo(n.x, n.y);\n        ctx.lineTo(mouse.x, mouse.y);\n        ctx.stroke();\n      }\n    }\n    ctx.globalAlpha = .5;\n    ctx.fillStyle = \"#7dd3fc\";\n    ctx.beginPath();\n    ctx.arc(mouse.x, mouse.y, 3, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  ctx.globalAlpha = .85;\n  ctx.fillStyle = \"#ffd166\";\n  for (const n of nodes) {\n    ctx.beginPath();\n    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  ctx.globalAlpha = 1;\n}\nfunction frame() {\n  step();\n  draw();\n  raf = requestAnimationFrame(frame);\n}\nwindow.addEventListener('resize', resize);\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\nframe();\nreturn () => {\n  cancelAnimationFrame(raf);\n  window.removeEventListener('resize', resize);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
       "id": "#g6q3zd",
       "slug": "bg-particle-network",
       "category": "bg",
@@ -274,6 +320,35 @@
       "html": "<button class=\"b9w3te-btn\">{{cta}}</button>",
       "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#b2x8mq",
+      "slug": "btn-spring-press",
+      "category": "btn",
+      "title": "Кнопка с пружинящим нажатием",
+      "tags": [
+        "button",
+        "press",
+        "active",
+        "css"
+      ],
+      "weight": "css",
+      "description": "При нажатии кнопка сплющивается, а при отпускании упруго отскакивает обратно. Чистый CSS: быстрый transition на :active и пружинящая кривая Безье на возврате.",
+      "i18n": {
+        "en": {
+          "title": "Spring-press button",
+          "description": "The button squashes while pressed and springs back elastically on release. Pure CSS: a fast transition on :active and a springy cubic-bezier on the way back.",
+          "demo": {
+            "label": "Press"
+          }
+        }
+      },
+      "demo": {
+        "label": "Нажать"
+      },
+      "html": "<button class=\"b2x8mq-btn\">{{label}}</button>",
+      "css": ".b2x8mq-btn {\n  padding: 14px 36px; border: 0; border-radius: 12px;\n  background: #ffd166; color: #0b0c10;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  cursor: pointer;\n  box-shadow: 0 6px 18px rgba(255, 209, 102, .25);\n  transition: transform .5s cubic-bezier(.34, 1.8, .64, 1),\n              box-shadow .5s cubic-bezier(.34, 1.8, .64, 1);\n}\n.b2x8mq-btn:active {\n  transform: scale(.92, .86);\n  box-shadow: 0 2px 8px rgba(255, 209, 102, .18);\n  transition: transform .07s ease-out, box-shadow .07s ease-out;\n}\n.b2x8mq-btn:focus-visible {\n  outline: 2px solid #7dd3fc; outline-offset: 3px;\n}",
+      "js": null
     },
     {
       "id": "#c5x34r",
