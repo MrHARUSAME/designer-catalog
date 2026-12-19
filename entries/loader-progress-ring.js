@@ -1,0 +1,33 @@
+registerEntry({
+  id: '#l7x3mq',
+  category: 'loader',
+  title: 'Кольцо прогресса',
+  tags: ['loader', 'spinner', 'progress', 'svg', 'css'],
+  weight: 'css',
+  description: 'Классический спиннер: дуга то нарастает, то убывает, пока кольцо вращается. SVG stroke-dashoffset плюс два keyframes, без JS.',
+  i18n: {
+    en: {
+      title: 'Progress ring',
+      description: 'The classic spinner: the arc grows and shrinks while the ring rotates. SVG stroke-dashoffset plus two keyframes, no JS.',
+    },
+  },
+  html: '<div class="l7x3mq-stage"><svg class="l7x3mq-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="l7x3mq-track" cx="24" cy="24" r="20" fill="none" stroke="#232b3f" stroke-width="4"></circle><circle class="l7x3mq-arc" cx="24" cy="24" r="20" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"></circle></svg></div>',
+  css: [
+    '.l7x3mq-stage {',
+    '  display: grid; place-items: center; width: 100%; height: 170px;',
+    '  border-radius: 8px; background: #0e1016;',
+    '}',
+    '.l7x3mq-ring { width: 64px; height: 64px; animation: l7x3mq-rotate 1.6s linear infinite; }',
+    '.l7x3mq-arc {',
+    '  stroke-dasharray: 126;',
+    '  animation: l7x3mq-dash 1.6s ease-in-out infinite;',
+    '}',
+    '@keyframes l7x3mq-rotate { to { transform: rotate(360deg); } }',
+    '@keyframes l7x3mq-dash {',
+    '  0% { stroke-dashoffset: 120; }',
+    '  50% { stroke-dashoffset: 30; }',
+    '  100% { stroke-dashoffset: 120; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});

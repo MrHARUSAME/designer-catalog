@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.2.2",
-  "generated": "2026-12-19T17:43:22.209Z",
+  "generated": "2026-12-19T17:47:23.376Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -965,6 +965,30 @@
       "js": null
     },
     {
+      "id": "#l7x3mq",
+      "slug": "loader-progress-ring",
+      "category": "loader",
+      "title": "Кольцо прогресса",
+      "tags": [
+        "loader",
+        "spinner",
+        "progress",
+        "svg",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Классический спиннер: дуга то нарастает, то убывает, пока кольцо вращается. SVG stroke-dashoffset плюс два keyframes, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Progress ring",
+          "description": "The classic spinner: the arc grows and shrinks while the ring rotates. SVG stroke-dashoffset plus two keyframes, no JS."
+        }
+      },
+      "html": "<div class=\"l7x3mq-stage\"><svg class=\"l7x3mq-ring\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle class=\"l7x3mq-track\" cx=\"24\" cy=\"24\" r=\"20\" fill=\"none\" stroke=\"#232b3f\" stroke-width=\"4\"></circle><circle class=\"l7x3mq-arc\" cx=\"24\" cy=\"24\" r=\"20\" fill=\"none\" stroke=\"#ffd166\" stroke-width=\"4\" stroke-linecap=\"round\"></circle></svg></div>",
+      "css": ".l7x3mq-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.l7x3mq-ring { width: 64px; height: 64px; animation: l7x3mq-rotate 1.6s linear infinite; }\n.l7x3mq-arc {\n  stroke-dasharray: 126;\n  animation: l7x3mq-dash 1.6s ease-in-out infinite;\n}\n@keyframes l7x3mq-rotate { to { transform: rotate(360deg); } }\n@keyframes l7x3mq-dash {\n  0% { stroke-dashoffset: 120; }\n  50% { stroke-dashoffset: 30; }\n  100% { stroke-dashoffset: 120; }\n}",
+      "js": null
+    },
+    {
       "id": "#l6cwz8",
       "slug": "loader-skeleton",
       "category": "loader",
@@ -1019,6 +1043,36 @@
       "html": "<div class=\"m9qetu-stat\">\n  <span class=\"m9qetu-num\">0</span>\n  <span class=\"m9qetu-label\">{{label}}</span>\n</div>",
       "css": ".m9qetu-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; }\n.m9qetu-num { color: #ffd166; font: 800 54px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }\n.m9qetu-label { color: #8a8f9c; font-size: 14px; }",
       "js": "if (!window.anime) throw new Error(d.errLib);\nconst num = root.querySelector('.m9qetu-num');\nconst obj = { v: 0 };\nconst anim = anime({\n  targets: obj,\n  v: 128,\n  round: 1,\n  duration: 1600,\n  easing: \"easeOutExpo\",\n  update: () => { num.textContent = obj.v; },\n});\nreturn () => { anim.pause(); };"
+    },
+    {
+      "id": "#m4q8tv",
+      "slug": "motion-odometer",
+      "category": "motion",
+      "title": "Одометр-счётчик (anime.js)",
+      "tags": [
+        "anime",
+        "odometer",
+        "counter",
+        "digits",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Цифры прокручиваются столбиком, как на одометре, — три колонки по десять цифр. anime.js двигает translateY колонки к нужной цифре; библиотека 17 КБ.",
+      "i18n": {
+        "en": {
+          "title": "Odometer counter (anime.js)",
+          "description": "Digits roll column by column like an odometer — three columns of ten digits. anime.js moves each column’s translateY to its target digit; the library is 17 KB.",
+          "demo": {
+            "errLib": "anime.js is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "anime.js не загружен"
+      },
+      "html": "<div class=\"m4q8tv-odo\">\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n</div>",
+      "css": ".m4q8tv-odo { display: flex; justify-content: center; gap: 8px; }\n.m4q8tv-col {\n  width: 44px; height: 56px; overflow: hidden;\n  border-radius: 8px; background: #12151f; border: 1px solid #232b3f;\n}\n.m4q8tv-strip { display: flex; flex-direction: column; will-change: transform; }\n.m4q8tv-strip span {\n  height: 56px; line-height: 56px; text-align: center;\n  color: #ffd166; font: 800 34px system-ui, sans-serif;\n}",
+      "js": "if (!window.anime) throw new Error(d.errLib);\nconst CELL = 56;\nconst target = [8, 4, 7];\nconst anims = Array.from(root.querySelectorAll(\".m4q8tv-strip\")).map((strip, i) =>\n  anime({\n    targets: strip,\n    translateY: -target[i] * CELL,\n    duration: 1400 + i * 300,\n    delay: 200 + i * 150,\n    easing: \"easeOutExpo\",\n  })\n);\nreturn () => { anims.forEach((a) => a.pause()); };"
     },
     {
       "id": "#m9d4xq",
@@ -1184,6 +1238,41 @@
       "js": "const nav = root.querySelector('.n5w2tc-nav');\nconst bar = root.querySelector('.n5w2tc-bar');\nfunction moveBar(item) {\n  bar.style.width = item.offsetWidth + \"px\";\n  bar.style.transform = `translateX(${item.offsetLeft}px)`;\n}\nfunction onClick(e) {\n  const item = e.target.closest(\".n5w2tc-item\");\n  if (!item) return;\n  nav.querySelectorAll(\".n5w2tc-item\").forEach((i) => i.classList.remove(\"on\"));\n  item.classList.add(\"on\");\n  moveBar(item);\n}\nnav.addEventListener('click', onClick);\nmoveBar(nav.querySelector(\".n5w2tc-item.on\"));\nreturn () => nav.removeEventListener('click', onClick);"
     },
     {
+      "id": "#n8k3xd",
+      "slug": "nav-vertical-submenu",
+      "category": "nav",
+      "title": "Вертикальное меню с подпапой",
+      "tags": [
+        "nav",
+        "menu",
+        "submenu",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Пункт раскрывает вложенный список при наведении — max-height + opacity, каретка поворачивается. Без JS и без библиотек.",
+      "i18n": {
+        "en": {
+          "title": "Vertical menu with submenu",
+          "description": "An item expands its nested list on hover — max-height + opacity, and the caret rotates. No JS, no libraries.",
+          "demo": {
+            "m1": "Project",
+            "m2": "Settings",
+            "m21": "Profile",
+            "m22": "Security"
+          }
+        }
+      },
+      "demo": {
+        "m1": "Проект",
+        "m2": "Настройки",
+        "m21": "Профиль",
+        "m22": "Безопасность"
+      },
+      "html": "<nav class=\"n8k3xd-nav\">\n  <button class=\"n8k3xd-item\" type=\"button\">{{m1}}</button>\n  <button class=\"n8k3xd-item n8k3xd-parent\" type=\"button\">{{m2}}</button>\n  <div class=\"n8k3xd-sub\">\n    <span class=\"n8k3xd-subitem\">{{m21}}</span>\n    <span class=\"n8k3xd-subitem\">{{m22}}</span>\n  </div>\n</nav>",
+      "css": ".n8k3xd-nav {\n  width: 200px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px;\n}\n.n8k3xd-item {\n  text-align: left; padding: 9px 12px; border: 0; border-radius: 8px;\n  background: #171c2b; color: #e8ecf5;\n  font: 500 13px system-ui, sans-serif; cursor: pointer;\n}\n.n8k3xd-item:hover { background: #232b3f; }\n.n8k3xd-parent::after {\n  content: \"▾\"; float: right; transition: transform .2s ease;\n}\n.n8k3xd-parent:hover::after { transform: rotate(180deg); }\n.n8k3xd-sub {\n  max-height: 0; opacity: 0; overflow: hidden;\n  display: flex; flex-direction: column; gap: 4px;\n  transition: max-height .3s ease, opacity .3s ease;\n}\n.n8k3xd-parent:hover + .n8k3xd-sub, .n8k3xd-sub:hover {\n  max-height: 90px; opacity: 1;\n}\n.n8k3xd-subitem {\n  padding: 8px 12px 8px 26px; border-radius: 8px;\n  background: #12151f; color: #9aa4bb;\n  font: 400 12px system-ui, sans-serif; cursor: pointer;\n}\n.n8k3xd-subitem:hover { color: #ffd166; }",
+      "js": null
+    },
+    {
       "id": "#s4k9nz",
       "slug": "scroll-parallax",
       "category": "scroll",
@@ -1280,6 +1369,35 @@
       "html": "<div class=\"s7m2wq-scroll\">\n  <p class=\"s7m2wq-item\">{{line1}}</p>\n  <p class=\"s7m2wq-item\">{{line2}}</p>\n  <p class=\"s7m2wq-item\">{{line3}}</p>\n  <p class=\"s7m2wq-item\">{{line4}}</p>\n</div>",
       "css": ".s7m2wq-scroll {\n  width: 100%; height: 170px; overflow: auto; padding: 14px;\n  background: #0e1016; border-radius: 8px;\n}\n.s7m2wq-item {\n  margin: 0 0 26px; padding: 16px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font-size: 14px;\n  opacity: 0; transform: translateY(24px);\n  transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);\n}\n.s7m2wq-item.in { opacity: 1; transform: translateY(0); }",
       "js": "const scroller = root.querySelector('.s7m2wq-scroll');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add(\"in\");\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .4 });\nscroller.querySelectorAll(\".s7m2wq-item\").forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
+    },
+    {
+      "id": "#s2m7vh",
+      "slug": "scroll-shrinking-header",
+      "category": "scroll",
+      "title": "Сжимающаяся sticky-шапка",
+      "tags": [
+        "scroll",
+        "header",
+        "sticky",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Шапка уменьшает отступы и шрифт при прокрутке контентной области — sticky-позиция плюс класс по порогу scrollTop. Listener снимается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Shrinking sticky header",
+          "description": "The header shrinks its padding and font while the content area scrolls — sticky positioning plus a class past a scrollTop threshold. The listener is removed on remount.",
+          "demo": {
+            "header": "Changelog feed"
+          }
+        }
+      },
+      "demo": {
+        "header": "Лента обновлений"
+      },
+      "html": "<div class=\"s2m7vh-demo\">\n  <header class=\"s2m7vh-head\">{{header}}</header>\n  <div class=\"s2m7vh-body\">\n    <div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div>\n    <div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div>\n    <div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div>\n    <div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div><div class=\"s2m7vh-line\"></div>\n  </div>\n</div>",
+      "css": ".s2m7vh-demo {\n  position: relative; width: 100%; height: 170px;\n  overflow-y: auto; border-radius: 8px; background: #0e1016;\n}\n.s2m7vh-head {\n  position: sticky; top: 0; z-index: 1;\n  padding: 14px; background: rgba(14, 16, 22, .92);\n  backdrop-filter: blur(6px); border-bottom: 1px solid #232b3f;\n  font: 600 15px system-ui, sans-serif; color: #e8ecf5;\n  transition: padding .25s ease, font-size .25s ease;\n}\n.s2m7vh-head.s2m7vh-shrunk { padding: 7px 14px; font-size: 12px; }\n.s2m7vh-body {\n  padding: 12px 14px 48px; display: flex; flex-direction: column; gap: 10px;\n}\n.s2m7vh-line { height: 10px; border-radius: 5px; background: #1c2333; }\n.s2m7vh-line:nth-child(3n) { width: 82%; }\n.s2m7vh-line:nth-child(3n + 1) { width: 94%; }",
+      "js": "const demo = root.querySelector('.s2m7vh-demo');\nconst head = root.querySelector('.s2m7vh-head');\nfunction onScroll() {\n  head.classList.toggle('s2m7vh-shrunk', demo.scrollTop > 24);\n}\ndemo.addEventListener('scroll', onScroll, { passive: true });\nreturn () => {\n  demo.removeEventListener('scroll', onScroll);\n};"
     },
     {
       "id": "#xyqk58",
