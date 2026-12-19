@@ -29,7 +29,7 @@ test('i18n: t interpolates {vars} and picks RU plural forms', () => {
   assert.equal(i18n.t('effectsCount', { n: 25 }), '25 эффектов');
   assert.equal(
     i18n.t('catPageSub', { cat: 'Фоны', n: 2 }),
-    'Категория Фоны · 2 демо. Клик по ID копирует его для задачи агенту.'
+    'Фоны · 2 демо. Клик по ID копирует его для задачи агенту.'
   );
 });
 

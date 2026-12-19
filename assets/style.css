@@ -62,9 +62,15 @@ body {
   grid-template-columns: 220px 1fr;
   gap: 22px;
   padding: 22px;
+  /* body is a column flex: cross-axis auto margins disable stretch, so the
+     layout would shrink-to-fit its content (card widths then depend on the
+     active language/category). Explicit width keeps it viewport-sized. */
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
 }
+/* grid tracks must not be stretched by item min-content (long nowrap tags) */
+.layout > * { min-width: 0; }
 #sidebar {
   position: sticky; top: 76px; align-self: start;
   display: flex; flex-direction: column; gap: 4px;
