@@ -58,12 +58,32 @@ function computeChangelog(fileDiff, prevCatalog, currCatalog) {
   };
 }
 
-function renderNotes(version, changelog, currCatalog, isBaseline) {
+// Pulls the body of the `## v<version>` section out of CHANGELOG.md text.
+// Version carries no `v` prefix. Returns the trimmed body, or null when the
+// section is missing or empty — main() blocks the release on null.
+function changelogSection(markdown, version) {
+  const lines = String(markdown == null ? '' : markdown).replace(/\r\n/g, '\n').split('\n');
+  const heading = `## v${version}`;
+  const start = lines.findIndex((l) => l.replace(/\s+$/, '') === heading);
+  if (start === -1) return null;
+  const body = [];
+  for (let i = start + 1; i < lines.length; i++) {
+    if (/^## v/.test(lines[i])) break;
+    body.push(lines[i]);
+  }
+  return body.join('\n').trim() || null;
+}
+
+function renderNotes(version, changelog, currCatalog, isBaseline, summary) {
   const entries = currCatalog.entries || [];
   const categories = new Set(entries.map((e) => e.category)).size;
   const lines = [];
   lines.push(isBaseline ? `# Первый публичный релиз v${version}` : `## Что нового в v${version}`);
   lines.push('');
+  if (summary) {
+    lines.push(summary);
+    lines.push('');
+  }
   lines.push(`Всего: ${entries.length} эффектов в ${categories} категориях`);
   const sections = [
     ['Новые эффекты', changelog.added],
@@ -202,9 +222,18 @@ function main(argv = process.argv.slice(2)) {
     prevCatalog = JSON.parse(show.stdout);
   }
 
-  // 8. Changelog + release notes.
+  // 8. Changelog + release notes. The CHANGELOG.md summary section for the
+  // candidate version is mandatory — it becomes the top of the notes, and a
+  // release without it is blocked (dry-run included).
+  const clPath = path.join(REPO_ROOT, 'CHANGELOG.md');
+  const summary = fs.existsSync(clPath)
+    ? changelogSection(fs.readFileSync(clPath, 'utf8'), candidate)
+    : null;
+  if (!summary) {
+    fail(`CHANGELOG.md: no "## v${candidate}" section — add a summary of changes before releasing`);
+  }
   const changelog = computeChangelog(fileDiff, prevCatalog, currCatalog);
-  const notes = renderNotes(candidate, changelog, currCatalog, isBaseline);
+  const notes = renderNotes(candidate, changelog, currCatalog, isBaseline, summary);
 
   // 9. Dry run stops here — no writes, no commit, no tag.
   if (dryRun) {
@@ -263,4 +292,4 @@ function main(argv = process.argv.slice(2)) {
 
 if (require.main === module) main();
 
-module.exports = { bumpSemver, resolveCandidate, computeChangelog, renderNotes, bumpAndRebuild, ghReleaseFailureMessage };
+module.exports = { bumpSemver, resolveCandidate, computeChangelog, renderNotes, bumpAndRebuild, ghReleaseFailureMessage, changelogSection };

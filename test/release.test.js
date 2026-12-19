@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {
   bumpSemver, resolveCandidate, computeChangelog, renderNotes,
-  bumpAndRebuild, ghReleaseFailureMessage,
+  bumpAndRebuild, ghReleaseFailureMessage, changelogSection,
 } = require('../release.js');
 
 // Synthetic catalogs for computeChangelog/renderNotes tests (distinct id/title/category/weight/description).
@@ -103,4 +103,38 @@ test('ghReleaseFailureMessage: re-prints the ready-made notes and the manual URL
   assert.ok(msg.includes('NOTES-BODY'), 'notes re-printed');
   assert.ok(msg.includes('v1.1.0'));
   assert.ok(msg.includes('https://github.com/MrHARUSAME/designer-catalog/releases/new/v1.1.0'));
+});
+
+test('changelogSection: extracts the version body; null when missing or empty', () => {
+  const md = [
+    '# CHANGELOG',
+    '',
+    '## v1.1.1',
+    '- new thing',
+    '',
+    '## v1.1.0',
+    '- old thing',
+  ].join('\n');
+  assert.equal(changelogSection(md, '1.1.1'), '- new thing');
+  assert.equal(changelogSection(md, '1.1.0'), '- old thing');
+  assert.equal(changelogSection(md, '9.9.9'), null);
+  assert.equal(changelogSection('', '1.1.1'), null);
+  assert.equal(changelogSection('# CHANGELOG\n\n## v1.2.0\n\n   \n', '1.2.0'), null);
+  // CRLF + no false match on a longer version number
+  const crlf = '## v1.1.1\r\n- a\r\n\r\n## v1.1.10\r\n- b\r\n';
+  assert.equal(changelogSection(crlf, '1.1.1'), '- a');
+});
+
+test('renderNotes: summary sits under the header; absent summary keeps old output', () => {
+  const empty = { added: [], modified: [], removed: [] };
+  const notes = renderNotes('1.1.1', empty, CURR_CATALOG, false, '- shipped the thing');
+  const lines = notes.split('\n');
+  assert.equal(lines[0], '## Что нового в v1.1.1');
+  assert.equal(lines[1], '');
+  assert.equal(lines[2], '- shipped the thing');
+  assert.match(notes, /- shipped the thing\n\nВсего:/);
+  const baseline = renderNotes('1.0.0', empty, CURR_CATALOG, true, '- first drop');
+  assert.match(baseline, /^# Первый публичный релиз v1\.0\.0\n\n- first drop\n/);
+  const old = renderNotes('1.1.1', empty, CURR_CATALOG, false);
+  assert.match(old, /^## Что нового в v1\.1\.1\n\nВсего:/);
 });
