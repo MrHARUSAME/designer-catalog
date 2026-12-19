@@ -72,6 +72,26 @@ test('searchAll: optional category labels are searchable', () => {
   assert.deepEqual(lib.searchAll(entries, 'фон', { bg: 'Фоны' }).map((e) => e.id), ['#g6q3zd']);
 });
 
+test('searchAll: bilingual haystack — EN i18n copy is searchable alongside RU', () => {
+  const entries = [
+    {
+      id: '#g6q3zd',
+      title: 'Сеть частиц на canvas',
+      description: 'Живой техно-фон под hero-блок.',
+      tags: ['canvas'],
+      i18n: { en: { title: 'Particle network canvas', description: 'A living background for hero blocks.' } },
+    },
+    { id: '#b47k2q', title: 'Кнопка с заполнением', description: 'fill on hover', tags: ['кнопка'] },
+  ];
+  // English copy from i18n.en is found by an English query…
+  assert.deepEqual(lib.searchAll(entries, 'background').map((e) => e.id), ['#g6q3zd']);
+  assert.deepEqual(lib.searchAll(entries, 'particle').map((e) => e.id), ['#g6q3zd']);
+  // …and the Russian query still finds the Russian copy (no regression).
+  assert.deepEqual(lib.searchAll(entries, 'фон').map((e) => e.id), ['#g6q3zd']);
+  // Entries without i18n keep working (no crash, no false positives).
+  assert.deepEqual(lib.searchAll(entries, 'заполнением').map((e) => e.id), ['#b47k2q']);
+});
+
 test('parseRoute: keeps encoded slash inside query intact', () => {
   const known = ['all'];
   assert.deepEqual(lib.parseRoute('#search/UI%2FUX/1', known), { name: 'search', query: 'UI/UX', page: 1 });

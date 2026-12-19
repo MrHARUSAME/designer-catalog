@@ -49,3 +49,14 @@ test('i18n: entryText falls back to default language', () => {
   assert.equal(i18n.entryText(e, 'title', 'en'), 'Eng');
   assert.equal(i18n.entryText({ title: 'a', description: 'b' }, 'title', 'en'), 'a');
 });
+
+test('i18n: tList returns the whole string list, not a plural form', () => {
+  i18n.setLang('ru');
+  const ru = i18n.tList('about');
+  assert.ok(Array.isArray(ru) && ru.length >= 10, 'RU about list');
+  for (const line of ru) assert.ok(typeof line === 'string' && line.trim());
+  i18n.setLang('en');
+  const en = i18n.tList('about');
+  assert.equal(en.length, ru.length, 'RU/EN about lists have the same length');
+  i18n.setLang('ru');
+});

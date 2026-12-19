@@ -89,7 +89,10 @@
     if (!qWords.length) return [];
     return entries.filter((e) => {
       const label = (categoryLabels && categoryLabels[e.category]) || '';
-      const hay = [e.id, e.title, e.description, label, ...(e.tags || [])].join(' ').toLowerCase();
+      // All per-language copies (titles + descriptions + any future fields)
+      // join the haystack, so «background» finds the Russian entry and vice versa.
+      const tr = Object.values(e.i18n || {}).flatMap((v) => Object.values(v || {}));
+      const hay = [e.id, e.title, e.description, label, ...(e.tags || []), ...tr].join(' ').toLowerCase();
       if (hay.includes(q)) return true;
       const targetWords = words(hay);
       return qWords.every((qw) => wordMatches(qw, targetWords));

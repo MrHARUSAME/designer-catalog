@@ -66,6 +66,9 @@
       ],
       homeCta: 'Открыть каталог',
       loadFail: 'Не удалось загрузить catalog.json: {err}. Выполни: node build.js',
+      demoError: 'Ошибка демо: {err}',
+      noJs: '// нет — чистый CSS',
+      logoTitle: 'На главную',
     },
     en: {
       docTitle: 'Designer Catalog — effects catalog',
@@ -121,6 +124,9 @@
       ],
       homeCta: 'Open the catalog',
       loadFail: 'Failed to load catalog.json: {err}. Run: node build.js',
+      demoError: 'Demo error: {err}',
+      noJs: '// none — pure CSS',
+      logoTitle: 'To home',
     },
   };
 
@@ -187,6 +193,14 @@
     listeners.push(fn);
   }
 
+  // String lists (e.g. the home "about" block) are NOT plural forms: return
+  // the whole array instead of picking a form by n.
+  function tList(key) {
+    const value = UI[current][key];
+    if (Array.isArray(value)) return value;
+    return value == null ? [key] : [value];
+  }
+
   function initLang() {
     const store = getStorage();
     if (store) {
@@ -207,7 +221,7 @@
     return (tr && tr[field]) || (entry && entry[field]);
   }
 
-  const api = { LANGS, DEFAULT_LANG, STORAGE_KEY, UI, t, lang, setLang, onLangChange, initLang, entryText };
+  const api = { LANGS, DEFAULT_LANG, STORAGE_KEY, UI, t, tList, lang, setLang, onLangChange, initLang, entryText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CatalogI18n = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

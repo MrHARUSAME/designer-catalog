@@ -36,6 +36,23 @@ body {
   outline: none;
 }
 #search:focus { border-color: var(--accent); }
+.lang-switch {
+  display: flex; gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface);
+}
+.lang-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 9px;
+  border: none; border-radius: 6px;
+  background: none; color: var(--muted);
+  font: 600 12px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active { background: var(--accent); color: #0b0c10; }
+.lang-flag { font-size: 13px; }
 .layout {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -121,7 +138,7 @@ body.home .layout { grid-template-columns: 1fr; }
   cursor: pointer; font-size: 14px; line-height: 1;
 }
 .replay:hover { color: var(--accent); border-color: var(--accent); }
-.desc { margin: 0 14px; font-size: 13.5px; color: var(--muted); }
+.desc { margin: 10px 14px 0; font-size: 13.5px; color: var(--muted); }
 .card-foot {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 14px 12px;

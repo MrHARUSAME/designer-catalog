@@ -1,28 +1,13 @@
 'use strict';
 
+const { t, tList, lang, setLang, entryText, onLangChange, initLang, LANGS } = CatalogI18n;
+
 const CATEGORY_ORDER = ['btn', 'hover', 'txt', 'card', 'bg', '3d', 'scroll', 'transition', 'loader', 'form', 'nav', 'fx', 'motion', 'desktop'];
 
-const CATEGORY_LABEL = {
-  btn: 'Кнопки и контролы',
-  hover: 'Ховеры и микровзаимодействия',
-  txt: 'Тексты и типографика',
-  card: 'Карточки и сетки',
-  bg: 'Фоны',
-  '3d': '3D-сцены',
-  scroll: 'Скролл-эффекты',
-  transition: 'Переходы',
-  loader: 'Загрузчики',
-  form: 'Формы и инпуты',
-  nav: 'Навигация и меню',
-  fx: 'Спецэффекты',
-  motion: 'Таймлайны анимации',
-  desktop: 'Десктопные эффекты',
-};
+const PAGES = [{ id: 'all' }, ...CATEGORY_ORDER.map((c) => ({ id: c }))];
 
-const PAGES = [
-  { id: 'all', label: 'Все эффекты' },
-  ...CATEGORY_ORDER.map((c) => ({ id: c, label: CATEGORY_LABEL[c] })),
-];
+// Country flags for the language switcher (one per supported language).
+const FLAGS = { ru: '🇷🇺', en: '🇬🇧' };
 
 const sidebar = document.getElementById('sidebar');
 const view = document.getElementById('view');
@@ -81,7 +66,7 @@ function mount(card, entry) {
     } catch (err) {
       const note = document.createElement('div');
       note.className = 'sandbox-error';
-      note.textContent = 'Ошибка демо: ' + err.message;
+      note.textContent = t('demoError', { err: err.message });
       stage.appendChild(note);
     }
   }
@@ -94,26 +79,28 @@ function buildCard(entry) {
   card.innerHTML = `
     <div class="card-head">
       <h3></h3>
-      <button class="id-chip" title="Скопировать ID"></button>
+      <button class="id-chip" title="${t('copyIdHint')}"></button>
     </div>
     <div class="stage-wrap">
       <div class="stage"></div>
-      <button class="replay" title="Перезапустить демо">&#8635;</button>
+      <button class="replay" title="${t('replayHint')}">&#8635;</button>
     </div>
     <p class="desc"></p>
     <div class="card-foot">
       <span class="badge w-${entry.weight}">${entry.weight}</span>
       <span class="tags"></span>
-      <button class="code-toggle">код &#9656;</button>
+      <button class="code-toggle">${t('code')} &#9656;</button>
     </div>
     <pre class="code" hidden></pre>`;
 
-  card.querySelector('h3').textContent = entry.title;
+  card.querySelector('h3').textContent = entryText(entry, 'title');
+  card.querySelector('.desc').textContent = entryText(entry, 'description');
+  card.querySelector('.tags').textContent = (entry.tags || []).join(' · ');
   const chip = card.querySelector('.id-chip');
   chip.textContent = entry.id;
   chip.addEventListener('click', async () => {
     const ok = await copyText(entry.id);
-    chip.textContent = ok ? '✓ скопировано' : entry.id;
+    chip.textContent = ok ? t('copied') : entry.id;
     setTimeout(() => { chip.textContent = entry.id; }, 1200);
   });
 
@@ -123,9 +110,9 @@ function buildCard(entry) {
   const pre = card.querySelector('.code');
   toggle.addEventListener('click', () => {
     pre.hidden = !pre.hidden;
-    toggle.innerHTML = pre.hidden ? 'код &#9656;' : 'код &#9662;';
+    toggle.innerHTML = pre.hidden ? `${t('code')} &#9656;` : `${t('code')} &#9662;`;
     if (!pre.hidden && !pre.textContent) {
-      pre.textContent = `<!-- HTML -->\n${entry.html}\n\n/* CSS */\n${entry.css}\n\n// JS\n${entry.js || '// нет — чистый CSS'}`;
+      pre.textContent = `<!-- HTML -->\n${entry.html}\n\n/* CSS */\n${entry.css}\n\n// JS\n${entry.js || t('noJs')}`;
     }
   });
 
@@ -140,7 +127,7 @@ function renderSidebar(active) {
     const btn = document.createElement('button');
     btn.className = 'cat-btn' + (p.id === active ? ' active' : '');
     const label = document.createElement('span');
-    label.textContent = p.label;
+    label.textContent = p.id === 'all' ? t('navAll') : t('cat.' + p.id);
     btn.appendChild(label);
     if (p.id === 'all') {
       const count = document.createElement('span');
@@ -155,6 +142,26 @@ function renderSidebar(active) {
     }
     btn.addEventListener('click', () => navigate(p.id));
     sidebar.appendChild(btn);
+  }
+}
+
+/* ---------- language switcher ---------- */
+
+function renderLangSwitch() {
+  const box = document.getElementById('lang-switch');
+  box.innerHTML = '';
+  box.setAttribute('aria-label', t('langGroupAria'));
+  for (const code of LANGS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lang-btn' + (code === lang() ? ' active' : '');
+    b.setAttribute('aria-pressed', String(code === lang()));
+    const flag = document.createElement('span');
+    flag.className = 'lang-flag';
+    flag.textContent = FLAGS[code];
+    b.append(flag, code.toUpperCase());
+    b.addEventListener('click', () => setLang(code));
+    box.appendChild(b);
   }
 }
 
@@ -184,7 +191,7 @@ function renderCardsPage(entries, page, hashForPage) {
   if (pages > 1) {
     const pager = document.createElement('nav');
     pager.className = 'pager';
-    pager.setAttribute('aria-label', 'Страницы');
+    pager.setAttribute('aria-label', t('pagerAria'));
     renderPager(pager, pages, current, hashForPage);
     view.appendChild(pager);
   }
@@ -238,29 +245,39 @@ function renderCatalog(catId, page) {
   const head = document.createElement('div');
   head.className = 'page-head';
   const h1 = document.createElement('h1');
-  h1.textContent = catId === 'all' ? 'Все эффекты' : CATEGORY_LABEL[catId];
+  h1.textContent = catId === 'all' ? t('navAll') : t('cat.' + catId);
   const sub = document.createElement('p');
   sub.textContent = catId === 'all'
-    ? `${entries.length} эффектов во всех категориях — клик по ID копирует его.`
-    : `Категория ${CATEGORY_LABEL[catId]} · ${entries.length} демо. Клик по ID копирует его для задачи агенту.`;
+    ? t('allPageSub', { count: t('effectsCount', { n: entries.length }) })
+    : t('catPageSub', { cat: t('cat.' + catId), n: entries.length });
   head.append(h1, sub);
   view.appendChild(head);
 
   renderCardsPage(entries, page, (n) => '#' + catId + '/' + n);
 }
 
+// Search haystack should cover both languages: category labels in RU and EN,
+// so «фон» and «backgrounds» both find the same entry.
+function categoryLabels() {
+  const out = {};
+  for (const c of CATEGORY_ORDER) {
+    out[c] = CatalogI18n.UI.ru['cat.' + c] + ' ' + CatalogI18n.UI.en['cat.' + c];
+  }
+  return out;
+}
+
 function renderSearch(query, page) {
-  const results = CatalogLib.searchAll(catalog.entries, query, CATEGORY_LABEL);
+  const results = CatalogLib.searchAll(catalog.entries, query, categoryLabels());
   const hasQuery = !!query.trim();
 
   const head = document.createElement('div');
   head.className = 'page-head';
   const h1 = document.createElement('h1');
-  h1.textContent = 'Результаты поиска';
+  h1.textContent = t('searchResults');
   const sub = document.createElement('p');
   sub.textContent = !hasQuery
-    ? 'Введи запрос в строку поиска и нажми Enter.'
-    : `Найдено по запросу «${query}» — ${results.length}.`;
+    ? t('searchHint')
+    : t('searchFound', { q: query, n: results.length });
   head.append(h1, sub);
   view.appendChild(head);
 
@@ -269,7 +286,7 @@ function renderSearch(query, page) {
   if (results.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-note';
-    empty.textContent = `Ничего не найдено по запросу «${query}». Попробуй другой запрос.`;
+    empty.textContent = t('searchEmpty', { q: query });
     view.appendChild(empty);
     return;
   }
@@ -303,15 +320,15 @@ function renderHome() {
 
   const sub = document.createElement('p');
   sub.className = 'home-sub';
-  sub.textContent = 'Живые демо UI-эффектов с короткими ID. Ты даёшь эффект и место — агент сам расшифровывает ID по реестру и применяет готовый код.';
+  sub.textContent = t('homeSub');
 
   const stats = document.createElement('div');
   stats.className = 'home-stats';
   const statData = [
-    ['28', 'живых демо'],
-    ['14', 'категорий'],
-    ['0', 'зависимостей'],
-    ['100%', 'офлайн'],
+    ['28', t('statDemos')],
+    ['14', t('statCats')],
+    ['0', t('statDeps')],
+    ['100%', t('statOffline')],
   ];
   for (const [num, label] of statData) {
     const s = document.createElement('span');
@@ -329,22 +346,7 @@ function renderHome() {
   about.appendChild(aboutBorder);
   const aboutInner = document.createElement('div');
   aboutInner.className = 'home-about-inner';
-  const aboutLines = [
-    'Это каталог живых UI-эффектов: каждая карточка — рабочий код, а не картинка.',
-    'Наводишь — смотришь, жмёшь «код» — забираешь к себе.',
-    'Стек ванильный: HTML, CSS, JavaScript. Без сборщиков и зависимостей.',
-    'Ховеры и текстовые эффекты живут на CSS keyframes и transform — дёшево для GPU, 60 FPS.',
-    'Фоны и частицы — Canvas 2D: рисуются покадрово и реагируют на курсор.',
-    '3D-сцены — Three.js поверх WebGL: кубы, звёздные полёты, пространства.',
-    'Сложные анимации — anime.js: каскады, пружины, режиссура кадров.',
-    'Скролл-эффекты — IntersectionObserver: блок появляется в кадре — оживает.',
-    'У каждого эффекта есть ID вида #b47k2q и честная цена: css, js, gpu или heavy.',
-    'Как пользоваться: пишешь агенту ID и место — он читает реестр и вставляет код сам.',
-    'Несколько ID на элементе — несколько эффектов подряд.',
-    'Каталог офлайн: библиотеки лежат локально, сервер поднимается командой node server.js.',
-    'Эта страница — тоже демо: канвас на 500 частиц с дрейфом и интерактивом на курсор.',
-    'Ничего не установлено, ничего не оплачено — открой и трогай.',
-  ];
+  const aboutLines = tList('about');
   for (const line of aboutLines) {
     const p = document.createElement('p');
     p.textContent = line;
@@ -354,7 +356,7 @@ function renderHome() {
 
   const cta = document.createElement('button');
   cta.className = 'home-cta';
-  cta.textContent = 'Открыть каталог';
+  cta.textContent = t('homeCta');
   cta.addEventListener('click', () => navigate('all'));
 
   content.append(title, sub, stats, about, cta);
@@ -532,6 +534,16 @@ search.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', render);
 
 (async function init() {
+  initLang();
+  renderLangSwitch();
+  search.placeholder = t('searchPlaceholder');
+  document.querySelector('.logo').title = t('logoTitle');
+  onLangChange(() => {
+    renderLangSwitch();
+    search.placeholder = t('searchPlaceholder');
+    document.querySelector('.logo').title = t('logoTitle');
+    render();
+  });
   try {
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -540,7 +552,7 @@ window.addEventListener('hashchange', render);
   } catch (err) {
     const note = document.createElement('div');
     note.style.cssText = 'padding:40px;text-align:center;color:#fb7185';
-    note.textContent = 'Не удалось загрузить catalog.json: ' + err.message + '. Выполни: node build.js';
+    note.textContent = t('loadFail', { err: err.message });
     view.appendChild(note);
   }
 })();
