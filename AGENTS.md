@@ -107,6 +107,9 @@ Do not revisit these without an explicit user request:
   `docs/superpowers/specs/2026-12-19-effects-expansion-v120-design.md`, plan:
   `docs/superpowers/plans/2026-12-19-effects-expansion-v120.md`. 44 tests
   (unchanged — content-only pass).
+- v1.2.1 released (2026-12-19) — post-release smoke fixes: root wrappers for
+  the snap-layout and blur-transition demos (they collapsed inside the flex
+  `.stage`), home stat count now live from catalog.json. 44 tests.
 - Bilingual design
   ruling v2 (2026-12-19, user directives, supersedes the `titleEn`/`descriptionEn`
   suffix ruling): full-interface RU⇄EN switch with country flags (🇷🇺/🇬🇧),

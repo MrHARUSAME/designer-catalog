@@ -325,7 +325,7 @@ function renderHome() {
   const stats = document.createElement('div');
   stats.className = 'home-stats';
   const statData = [
-    ['28', t('statDemos')],
+    [String(catalog.entries.length), t('statDemos')],
     ['14', t('statCats')],
     ['0', t('statDeps')],
     ['100%', t('statOffline')],

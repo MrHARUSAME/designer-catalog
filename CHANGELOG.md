@@ -4,6 +4,16 @@ Newest versions first. The release pipeline blocks a release without a
 `## v<version>` section here — write the summary before `npm run release`.
 The section body becomes the top of the GitHub release notes.
 
+## v1.2.1
+
+- **Фикс раскладки двух новых демо**: превью Snap Layouts и сцена blur-перехода
+  схлопывались по ширине внутри flex-сцены карточки (absolutely-дочери без
+  корневого блока) — добавлены корневые обёртки `.d8xam9-root` /
+  `.xyqk58-root`, превью снова во всю ширину, кнопка swaps под сценой.
+- **Главная считает эффекты живо**: «N live demos» берётся из `catalog.json`,
+  а не зашитая константа — после расширения число 42 подхватилось само.
+- Тесты: 44 (без изменений).
+
 ## v1.2.0
 
 - **+14 эффектов — по одному в каждую категорию**: всего 42 эффекта, по 3 в
