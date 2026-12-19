@@ -18,7 +18,7 @@
 - CSS selectors prefixed with the 5-char id code.
 - Perf doctrine native-first; `heavy`/`gpu` lazy-mounted — keep this batch css/js only.
 - Hygiene: no personal data/paths in tree or commits.
-- Gate per batch: `npm run build` (entry count 46/49/52/56) + `npm test` 44/44.
+- Gate per batch: `npm run build` (entry count 45/49/53/56) + `npm test` 44/44.
 - Release only after explicit user approval (frozen rule).
 
 ## Review Focus
@@ -71,7 +71,7 @@ EN «Spring-press button».
 
 - [ ] **Step 4: gate**
 
-Run: `npm run build` → expect `Built catalog.json: 46 entries`, exit 0.
+Run: `npm run build` → expect `Built catalog.json: 45 entries`, exit 0.
 Run: `npm test` → expect 44/44.
 
 - [ ] **Step 5: commit**
@@ -126,7 +126,7 @@ Run: `npm test` → expect 44/44.
     a scroll listener toggling `.shrunk` works everywhere); cleanup removes
     the listener; no text beyond one demo dict `{ header }`.
 
-- [ ] **Step 2: gate** — build → 52 entries; test 44/44.
+- [ ] **Step 2: gate** — build → 53 entries; test 44/44.
 - [ ] **Step 3: commit** `feat: batch 3 — progress ring, odometer, submenu, shrinking header`.
 
 ---
