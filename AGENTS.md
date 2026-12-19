@@ -81,6 +81,11 @@ Do not revisit these without an explicit user request:
   the build. They move independently.
 - **Release summary:** every release requires a `## v<version>` section in
   `CHANGELOG.md`; `release.js` blocks the release (dry-run included) without it.
+- **Release approval:** the agent prepares entries, the CHANGELOG section and
+  may run `release.js --dry-run`; the real `npm run release` (version bump,
+  tag, push, GitHub Release) runs ONLY after explicit user approval in the
+  current session — patch releases included. The dry-run notes are the approval
+  request, not a green light.
 
 ## Hygiene (public repo)
 
