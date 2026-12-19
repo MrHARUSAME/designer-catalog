@@ -1,0 +1,35 @@
+registerEntry({
+  id: '#h4sb7a',
+  category: 'hover',
+  title: 'Зум изображения при наведении',
+  tags: ['hover', 'zoom', 'image', 'card', 'css'],
+  weight: 'css',
+  description: 'Картинка медленно увеличивается при наведении — классика карточек товаров. Механизм: рамка с overflow-hidden плюс scale; градиент здесь плейсхолдер вместо фото.',
+  i18n: {
+    en: {
+      title: 'Image zoom on hover',
+      description: 'The image scales up slowly on hover — a product-card staple. The mechanism is an overflow-hidden frame plus scale; the gradient here is a placeholder for a real photo.',
+      demo: { caption: 'Dawn in the mountains' },
+    },
+  },
+  demo: { caption: 'Рассвет в горах' },
+  html: [
+    '<figure class="h4sb7a-card">',
+    '  <div class="h4sb7a-frame"><div class="h4sb7a-img"></div></div>',
+    '  <figcaption class="h4sb7a-caption">{{caption}}</figcaption>',
+    '</figure>',
+  ].join('\n'),
+  css: [
+    '.h4sb7a-card { margin: 0; width: 100%; max-width: 300px; }',
+    '.h4sb7a-frame { overflow: hidden; border-radius: 14px; border: 1px solid #23262e; }',
+    '.h4sb7a-img {',
+    '  aspect-ratio: 16 / 10;',
+    '  background: linear-gradient(160deg, #1b2a4a 0%, #7a4a63 45%, #d98e5f 75%, #f2c078 100%);',
+    '  transform: scale(1);',
+    '  transition: transform .5s cubic-bezier(.22,.61,.36,1);',
+    '}',
+    '.h4sb7a-frame:hover .h4sb7a-img { transform: scale(1.08); }',
+    '.h4sb7a-caption { margin-top: 10px; color: #8a8f9c; font-size: 13px; }',
+  ].join('\n'),
+  js: null,
+});
