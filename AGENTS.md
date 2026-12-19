@@ -56,6 +56,9 @@ npm run release [minor|patch|major] [-- --dry-run]
   tags it → pushes → publishes a GitHub Release via `gh`. If `gh` is missing it
   prints ready-made release notes and a manual release URL instead.
 - `--dry-run` previews the notes without writing, tagging, or pushing.
+- Before releasing, add the `## v<version>` section to `CHANGELOG.md`
+  (newest first): its body becomes the top of the GitHub notes. The release —
+  dry-run included — is blocked without it.
 - Re-releasing the same version is blocked by the tag guard.
 
 ## Frozen decisions
@@ -76,6 +79,8 @@ Do not revisit these without an explicit user request:
   is the registry FORMAT version (frozen; bump only on a real schema change),
   while `catalogVersion` is the product version embedded from `package.json` by
   the build. They move independently.
+- **Release summary:** every release requires a `## v<version>` section in
+  `CHANGELOG.md`; `release.js` blocks the release (dry-run included) without it.
 
 ## Hygiene (public repo)
 
@@ -90,7 +95,12 @@ Do not revisit these without an explicit user request:
 - v1.0.0 released (2026-12-19) — baseline: 28 effects, 14 categories, shipped
   through the release pipeline itself (tag `v1.0.0` + GitHub Release with the
   auto-generated changelog).
-- Next (v1.1.0 cycle): make the catalog bilingual (RU + EN). Bilingual design
+- v1.1.0 released (2026-12-19) — full RU⇄EN: interface + demo content switch
+  with the language (tokenized `html` + `demo`/`i18n.en.demo` dicts, build
+  enforces key completeness); 42 tests. v1.1.1 (2026-12-19) — release notes
+  now require a `CHANGELOG.md` summary section (see Release + Frozen
+  decisions); 44 tests.
+- Bilingual design
   ruling v2 (2026-12-19, user directives, supersedes the `titleEn`/`descriptionEn`
   suffix ruling): full-interface RU⇄EN switch with country flags (🇷🇺/🇬🇧),
   exactly one active language persisted in localStorage; UI strings in keyed
