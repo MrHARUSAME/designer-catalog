@@ -1,0 +1,36 @@
+registerEntry({
+  id: '#tm8k3v',
+  category: 'txt',
+  title: 'Mask-reveal заголовка',
+  tags: ['text', 'clip-path', 'reveal', 'css'],
+  weight: 'css',
+  description: 'Заголовок появляется при монтировании: вертикальный clip-path-вор поднимается снизу вверх. Чистый CSS, без JS.',
+  i18n: {
+    en: {
+      title: 'Mask-reveal headline',
+      description: 'The headline appears on mount: a vertical clip-path curtain rises from bottom to top. Pure CSS, no JS.',
+      demo: { word: 'HEADLINE' },
+    },
+  },
+  demo: { word: 'ЗАГОЛОВОК' },
+  html: [
+    '<div class="m8k3v-stage">',
+    '  <span class="m8k3v-word">{{word}}</span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.m8k3v-stage {',
+    '  display: grid; place-items: center; width: 100%; height: 170px;',
+    '  border-radius: 8px; background: #0e1016; overflow: hidden;',
+    '}',
+    '.m8k3v-word {',
+    '  color: #ffd166; font: 700 30px system-ui, sans-serif; letter-spacing: .06em;',
+    '  clip-path: inset(100% 0 0 0); transform: translateY(12px);',
+    '  animation: m8k3v-reveal 1s cubic-bezier(.2, .7, .3, 1) forwards;',
+    '}',
+    '@keyframes m8k3v-reveal {',
+    '  to { clip-path: inset(0 0 0 0); transform: translateY(0); }',
+    '}',
+  ].join('\n'),
+  js: null,
+});

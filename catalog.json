@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T19:44:23.892Z",
+  "generated": "2026-12-19T19:48:31.681Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1732,6 +1732,39 @@
       "js": "const demo = root.querySelector('.s2m7vh-demo');\nconst head = root.querySelector('.s2m7vh-head');\nfunction onScroll() {\n  head.classList.toggle('s2m7vh-shrunk', demo.scrollTop > 24);\n}\ndemo.addEventListener('scroll', onScroll, { passive: true });\nreturn () => {\n  demo.removeEventListener('scroll', onScroll);\n};"
     },
     {
+      "id": "#sk3m7v",
+      "slug": "scroll-sticky-stack",
+      "category": "scroll",
+      "title": "Стопка секций на sticky",
+      "tags": [
+        "scroll",
+        "sticky",
+        "stack",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Панели складываются в стопку при скролле: каждая липнет к верху зоны со своим отступом, как карточки. Чистый CSS, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Sticky card stack",
+          "description": "Panels stack up while scrolling: each one sticks to the top of the area with its own offset, like cards. Pure CSS, no JS.",
+          "demo": {
+            "p1": "First",
+            "p2": "Second",
+            "p3": "Third"
+          }
+        }
+      },
+      "demo": {
+        "p1": "Первая",
+        "p2": "Вторая",
+        "p3": "Третья"
+      },
+      "html": "<div class=\"k3m7v-stage\">\n  <div class=\"k3m7v-scroll\">\n    <section class=\"k3m7v-panel k3m7v-p1\">{{p1}}</section>\n    <section class=\"k3m7v-panel k3m7v-p2\">{{p2}}</section>\n    <section class=\"k3m7v-panel k3m7v-p3\">{{p3}}</section>\n  </div>\n</div>",
+      "css": ".k3m7v-stage {\n  width: 100%; height: 170px; border-radius: 8px;\n  background: #0e1016; overflow: hidden;\n}\n.k3m7v-scroll { height: 100%; overflow-y: auto; padding: 12px; box-sizing: border-box; }\n.k3m7v-panel {\n  position: sticky; height: 146px; margin-bottom: 12px;\n  display: grid; place-items: center; border-radius: 12px;\n  color: #e8ecf5; font: 600 14px system-ui, sans-serif;\n}\n.k3m7v-p1 { top: 0; background: #1a2030; }\n.k3m7v-p2 { top: 14px; background: #232b45; }\n.k3m7v-p3 { top: 28px; background: #2e3a5c; }",
+      "js": null
+    },
+    {
       "id": "#xyqk58",
       "slug": "transition-blur",
       "category": "transition",
@@ -1861,6 +1894,37 @@
       "js": null
     },
     {
+      "id": "#xc8m4q",
+      "slug": "transition-slices",
+      "category": "transition",
+      "title": "Разрез-полосы",
+      "tags": [
+        "transition",
+        "slices",
+        "checkbox",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Клик — панель разрезается на 6 вертикальных полос, которые поочерёдно уезжают вверх и вниз со stagger, открывая панель под ней. Чистый CSS: checkbox-hack, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Slice transition",
+          "description": "Click — the panel is cut into 6 vertical strips that slide out alternately up and down with stagger, revealing the panel beneath. Pure CSS: checkbox hack, no JS.",
+          "demo": {
+            "front": "Panel A",
+            "back": "Panel B"
+          }
+        }
+      },
+      "demo": {
+        "front": "Панель А",
+        "back": "Панель Б"
+      },
+      "html": "<label class=\"c8m4q-stage\">\n  <input class=\"c8m4q-check\" type=\"checkbox\">\n  <span class=\"c8m4q-front\">{{front}}</span>\n  <span class=\"c8m4q-strips\">\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n  </span>\n</label>",
+      "css": ".c8m4q-stage {\n  position: relative; display: block; width: 100%; height: 170px;\n  border-radius: 8px; overflow: hidden; cursor: pointer; background: #0e1016;\n}\n.c8m4q-check { position: absolute; opacity: 0; }\n.c8m4q-front {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  background: #14161c; color: #e8ecf5; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strips { position: absolute; inset: 0; display: flex; }\n.c8m4q-strip {\n  position: relative; flex: 1; overflow: hidden;\n  transition: transform .5s cubic-bezier(.6, 0, .3, 1);\n}\n.c8m4q-bcopy {\n  position: absolute; top: 0; left: 0; height: 100%; width: 600%;\n  display: grid; place-items: center;\n  background: linear-gradient(150deg, #2b3550, #171c2b);\n  color: #ffd166; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strip:nth-child(2) .c8m4q-bcopy { left: -100%; }\n.c8m4q-strip:nth-child(3) .c8m4q-bcopy { left: -200%; }\n.c8m4q-strip:nth-child(4) .c8m4q-bcopy { left: -300%; }\n.c8m4q-strip:nth-child(5) .c8m4q-bcopy { left: -400%; }\n.c8m4q-strip:nth-child(6) .c8m4q-bcopy { left: -500%; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(1) { transform: translateY(-110%); }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(2) { transform: translateY(110%); transition-delay: .05s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(3) { transform: translateY(-110%); transition-delay: .1s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(4) { transform: translateY(110%); transition-delay: .15s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(5) { transform: translateY(-110%); transition-delay: .2s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(6) { transform: translateY(110%); transition-delay: .25s; }",
+      "js": null
+    },
+    {
       "id": "#trrv5u",
       "slug": "txt-marker-highlight",
       "category": "txt",
@@ -1892,6 +1956,35 @@
       },
       "html": "<p class=\"trrv5u-line\">{{pre}}<mark class=\"trrv5u-mark\">{{phrase}}</mark>{{post}}</p>",
       "css": ".trrv5u-line { margin: 0; max-width: 340px; color: #e8eaf0; font: 500 18px/1.6 system-ui, sans-serif; }\n.trrv5u-mark {\n  color: inherit; background: none;\n  background-image: linear-gradient(100deg, rgba(255, 209, 102, .65), rgba(255, 209, 102, .45));\n  background-repeat: no-repeat;\n  background-position: 0 92%;\n  background-size: 0% 40%;\n  transition: background-size .45s cubic-bezier(.22, .61, .36, 1);\n}\n.trrv5u-line:hover .trrv5u-mark { background-size: 100% 40%; }",
+      "js": null
+    },
+    {
+      "id": "#tm8k3v",
+      "slug": "txt-mask-reveal",
+      "category": "txt",
+      "title": "Mask-reveal заголовка",
+      "tags": [
+        "text",
+        "clip-path",
+        "reveal",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Заголовок появляется при монтировании: вертикальный clip-path-вор поднимается снизу вверх. Чистый CSS, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Mask-reveal headline",
+          "description": "The headline appears on mount: a vertical clip-path curtain rises from bottom to top. Pure CSS, no JS.",
+          "demo": {
+            "word": "HEADLINE"
+          }
+        }
+      },
+      "demo": {
+        "word": "ЗАГОЛОВОК"
+      },
+      "html": "<div class=\"m8k3v-stage\">\n  <span class=\"m8k3v-word\">{{word}}</span>\n</div>",
+      "css": ".m8k3v-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016; overflow: hidden;\n}\n.m8k3v-word {\n  color: #ffd166; font: 700 30px system-ui, sans-serif; letter-spacing: .06em;\n  clip-path: inset(100% 0 0 0); transform: translateY(12px);\n  animation: m8k3v-reveal 1s cubic-bezier(.2, .7, .3, 1) forwards;\n}\n@keyframes m8k3v-reveal {\n  to { clip-path: inset(0 0 0 0); transform: translateY(0); }\n}",
       "js": null
     },
     {
