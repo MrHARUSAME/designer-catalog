@@ -46,7 +46,9 @@ function computeChangelog(fileDiff, prevCatalog, currCatalog) {
     .filter((slug) => !slug.startsWith('_')) // `_`-prefixed files are local scaffolds, not entries
     .map((slug) => {
       const entry = source.get(slug);
-      if (!entry) throw new Error(`computeChangelog: "${slug}" is not in the catalog`);
+      if (!entry) {
+        throw new Error(`computeChangelog: "${slug}" is not in the catalog — run \`npm run build\` first (catalog.json is stale)`);
+      }
       return entry;
     });
   return {
@@ -80,6 +82,33 @@ function renderNotes(version, changelog, currCatalog, isBaseline) {
     }
   }
   return lines.join('\n').replace(/\n+$/, '\n');
+}
+
+// Writes the bumped version into package.json, then rebuilds catalog.json.
+// On build failure the original package.json is restored and the error is
+// rethrown, so the repo never sits in a half-bumped state (no tag, no commit).
+function bumpAndRebuild(pkgPath, candidate, buildFn = build) {
+  const original = fs.readFileSync(pkgPath, 'utf8');
+  const pkg = JSON.parse(original);
+  pkg.version = candidate;
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
+  try {
+    buildFn();
+  } catch (err) {
+    fs.writeFileSync(pkgPath, original);
+    throw new Error(`build failed after version bump — package.json restored, nothing tagged. Fix and rerun: ${err.message}`);
+  }
+}
+
+// Ready-made fallback message when `gh release create` fails: the notes are
+// re-printed so they can be pasted into the manual release form.
+function ghReleaseFailureMessage(version, notes) {
+  return [
+    notes,
+    '',
+    `gh release create failed — create it manually: ${REPO_URL}/releases/new/v${version}`,
+    '(paste the notes above into the release form)',
+  ].join('\n');
 }
 
 // ---------------------------------------------------------------------------
@@ -184,9 +213,11 @@ function main(argv = process.argv.slice(2)) {
   }
 
   // 10. Bump version, rebuild catalog, commit + tag.
-  pkg.version = candidate;
-  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
-  build(); // re-embeds catalogVersion into catalog.json
+  try {
+    bumpAndRebuild(pkgPath, candidate);
+  } catch (err) {
+    fail(err.message);
+  }
   const add = run('git', ['add', 'package.json', 'catalog.json']);
   if (add.status !== 0) fail(`git add failed: ${(add.stderr || '').trim()}`);
   const commit = run('git', ['commit', '-m', `release: v${candidate}`]);
@@ -224,10 +255,12 @@ function main(argv = process.argv.slice(2)) {
   if (release.stdout) console.log(release.stdout);
   if (release.status !== 0) {
     if (release.stderr) console.error(release.stderr);
-    fail(`gh release create failed — create it manually: ${REPO_URL}/releases/new/v${candidate}`);
+    console.log('');
+    console.log(ghReleaseFailureMessage(candidate, notes));
+    process.exit(1);
   }
 }
 
 if (require.main === module) main();
 
-module.exports = { bumpSemver, resolveCandidate, computeChangelog, renderNotes };
+module.exports = { bumpSemver, resolveCandidate, computeChangelog, renderNotes, bumpAndRebuild, ghReleaseFailureMessage };

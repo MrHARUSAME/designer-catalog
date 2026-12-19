@@ -1,7 +1,13 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { bumpSemver, resolveCandidate, computeChangelog, renderNotes } = require('../release.js');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {
+  bumpSemver, resolveCandidate, computeChangelog, renderNotes,
+  bumpAndRebuild, ghReleaseFailureMessage,
+} = require('../release.js');
 
 // Synthetic catalogs for computeChangelog/renderNotes tests (distinct id/title/category/weight/description).
 const PREV_CATALOG = {
@@ -68,4 +74,33 @@ test('renderNotes: normal + baseline formats', () => {
   assert.ok(baseline.includes('Первый публичный релиз'));
   for (const e of CURR_CATALOG.entries) assert.ok(baseline.includes(e.id), `baseline missing ${e.id}`);
   assert.match(baseline, /Всего: 3 эффектов/);
+});
+
+test('bumpAndRebuild: build failure restores package.json; success bumps it', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rel-'));
+  const pkgPath = path.join(dir, 'package.json');
+  const original = JSON.stringify({ name: 'x', version: '1.0.0' }, null, 2) + '\n';
+  fs.writeFileSync(pkgPath, original);
+  assert.throws(
+    () => bumpAndRebuild(pkgPath, '1.1.0', () => { throw new Error('boom'); }),
+    /package\.json restored.*boom/s,
+  );
+  assert.equal(fs.readFileSync(pkgPath, 'utf8'), original, 'package.json restored after failure');
+  bumpAndRebuild(pkgPath, '1.1.0', () => {});
+  assert.equal(JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version, '1.1.0');
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('computeChangelog: unknown slug error points at a stale catalog.json', () => {
+  assert.throws(
+    () => computeChangelog({ added: ['zzz'], modified: [], removed: [] }, null, CURR_CATALOG),
+    /run `npm run build` first \(catalog\.json is stale\)/,
+  );
+});
+
+test('ghReleaseFailureMessage: re-prints the ready-made notes and the manual URL', () => {
+  const msg = ghReleaseFailureMessage('1.1.0', 'NOTES-BODY');
+  assert.ok(msg.includes('NOTES-BODY'), 'notes re-printed');
+  assert.ok(msg.includes('v1.1.0'));
+  assert.ok(msg.includes('https://github.com/MrHARUSAME/designer-catalog/releases/new/v1.1.0'));
 });
