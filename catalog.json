@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.0.0",
-  "generated": "2026-12-19T11:20:16.431Z",
+  "generated": "2026-12-19T11:24:14.662Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -32,6 +32,12 @@
       ],
       "weight": "heavy",
       "description": "Куб с рёбрами вращается в 3D — базовый «кирпичик» WebGL-сцены. Заменяй геометрию на свою модель; на слабом ПК отключай — это явно запросный 3D-фон.",
+      "i18n": {
+        "en": {
+          "title": "Rotating cube (Three.js)",
+          "description": "A wireframe cube spins in 3D — the base brick of a WebGL scene. Swap the geometry for your own model and disable it on weak PCs; this is explicitly request-heavy 3D."
+        }
+      },
       "html": "<div class=\"th35x8kp-stage\"></div>",
       "css": ".th35x8kp-stage { width: 100%; height: 170px; overflow: hidden; background: #0e1016; }\n.th35x8kp-stage canvas { display: block; width: 100%; height: 100%; }",
       "js": "if (!window.THREE) throw new Error(\"Three.js не загружен\");\nconst stage = root.querySelector('.th35x8kp-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(50, w / h, .1, 100);\ncamera.position.z = 4;\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(1.6, 1.6, 1.6),\n  new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: .3, roughness: .4 }),\n);\ncube.add(new THREE.LineSegments(\n  new THREE.EdgesGeometry(cube.geometry),\n  new THREE.LineBasicMaterial({ color: 0x0b0c10 }),\n));\nscene.add(cube);\nscene.add(new THREE.AmbientLight(0xffffff, .7));\nconst dl = new THREE.DirectionalLight(0xffffff, 1.1);\ndl.position.set(2, 3, 4);\nscene.add(dl);\nlet raf = 0;\nfunction tick() {\n  cube.rotation.x += .006;\n  cube.rotation.y += .009;\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
@@ -49,6 +55,12 @@
       ],
       "weight": "heavy",
       "description": "Тысячи точек летят на камеру — полёт сквозь звёзды для лендингов технологий и игр. Points-меш дёшев для GPU; на слабых машинах заменяй на CSS-звёзды.",
+      "i18n": {
+        "en": {
+          "title": "Starfield flight (Three.js)",
+          "description": "Thousands of points fly toward the camera — a space-flight backdrop for tech and game landing pages. A Points mesh that is cheap on the GPU; on weak machines swap in CSS stars."
+        }
+      },
       "html": "<div class=\"th38n2vj-stage\"></div>",
       "css": ".th38n2vj-stage { width: 100%; height: 170px; overflow: hidden; background: #05060a; }\n.th38n2vj-stage canvas { display: block; width: 100%; height: 100%; }",
       "js": "if (!window.THREE) throw new Error(\"Three.js не загружен\");\nconst stage = root.querySelector('.th38n2vj-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nscene.fog = new THREE.Fog(0x05060a, 10, 120);\nconst camera = new THREE.PerspectiveCamera(70, w / h, .1, 200);\nconst N = 600;\nconst pos = new Float32Array(N * 3);\nfor (let i = 0; i < N; i++) {\n  pos[i * 3] = (Math.random() - .5) * 60;\n  pos[i * 3 + 1] = (Math.random() - .5) * 40;\n  pos[i * 3 + 2] = -Math.random() * 150;\n}\nconst geo = new THREE.BufferGeometry();\ngeo.setAttribute(\"position\", new THREE.BufferAttribute(pos, 3));\nconst stars = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xe8eaf0, size: .35, sizeAttenuation: true }));\nscene.add(stars);\nlet raf = 0;\nfunction tick() {\n  const p = geo.attributes.position.array;\n  for (let i = 0; i < N; i++) {\n    p[i * 3 + 2] += .35;\n    if (p[i * 3 + 2] > camera.position.z) p[i * 3 + 2] -= 150;\n  }\n  geo.attributes.position.needsUpdate = true;\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  geo.dispose();\n  stars.material.dispose();\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
@@ -66,6 +78,12 @@
       ],
       "weight": "css",
       "description": "Тонкий анимированный шум плёночного зерна наплывает на фон — кинематографичная «плёночность» без единого JS. SVG feTurbulence в data-URI, нулевой вес сети.",
+      "i18n": {
+        "en": {
+          "title": "Film grain overlay",
+          "description": "A thin animated film-grain noise drifts over the background — a cinematic texture without any JS. SVG feTurbulence in a data-URI, zero network weight."
+        }
+      },
       "html": "<div class=\"g3z7mk-stage\"><span class=\"g3z7mk-label\">Зерно поверх контента</span></div>",
       "css": ".g3z7mk-stage {\n  position: relative; width: 100%; height: 160px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, #1b1e27, #14161c);\n}\n.g3z7mk-stage::after {\n  content: \"\"; position: absolute; inset: -60%; pointer-events: none;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>\");\n  opacity: .07;\n  animation: g3z7mk-noise .6s steps(4) infinite;\n}\n.g3z7mk-label { color: #9aa0ae; font-size: 14px; }\n@keyframes g3z7mk-noise {\n  0% { transform: translate(0, 0); }\n  25% { transform: translate(-2%, 3%); }\n  50% { transform: translate(3%, -2%); }\n  75% { transform: translate(-3%, -3%); }\n  100% { transform: translate(2%, 2%); }\n}",
       "js": null
@@ -83,6 +101,12 @@
       ],
       "weight": "js",
       "description": "Полупрозрачные точки соединяются линиями и разлетаются от курсора — живой техно-фон под hero-блок. Vanilla canvas: 40 частиц, rAF останавливается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Particle network canvas",
+          "description": "Semi-transparent dots link into lines and scatter from the cursor — a living tech background for hero blocks. Vanilla canvas with 40 particles and a paused rAF on remount."
+        }
+      },
       "html": "<div class=\"g6q3zd-stage\"><canvas class=\"g6q3zd-canvas\"></canvas></div>",
       "css": ".g6q3zd-stage { position: relative; width: 100%; height: 160px; overflow: hidden; background: #0e1016; }\n.g6q3zd-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }",
       "js": "const stage = root.querySelector('.g6q3zd-stage');\nconst canvas = root.querySelector('.g6q3zd-canvas');\nconst ctx = canvas.getContext(\"2d\");\nconst N = 40;\nconst pts = Array.from({ length: N }, () => ({\n  x: Math.random(), y: Math.random(),\n  vx: (Math.random() - .5) * .0012,\n  vy: (Math.random() - .5) * .0012,\n}));\nconst mouse = { x: -1, y: -1 };\nlet W = 0, H = 0, raf = 0;\nfunction resize() {\n  const r = stage.getBoundingClientRect();\n  W = canvas.width = Math.max(1, r.width);\n  H = canvas.height = Math.max(1, r.height);\n}\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;\n}\nfunction onLeave() { mouse.x = -1; mouse.y = -1; }\nfunction tick() {\n  ctx.clearRect(0, 0, W, H);\n  for (const p of pts) {\n    p.x += p.vx; p.y += p.vy;\n    if (p.x < 0 || p.x > 1) p.vx *= -1;\n    if (p.y < 0 || p.y > 1) p.vy *= -1;\n    const x = p.x * W, y = p.y * H;\n    const dx = x - mouse.x, dy = y - mouse.y;\n    const d = Math.hypot(dx, dy);\n    if (d < 70 && d > 0) { p.x += (dx / d) * .004; p.y += (dy / d) * .004; }\n  }\n  ctx.lineWidth = 1;\n  ctx.strokeStyle = \"#ffd166\";\n  for (let i = 0; i < N; i++) {\n    for (let j = i + 1; j < N; j++) {\n      const ax = pts[i].x * W, ay = pts[i].y * H;\n      const bx = pts[j].x * W, by = pts[j].y * H;\n      const d = Math.hypot(ax - bx, ay - by);\n      if (d < 90) {\n        ctx.globalAlpha = (1 - d / 90) * .5;\n        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();\n      }\n    }\n  }\n  ctx.globalAlpha = 1;\n  ctx.fillStyle = \"#ffd166\";\n  for (const p of pts) {\n    ctx.beginPath();\n    ctx.arc(p.x * W, p.y * H, 2, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  raf = requestAnimationFrame(tick);\n}\nresize();\nwindow.addEventListener('resize', resize);\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  window.removeEventListener('resize', resize);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
@@ -100,6 +124,12 @@
       ],
       "weight": "css",
       "description": "Фон кнопки заполняется цветом слева направо при наведении курсора. Чистый CSS на transform — почти нулевая стоимость.",
+      "i18n": {
+        "en": {
+          "title": "Button fill on hover",
+          "description": "The button fill sweeps in from left to right as the cursor hovers it. Pure CSS on transform — near-zero cost."
+        }
+      },
       "html": "<button class=\"b47k2q-btn\">Наведи на меня</button>",
       "css": ".b47k2q-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #ffd166;\n  background: transparent; color: #ffd166;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  border-radius: 10px; cursor: pointer;\n  transition: color .25s ease;\n}\n.b47k2q-btn::before {\n  content: \"\"; position: absolute; inset: 0; z-index: -1;\n  background: #ffd166; transform: translateX(-101%);\n  transition: transform .3s cubic-bezier(.22,.61,.36,1);\n}\n.b47k2q-btn:hover { color: #0b0c10; }\n.b47k2q-btn:hover::before { transform: translateX(0); }",
       "js": null
@@ -117,6 +147,12 @@
       ],
       "weight": "js",
       "description": "Кнопка тянется к курсору и пружинисто возвращается, когда тот уходит. Только transform — дёшево и наглядно для главного действия страницы.",
+      "i18n": {
+        "en": {
+          "title": "Magnetic button",
+          "description": "The button leans toward the cursor and springs back when it leaves. Transform-only, so it stays cheap on the page's main action."
+        }
+      },
       "html": "<button class=\"b9w3te-btn\">Наведи курсор</button>",
       "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
@@ -134,6 +170,12 @@
       ],
       "weight": "gpu",
       "description": "По периметру карточки бежит светящийся градиент — живая рамка для важного блока. Чистый CSS: вращающийся псевдоэлемент под маской, transform-friendly.",
+      "i18n": {
+        "en": {
+          "title": "Glowing rotating border",
+          "description": "A glowing gradient runs around the card perimeter — a living frame for the block that matters. Pure CSS: a rotating pseudo-element masked under the card."
+        }
+      },
       "html": "<div class=\"c8q3mn-wrap\"><div class=\"c8q3mn-inner\"><h3>Выделенный тариф</h3><p>Рамка вращается — блок сразу бросается в глаза.</p></div></div>",
       "css": ".c8q3mn-wrap {\n  position: relative; border-radius: 16px; overflow: hidden; padding: 2px;\n}\n.c8q3mn-wrap::before {\n  content: \"\"; position: absolute; inset: -150%;\n  background: conic-gradient(#ffd166, transparent 30%, #fb7185 55%, transparent 80%);\n  animation: c8q3mn-spin 3s linear infinite;\n}\n.c8q3mn-inner {\n  position: relative; z-index: 1; border-radius: 14px;\n  background: #14161c; padding: 22px 26px; color: #e8eaf0;\n}\n.c8q3mn-inner h3 { margin: 0 0 8px; font-size: 17px; }\n.c8q3mn-inner p { margin: 0; font-size: 13.5px; color: #9aa0ae; }\n@keyframes c8q3mn-spin { to { transform: rotate(1turn); } }",
       "js": null
@@ -151,6 +193,12 @@
       ],
       "weight": "gpu",
       "description": "Карточка наклоняется вслед за курсором (rotateX/rotateY с перспективой) и плавно выпрямляется, когда курсор уходит. Ощущение объёма без WebGL, только transform.",
+      "i18n": {
+        "en": {
+          "title": "3D card tilt toward cursor",
+          "description": "The card tilts with the cursor via rotateX/rotateY and perspective, then eases back when the cursor leaves. Volume without WebGL, transform-only."
+        }
+      },
       "html": "<div class=\"c5t8hv-wrap\"><div class=\"c5t8hv-card\"><h3>Карточка проекта</h3><p>Наведи курсор — карточка наклоняется к нему и возвращается на место.</p></div></div>",
       "css": ".c5t8hv-wrap { perspective: 800px; }\n.c5t8hv-card {\n  width: 260px; padding: 22px 24px; border-radius: 14px;\n  background: linear-gradient(160deg, #1b1e27, #14161c);\n  border: 1px solid #2b2f3a; color: #e8eaf0;\n  will-change: transform; transform-style: preserve-3d;\n  transition: transform .18s ease-out;\n}\n.c5t8hv-card h3 { margin: 0 0 8px; font-size: 17px; color: #ffd166; }\n.c5t8hv-card p { margin: 0; font-size: 13.5px; color: #9aa0ae; }",
       "js": "const wrap = root.querySelector('.c5t8hv-wrap');\nconst card = root.querySelector('.c5t8hv-card');\nfunction onMove(e) {\n  const r = wrap.getBoundingClientRect();\n  const px = (e.clientX - r.left) / r.width - .5;\n  const py = (e.clientY - r.top) / r.height - .5;\n  card.style.transition = \"transform 0s\";\n  card.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 14).toFixed(2)}deg)`;\n}\nfunction onLeave() {\n  card.style.transition = \"\";\n  card.style.transform = \"\";\n}\nwrap.addEventListener('pointermove', onMove);\nwrap.addEventListener('pointerleave', onLeave);\nreturn () => {\n  wrap.removeEventListener('pointermove', onMove);\n  wrap.removeEventListener('pointerleave', onLeave);\n};"
@@ -169,6 +217,12 @@
       ],
       "weight": "gpu",
       "description": "Матовое акриловое стекло Windows-приложений: размытие, лёгкий шум и светлая кромка. В вебе — backdrop-filter; в десктопе — Fluent Acrylic/Mica или Electron с vibrancy.",
+      "i18n": {
+        "en": {
+          "title": "Acrylic panel (Fluent Acrylic emulation)",
+          "description": "The matte acrylic glass of Windows apps: blur, light noise and a bright edge. On the web it is backdrop-filter; on desktop, Fluent Acrylic/Mica or Electron with vibrancy."
+        }
+      },
       "html": "<div class=\"d2k8vn-stage\">\n  <div class=\"d2k8vn-acrylic\">\n    <h3>Боковая панель</h3>\n    <p>blur + noise + светлая кромка</p>\n  </div>\n</div>",
       "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%),\n    repeating-linear-gradient(45deg, #23262e 0 12px, #1b1e27 12px 24px);\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
       "js": null
@@ -186,6 +240,12 @@
       ],
       "weight": "gpu",
       "description": "Тёмная панель с неоновой кромкой и свечением акцентов — игровая эстетика десктоп-лаунчеров. Свечение — box-shadow (дорого), ограничь 1–2 элементами; в Electron/Tauri CSS переносится 1:1.",
+      "i18n": {
+        "en": {
+          "title": "Neon dark panel",
+          "description": "A dark panel with a neon edge and glowing accents — the gaming look of desktop launchers. The glow is box-shadow (expensive), so limit it to one or two elements; in Electron/Tauri the CSS ports 1:1."
+        }
+      },
       "html": "<div class=\"d7n3wt-panel\">\n  <div class=\"d7n3wt-row\"><span class=\"d7n3wt-dot\"></span>Сессия активна</div>\n  <button class=\"d7n3wt-btn\">Запустить</button>\n</div>",
       "css": ".d7n3wt-panel {\n  width: 240px; padding: 20px 22px; border-radius: 14px;\n  background: #0e1016;\n  border: 1px solid rgba(125, 211, 252, .5);\n  box-shadow: 0 0 18px rgba(125, 211, 252, .25), inset 0 0 24px rgba(125, 211, 252, .06);\n  color: #e8eaf0;\n}\n.d7n3wt-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 14px; }\n.d7n3wt-dot {\n  width: 8px; height: 8px; border-radius: 50%; background: #4ade80;\n  box-shadow: 0 0 8px #4ade80;\n  animation: d7n3wt-pulse 1.6s ease-in-out infinite;\n}\n@keyframes d7n3wt-pulse { 50% { opacity: .4; } }\n.d7n3wt-btn {\n  width: 100%; padding: 11px; border-radius: 10px; cursor: pointer;\n  border: 1px solid #7dd3fc; background: rgba(125, 211, 252, .12);\n  color: #7dd3fc; font: 700 14px/1 system-ui, sans-serif;\n  transition: box-shadow .2s ease, background .2s ease;\n}\n.d7n3wt-btn:hover {\n  background: rgba(125, 211, 252, .22);\n  box-shadow: 0 0 14px rgba(125, 211, 252, .45);\n}",
       "js": null
@@ -203,6 +263,12 @@
       ],
       "weight": "css",
       "description": "При фокусе и вводе подпись внутри поля улетает наверх рамки — экономит место и выглядит современно. Чистый CSS на :placeholder-shown, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Floating field label",
+          "description": "On focus and input the label inside the field flies up onto the border — saves space and looks modern. Pure CSS on :placeholder-shown, no JS."
+        }
+      },
       "html": "<div class=\"f8h3jd-field\">\n  <input class=\"f8h3jd-input\" type=\"text\" placeholder=\" \">\n  <label class=\"f8h3jd-label\">Ваш e-mail</label>\n</div>",
       "css": ".f8h3jd-field { position: relative; width: 240px; }\n.f8h3jd-input {\n  width: 100%; padding: 15px 14px;\n  background: transparent; color: #e8eaf0;\n  border: 1px solid #2b2f3a; border-radius: 10px;\n  font: 15px/1 system-ui, sans-serif; outline: none;\n  transition: border-color .2s ease;\n}\n.f8h3jd-input:focus { border-color: #ffd166; }\n.f8h3jd-label {\n  position: absolute; left: 12px; top: 15px;\n  padding: 0 4px; color: #9aa0ae; pointer-events: none;\n  font-size: 15px; transition: all .2s ease;\n}\n.f8h3jd-input:focus + .f8h3jd-label,\n.f8h3jd-input:not(:placeholder-shown) + .f8h3jd-label {\n  top: -8px; font-size: 11px; color: #ffd166;\n  background: #14161c; border-radius: 4px;\n}",
       "js": null
@@ -220,6 +286,12 @@
       ],
       "weight": "gpu",
       "description": "Поле трясётся при ошибке валидации — телесный отклик без alert-ов. Keyframes translateX дёшевы; триггер сбрасывается после анимации.",
+      "i18n": {
+        "en": {
+          "title": "Error shake on field",
+          "description": "The field shakes on a validation error — a bodily response without alerts. Cheap translateX keyframes; the trigger resets after the animation."
+        }
+      },
       "html": "<div class=\"f3v7we-field\">\n  <input class=\"f3v7we-input\" type=\"text\" placeholder=\"Введите email\">\n  <button class=\"f3v7we-go\">Отправить</button>\n</div>",
       "css": ".f3v7we-field { display: flex; gap: 10px; align-items: center; }\n.f3v7we-input {\n  width: 200px; padding: 12px 14px;\n  background: #0e1016; color: #e8eaf0;\n  border: 1px solid #2b2f3a; border-radius: 10px;\n  font: 14px/1 system-ui, sans-serif; outline: none;\n}\n.f3v7we-field.error .f3v7we-input {\n  border-color: #fb7185;\n  animation: f3v7we-shake .4s ease;\n}\n@keyframes f3v7we-shake {\n  0%, 100% { transform: translateX(0); }\n  20% { transform: translateX(-7px); }\n  40% { transform: translateX(7px); }\n  60% { transform: translateX(-5px); }\n  80% { transform: translateX(5px); }\n}\n.f3v7we-go {\n  padding: 12px 18px; border-radius: 10px;\n  border: 1px solid #fb7185; background: none; color: #fb7185;\n  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n}",
       "js": "const field = root.querySelector('.f3v7we-field');\nconst go = root.querySelector('.f3v7we-go');\nlet timer = 0;\nfunction onClick() {\n  field.classList.remove(\"error\");\n  void field.offsetWidth; // перезапуск анимации\n  field.classList.add(\"error\");\n  clearTimeout(timer);\n  timer = setTimeout(() => field.classList.remove(\"error\"), 450);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
@@ -237,6 +309,12 @@
       ],
       "weight": "gpu",
       "description": "Полупрозрачная карточка с размытием фона за ней — «стекло» в духе VisionOS/Fluent. backdrop-filter — GPU; на слабых устройствах добавь fallback-цвет.",
+      "i18n": {
+        "en": {
+          "title": "Glass card (glassmorphism)",
+          "description": "A translucent card blurs whatever is behind it — VisionOS/Fluent-style glass. backdrop-filter is GPU work; add a fallback color for weak devices."
+        }
+      },
       "html": "<div class=\"v8t5hs-stage\">\n  <div class=\"v8t5hs-card\">\n    <h3>Стеклянная панель</h3>\n    <p>blur(14px) + saturate поверх цветного фона.</p>\n  </div>\n</div>",
       "css": ".v8t5hs-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden;\n  border-radius: 8px;\n  background:\n    radial-gradient(circle at 20% 20%, #fb7185 0 60px, transparent 61px),\n    radial-gradient(circle at 80% 30%, #7dd3fc 0 70px, transparent 71px),\n    radial-gradient(circle at 50% 90%, #ffd166 0 80px, transparent 81px),\n    #14161c;\n}\n.v8t5hs-card {\n  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);\n  padding: 20px 28px; border-radius: 16px;\n  background: rgba(255, 255, 255, .08);\n  border: 1px solid rgba(255, 255, 255, .22);\n  backdrop-filter: blur(14px) saturate(1.4);\n  -webkit-backdrop-filter: blur(14px) saturate(1.4);\n  color: #e8eaf0;\n}\n.v8t5hs-card h3 { margin: 0 0 6px; font-size: 16px; }\n.v8t5hs-card p { margin: 0; font-size: 13px; color: rgba(232,234,240,.8); }",
       "js": null
@@ -254,6 +332,12 @@
       ],
       "weight": "css",
       "description": "Текст рвётся на голубой и розовый слои с постоянным мерцанием — кибер-эффект для заголовков и статусов. Чистый CSS: две псевдокопии с clip-полосами; применяй дозированно, 1 элемент на экран.",
+      "i18n": {
+        "en": {
+          "title": "Glitch text",
+          "description": "The text tears into cyan and magenta layers with constant flicker — a cyber effect for headlines and statuses. Pure CSS: two pseudo-copies with clip strips; keep it to one element per screen."
+        }
+      },
       "html": "<span class=\"v3z7mk-glitch\" data-text=\"ГЛИТЧ\">ГЛИТЧ</span>",
       "css": ".v3z7mk-glitch {\n  position: relative; display: inline-block;\n  isolation: isolate;\n  font: 800 34px/1 system-ui, sans-serif; color: #e8eaf0;\n  letter-spacing: .02em;\n}\n.v3z7mk-glitch::before,\n.v3z7mk-glitch::after {\n  content: attr(data-text);\n  position: absolute; inset: 0;\n  overflow: hidden;\n}\n.v3z7mk-glitch::before {\n  color: #7dd3fc; z-index: -1;\n  text-shadow: 2px 0 rgba(125, 211, 252, .8);\n  animation: v3z7mk-a 2.2s linear infinite;\n}\n.v3z7mk-glitch::after {\n  color: #fb7185; z-index: -2;\n  text-shadow: -2px 0 rgba(251, 113, 133, .8);\n  animation: v3z7mk-b 2.6s linear infinite;\n}\n@keyframes v3z7mk-a {\n  0% { clip-path: inset(20% 0 51% 0); transform: translate(-4px, -2px); }\n  10% { clip-path: inset(62% 0 7% 0); transform: translate(4px, 2px); }\n  20% { clip-path: inset(44% 0 36% 0); transform: translate(-4px, 2px); }\n  30% { clip-path: inset(70% 0 10% 0); transform: translate(4px, -2px); }\n  40% { clip-path: inset(25% 0 55% 0); transform: translate(-4px, -2px); }\n  50% { clip-path: inset(53% 0 27% 0); transform: translate(4px, 2px); }\n  60% { clip-path: inset(30% 0 50% 0); transform: translate(-4px, 2px); }\n  70% { clip-path: inset(65% 0 15% 0); transform: translate(4px, -2px); }\n  80% { clip-path: inset(40% 0 40% 0); transform: translate(-4px, -2px); }\n  90% { clip-path: inset(58% 0 22% 0); transform: translate(4px, 2px); }\n  100% { clip-path: inset(20% 0 51% 0); transform: translate(-4px, -2px); }\n}\n@keyframes v3z7mk-b {\n  0% { clip-path: inset(65% 0 15% 0); transform: translate(4px, 2px); }\n  10% { clip-path: inset(28% 0 52% 0); transform: translate(-4px, -2px); }\n  20% { clip-path: inset(55% 0 25% 0); transform: translate(4px, -2px); }\n  30% { clip-path: inset(35% 0 45% 0); transform: translate(-4px, 2px); }\n  40% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 2px); }\n  50% { clip-path: inset(45% 0 35% 0); transform: translate(-4px, -2px); }\n  60% { clip-path: inset(20% 0 60% 0); transform: translate(4px, -2px); }\n  70% { clip-path: inset(50% 0 30% 0); transform: translate(-4px, 2px); }\n  80% { clip-path: inset(62% 0 18% 0); transform: translate(4px, 2px); }\n  90% { clip-path: inset(38% 0 42% 0); transform: translate(-4px, -2px); }\n  100% { clip-path: inset(65% 0 15% 0); transform: translate(4px, 2px); }\n}",
       "js": null
@@ -271,6 +355,12 @@
       ],
       "weight": "gpu",
       "description": "По клику сердечко подпрыгивает и загорается цветом, а счётчик растёт или уменьшается. Классическая микро-награда: отклик на лайк виден сразу.",
+      "i18n": {
+        "en": {
+          "title": "Like button with icon bounce",
+          "description": "Clicking makes the heart bounce and light up while the counter grows or shrinks. A classic micro-reward: the like is answered instantly."
+        }
+      },
       "html": "<button class=\"h5v2kq-like\" aria-pressed=\"false\"><span class=\"h5v2kq-ico\">&#9825;</span><span class=\"h5v2kq-num\">128</span></button>",
       "css": ".h5v2kq-like {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 10px 18px; border-radius: 999px;\n  border: 1px solid #23262e; background: #14161c; color: #9aa0ae;\n  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.h5v2kq-ico { font-size: 18px; line-height: 1; display: inline-block; }\n.h5v2kq-like.on { color: #fb7185; border-color: #fb7185; }\n.h5v2kq-like.on .h5v2kq-ico { color: #fb7185; animation: h5v2kq-pop .45s cubic-bezier(.22,.61,.36,1); }\n@keyframes h5v2kq-pop {\n  0% { transform: scale(1); }\n  40% { transform: scale(1.5); }\n  70% { transform: scale(.9); }\n  100% { transform: scale(1); }\n}",
       "js": "const btn = root.querySelector('.h5v2kq-like');\nconst num = root.querySelector('.h5v2kq-num');\nlet count = 128;\nfunction onClick() {\n  const on = btn.classList.toggle(\"on\");\n  btn.setAttribute(\"aria-pressed\", String(on));\n  count += on ? 1 : -1;\n  num.textContent = String(count);\n}\nbtn.addEventListener('click', onClick);\nreturn () => btn.removeEventListener('click', onClick);"
@@ -288,6 +378,12 @@
       ],
       "weight": "gpu",
       "description": "Из точки клика расходится круговая волна и гаснет — система «приняла» нажатие. Волна живёт на transform/opacity и удаляется после анимации.",
+      "i18n": {
+        "en": {
+          "title": "Click ripple effect",
+          "description": "A circular wave spreads from the click point and fades — the press is visibly accepted. It runs on transform/opacity and removes itself after the animation."
+        }
+      },
       "html": "<button class=\"h8n4wz-btn\">Кликни по мне</button>",
       "css": ".h8n4wz-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #7dd3fc; border-radius: 10px;\n  background: transparent; color: #7dd3fc;\n  font: 600 15px/1 system-ui, sans-serif; cursor: pointer;\n}\n.h8n4wz-ripple {\n  position: absolute; border-radius: 50%; pointer-events:none;\n  background: rgba(125, 211, 252, .45);\n  transform: scale(0); opacity: 1;\n  animation: h8n4wz-rip .6s ease-out forwards;\n}\n@keyframes h8n4wz-rip {\n  to { transform: scale(3); opacity: 0; }\n}",
       "js": "const btn = root.querySelector('.h8n4wz-btn');\nfunction onClick(e) {\n  const r = btn.getBoundingClientRect();\n  const size = Math.max(r.width, r.height);\n  const dot = document.createElement(\"span\");\n  dot.className = \"h8n4wz-ripple\";\n  dot.style.width = dot.style.height = size + \"px\";\n  dot.style.left = (e.clientX - r.left - size / 2) + \"px\";\n  dot.style.top = (e.clientY - r.top - size / 2) + \"px\";\n  btn.appendChild(dot);\n  dot.addEventListener(\"animationend\", () => dot.remove());\n}\nbtn.addEventListener('click', onClick);\nreturn () => {\n  btn.removeEventListener('click', onClick);\n  btn.querySelectorAll(\".h8n4wz-ripple\").forEach((d) => d.remove());\n};"
@@ -305,6 +401,12 @@
       ],
       "weight": "gpu",
       "description": "Мягкая капля плавно перетекает из формы в форму — живой органичный лоадер для прелоадов и пустых состояний. border-radius + rotate, GPU-friendly.",
+      "i18n": {
+        "en": {
+          "title": "Morphing blob loader",
+          "description": "A soft drop morphs fluidly from shape to shape — an organic loader for preloads and empty states. border-radius plus rotate, GPU-friendly."
+        }
+      },
       "html": "<div class=\"l8j3pk-blob\"></div>",
       "css": ".l8j3pk-blob {\n  width: 72px; height: 72px;\n  background: linear-gradient(135deg, #7dd3fc, #c084fc);\n  border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%;\n  animation: l8j3pk-morph 4s ease-in-out infinite, l8j3pk-turn 7s linear infinite;\n}\n@keyframes l8j3pk-morph {\n  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%; }\n  33% { border-radius: 40% 60% 45% 55% / 60% 45% 55% 40%; }\n  66% { border-radius: 55% 45% 60% 40% / 45% 55% 50% 50%; }\n}\n@keyframes l8j3pk-turn { to { transform: rotate(1turn); } }",
       "js": null
@@ -322,6 +424,12 @@
       ],
       "weight": "css",
       "description": "Три точки вращаются по орбите с разными задержками — «планетарный» спиннер вместо скучного кружка. Только transform rotate — дёшево.",
+      "i18n": {
+        "en": {
+          "title": "Orbital spinner",
+          "description": "Three dots orbit with staggered delays — a planetary spinner instead of a dull circle. Transform rotate only, cheap."
+        }
+      },
       "html": "<div class=\"l7v6xr-orbit\">\n  <div class=\"l7v6xr-arm\"><span class=\"l7v6xr-dot\"></span></div>\n  <div class=\"l7v6xr-arm a2\"><span class=\"l7v6xr-dot s2\"></span></div>\n  <div class=\"l7v6xr-arm a3\"><span class=\"l7v6xr-dot s3\"></span></div>\n</div>",
       "css": ".l7v6xr-orbit { position: relative; width: 64px; height: 64px; }\n.l7v6xr-arm { position: absolute; inset: 0; animation: l7v6xr-spin 1.6s linear infinite; }\n.l7v6xr-arm.a2 { animation-delay: -.53s; }\n.l7v6xr-arm.a3 { animation-delay: -1.06s; }\n.l7v6xr-dot {\n  position: absolute; top: 0; left: 50%; margin-left: -6px;\n  width: 12px; height: 12px; border-radius: 50%; background: #ffd166;\n}\n.l7v6xr-dot.s2 { width: 9px; height: 9px; margin-left: -4.5px; background: #7dd3fc; }\n.l7v6xr-dot.s3 { width: 6px; height: 6px; margin-left: -3px; background: #fb7185; }\n@keyframes l7v6xr-spin { to { transform: rotate(1turn); } }",
       "js": null
@@ -339,6 +447,12 @@
       ],
       "weight": "js",
       "description": "Элементы списка появляются по очереди со сдвигом — порядок читается как визитная карточка. anime.js stagger делает это одной строкой; библиотеку 17 КБ грузи лениво.",
+      "i18n": {
+        "en": {
+          "title": "Staggered list reveal (anime.js stagger)",
+          "description": "List items appear one after another with a delay, so the order reads like a showreel. anime.js stagger does it in one line; lazily load the 17 KB library."
+        }
+      },
       "html": "<ul class=\"m9d4xq-list\">\n  <li>Собираем идею</li>\n  <li>Проектируем сцену</li>\n  <li>Анимируем слои</li>\n  <li>Проверяем на устройстве</li>\n</ul>",
       "css": ".m9d4xq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }\n.m9d4xq-list li {\n  padding: 12px 18px; border-radius: 10px;\n  background: #14161c; border: 1px solid #23262e;\n  color: #e8eaf0; font-size: 14px;\n  opacity: 0;\n}",
       "js": "if (!window.anime) throw new Error(\"anime.js не загружен\");\nanime({\n  targets: root.querySelectorAll(\".m9d4xq-list li\"),\n  opacity: [0, 1],\n  translateX: [-24, 0],\n  duration: 500,\n  delay: anime.stagger(120),\n  easing: \"easeOutCubic\",\n});"
@@ -356,6 +470,12 @@
       ],
       "weight": "js",
       "description": "Цепочка ключевых кадров — подскок, поворот, нажатие — играет одной секвенцией: так строят фирменные анимации логотипов. anime.timeline() с offset-ами; библиотека 17 КБ.",
+      "i18n": {
+        "en": {
+          "title": "Timeline with bounces (anime.js sequence)",
+          "description": "A chain of keyframes — hop, spin, press — plays as one sequence, the way signature logo animations are built. anime.timeline() with offsets; 17 KB library."
+        }
+      },
       "html": "<div class=\"m2v7qa-stage\"><span class=\"m2v7qa-chip\">✦</span></div>",
       "css": ".m2v7qa-stage { display: flex; align-items: center; justify-content: center; height: 120px; }\n.m2v7qa-chip {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: 56px; height: 56px; border-radius: 16px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font-size: 24px;\n}",
       "js": "if (!window.anime) throw new Error(\"anime.js не загружен\");\nconst chip = root.querySelector(\".m2v7qa-chip\");\nanime.timeline({ loop: true })\n  .add({ targets: chip, translateY: [-28, 0], duration: 450, easing: \"easeInQuad\" })\n  .add({ targets: chip, scaleX: [1, 1.25, 1], scaleY: [1, .75, 1], duration: 180, easing: \"easeOutQuad\" }, \"-=60\")\n  .add({ targets: chip, rotate: [0, 180], duration: 400, easing: \"easeInOutQuad\" })\n  .add({ targets: chip, rotate: 180, translateY: [0, -10, 0], duration: 500, easing: \"easeOutElastic(1, .5)\" }, \"+=300\");"
@@ -373,6 +493,12 @@
       ],
       "weight": "gpu",
       "description": "Три полоски бургера складываются в крестик при открытии меню — приятный отклик мобильной навигации. Только transform/opacity трёх span.",
+      "i18n": {
+        "en": {
+          "title": "Burger-to-close morph",
+          "description": "The burger's three bars fold into a cross as the menu opens — a pleasant touch for mobile navigation. Transform/opacity on three spans only."
+        }
+      },
       "html": "<button class=\"n9m4kq-burger\" aria-label=\"Открыть меню\"><span></span><span></span><span></span></button>",
       "css": ".n9m4kq-burger {\n  padding: 14px; border-radius: 12px; cursor: pointer;\n  background: #14161c; border: 1px solid #23262e;\n}\n.n9m4kq-burger span {\n  display: block; width: 26px; height: 2px; margin: 5px 0;\n  background: #ffd166; border-radius: 2px;\n  transition: transform .3s cubic-bezier(.22,.61,.36,1), opacity .2s ease;\n}\n.n9m4kq-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }\n.n9m4kq-burger.open span:nth-child(2) { opacity: 0; }\n.n9m4kq-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }",
       "js": "const burger = root.querySelector('.n9m4kq-burger');\nfunction onClick() {\n  burger.classList.toggle(\"open\");\n  const open = burger.classList.contains(\"open\");\n  burger.setAttribute(\"aria-label\", open ? \"Закрыть меню\" : \"Открыть меню\");\n}\nburger.addEventListener('click', onClick);\nreturn () => burger.removeEventListener('click', onClick);"
@@ -390,6 +516,12 @@
       ],
       "weight": "gpu",
       "description": "Под активным пунктом меню едет подсвеченная черта — тактильный ориентир в табах. Позиция считается по offsetLeft пункта; только transform/width с transition.",
+      "i18n": {
+        "en": {
+          "title": "Sliding menu underline",
+          "description": "A highlighted line glides under the active menu item — a tactile anchor in tabs. Its position comes from the item's offsetLeft; transform/width with a transition."
+        }
+      },
       "html": "<nav class=\"n5w2tc-nav\">\n  <button class=\"n5w2tc-item on\">Главная</button>\n  <button class=\"n5w2tc-item\">Проекты</button>\n  <button class=\"n5w2tc-item\">Контакты</button>\n  <span class=\"n5w2tc-bar\"></span>\n</nav>",
       "css": ".n5w2tc-nav {\n  position: relative; display: flex; gap: 4px; padding: 6px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 12px;\n}\n.n5w2tc-item {\n  padding: 10px 16px; border: none; background: none;\n  color: #9aa0ae; font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n  transition: color .2s ease;\n}\n.n5w2tc-item.on { color: #e8eaf0; }\n.n5w2tc-bar {\n  position: absolute; bottom: 4px; left: 0; height: 2px;\n  background: #ffd166; border-radius: 2px;\n  transition: transform .3s cubic-bezier(.22,.61,.36,1), width .3s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const nav = root.querySelector('.n5w2tc-nav');\nconst bar = root.querySelector('.n5w2tc-bar');\nfunction moveBar(item) {\n  bar.style.width = item.offsetWidth + \"px\";\n  bar.style.transform = `translateX(${item.offsetLeft}px)`;\n}\nfunction onClick(e) {\n  const item = e.target.closest(\".n5w2tc-item\");\n  if (!item) return;\n  nav.querySelectorAll(\".n5w2tc-item\").forEach((i) => i.classList.remove(\"on\"));\n  item.classList.add(\"on\");\n  moveBar(item);\n}\nnav.addEventListener('click', onClick);\nmoveBar(nav.querySelector(\".n5w2tc-item.on\"));\nreturn () => nav.removeEventListener('click', onClick);"
@@ -406,6 +538,12 @@
       ],
       "weight": "gpu",
       "description": "Фон прокручивается медленнее контента — сцена обретает глубину. Только transform на скролле через passive listener, без библиотек.",
+      "i18n": {
+        "en": {
+          "title": "Parallax background layer",
+          "description": "The background scrolls slower than the content, giving the scene depth. Transform-only on scroll via a passive listener, no libraries."
+        }
+      },
       "html": "<div class=\"s4k9nz-scroll\">\n  <div class=\"s4k9nz-layer s4k9nz-back\"></div>\n  <div class=\"s4k9nz-front\"><span>Передний план</span></div>\n  <div class=\"s4k9nz-space\">Прокрути — фон медленнее текста</div>\n</div>",
       "css": ".s4k9nz-scroll {\n  position: relative; width: 100%; height: 170px;\n  overflow: auto; background: #0e1016; border-radius: 8px;\n}\n.s4k9nz-layer {\n  position: absolute; left: 0; right: 0; top: 0; height: 340px;\n  will-change: transform;\n}\n.s4k9nz-back {\n  background:\n    radial-gradient(circle at 20% 30%, rgba(255,209,102,.25) 0 2px, transparent 3px),\n    radial-gradient(circle at 70% 60%, rgba(125,211,252,.25) 0 2px, transparent 3px),\n    radial-gradient(circle at 40% 80%, rgba(251,113,133,.25) 0 2px, transparent 3px);\n  background-size: 120px 120px;\n}\n.s4k9nz-front {\n  position: relative; z-index: 1; height: 340px;\n  display: flex; align-items: center; justify-content: center;\n}\n.s4k9nz-front span {\n  padding: 12px 22px; border-radius: 10px;\n  background: rgba(20,22,28,.85); border: 1px solid #23262e;\n  color: #e8eaf0; font-size: 15px;\n}\n.s4k9nz-space { position: relative; z-index: 1; height: 200px; }",
       "js": "const scroller = root.querySelector('.s4k9nz-scroll');\nconst back = root.querySelector('.s4k9nz-back');\nfunction onScroll() {\n  back.style.transform = `translateY(${scroller.scrollTop * .5}px)`;\n}\nscroller.addEventListener('scroll', onScroll, { passive: true });\nreturn () => scroller.removeEventListener('scroll', onScroll);"
@@ -422,6 +560,12 @@
       ],
       "weight": "gpu",
       "description": "Элементы всплывают снизу и проявляются, когда попадают в поле зрения — приём «живых» лендингов. IntersectionObserver без библиотек; после срабатывания блок больше не наблюда.",
+      "i18n": {
+        "en": {
+          "title": "Reveal from below on scroll",
+          "description": "Elements rise from below and fade in as they enter the viewport — the signature move of living landing pages. IntersectionObserver without libraries; the block is unobserved after firing."
+        }
+      },
       "html": "<div class=\"s7m2wq-scroll\">\n  <p class=\"s7m2wq-item\">Прокрути этот блок вниз…</p>\n  <p class=\"s7m2wq-item\">…и блоки всплывают по мере появления.</p>\n  <p class=\"s7m2wq-item\">Каждый сдвигается вверх и проявляется.</p>\n  <p class=\"s7m2wq-item\">Классический scroll-storytelling-блок.</p>\n</div>",
       "css": ".s7m2wq-scroll {\n  width: 100%; height: 170px; overflow: auto; padding: 14px;\n  background: #0e1016; border-radius: 8px;\n}\n.s7m2wq-item {\n  margin: 0 0 26px; padding: 16px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font-size: 14px;\n  opacity: 0; transform: translateY(24px);\n  transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);\n}\n.s7m2wq-item.in { opacity: 1; transform: translateY(0); }",
       "js": "const scroller = root.querySelector('.s7m2wq-scroll');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add(\"in\");\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .4 });\nscroller.querySelectorAll(\".s7m2wq-item\").forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
@@ -438,6 +582,12 @@
       ],
       "weight": "gpu",
       "description": "Две панели плавно перетекают друг в друга по прозрачности — самый мягкий переход между состояниями экрана. Только opacity.",
+      "i18n": {
+        "en": {
+          "title": "Crossfade between panels",
+          "description": "Two panels melt into each other through opacity — the softest transition between screen states. Opacity only."
+        }
+      },
       "html": "<div class=\"x9d2ft-demo\">\n  <div class=\"x9d2ft-panel x9d2ft-on\"><span>Панель A</span></div>\n  <div class=\"x9d2ft-panel\"><span>Панель B</span></div>\n  <button class=\"x9d2ft-go\">Сменить панель</button>\n</div>",
       "css": ".x9d2ft-demo {\n  position: relative; width: 100%; height: 170px;\n  overflow: hidden; border-radius: 8px; background: #0e1016;\n}\n.x9d2ft-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  color: #e8eaf0; font-size: 18px; font-weight: 700;\n  opacity: 0; transition: opacity .5s ease;\n}\n.x9d2ft-on { opacity: 1; background: #14161c; }\n.x9d2ft-demo.swap .x9d2ft-panel:nth-child(1) { opacity: 0; }\n.x9d2ft-demo.swap .x9d2ft-panel:nth-child(2) { opacity: 1; background: #1b1e27; }\n.x9d2ft-go {\n  position: absolute; z-index: 3; bottom: 10px; right: 10px;\n  padding: 8px 16px; border-radius: 8px; border: 1px solid #7dd3fc;\n  background: rgba(11,12,16,.7); color: #7dd3fc;\n  font: 600 13px/1 system-ui, sans-serif; cursor: pointer;\n}",
       "js": "const demo = root.querySelector('.x9d2ft-demo');\nconst go = root.querySelector('.x9d2ft-go');\nfunction onClick() { demo.classList.toggle(\"swap\"); }\ngo.addEventListener('click', onClick);\nreturn () => go.removeEventListener('click', onClick);"
@@ -455,6 +605,12 @@
       ],
       "weight": "gpu",
       "description": "Шторка закрывает экран слева направо, под ней меняется контент, и шторка уходит вправо — dramaturgичный переход как в кино. Только transform scaleX.",
+      "i18n": {
+        "en": {
+          "title": "Curtain transition between screens",
+          "description": "A curtain closes left to right, the content swaps underneath, then it sweeps away right — a cinematic screen change. Transform scaleX only."
+        }
+      },
       "html": "<div class=\"x4k9nz-demo\">\n  <div class=\"x4k9nz-panel x4k9nz-on\"><span>Экран 1</span></div>\n  <div class=\"x4k9nz-panel x4k9nz-b\"><span>Экран 2</span></div>\n  <div class=\"x4k9nz-curtain\"></div>\n  <button class=\"x4k9nz-go\">Переход</button>\n</div>",
       "css": ".x4k9nz-demo {\n  position: relative; width: 100%; height: 170px;\n  overflow: hidden; border-radius: 8px; background: #0e1016;\n}\n.x4k9nz-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  color: #e8eaf0; font-size: 18px; font-weight: 700;\n}\n.x4k9nz-b { background: #1b1e27; opacity: 0; }\n.x4k9nz-demo.b .x4k9nz-b { opacity: 1; }\n.x4k9nz-demo.b .x4k9nz-a { opacity: 0; }\n.x4k9nz-demo.a .x4k9nz-a { opacity: 1; }\n.x4k9nz-curtain {\n  position: absolute; inset: 0; z-index: 2;\n  background: #ffd166; transform: scaleX(0); transform-origin: left;\n  pointer-events: none;\n}\n.x4k9nz-demo.run .x4k9nz-curtain {\n  animation: x4k9nz-wipe .9s cubic-bezier(.65,0,.35,1) forwards;\n}\n@keyframes x4k9nz-wipe {\n  0% { transform: scaleX(0); transform-origin: left; }\n  45% { transform: scaleX(1); transform-origin: left; }\n  55% { transform: scaleX(1); transform-origin: right; }\n  100% { transform: scaleX(0); transform-origin: right; }\n}\n.x4k9nz-go {\n  position: absolute; z-index: 3; bottom: 10px; right: 10px;\n  padding: 8px 16px; border-radius: 8px; border: 1px solid #ffd166;\n  background: rgba(11,12,16,.7); color: #ffd166;\n  font: 600 13px/1 system-ui, sans-serif; cursor: pointer;\n}",
       "js": "const demo = root.querySelector('.x4k9nz-demo');\nconst go = root.querySelector('.x4k9nz-go');\nlet timer = 0;\nfunction onClick() {\n  if (demo.classList.contains(\"run\")) return;\n  demo.classList.add(\"run\");\n  timer = setTimeout(() => {\n    demo.classList.toggle(\"b\");\n    demo.classList.toggle(\"a\");\n  }, 450);\n  setTimeout(() => demo.classList.remove(\"run\"), 950);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
@@ -472,6 +628,12 @@
       ],
       "weight": "gpu",
       "description": "Заголовок разбивается на буквы, и они всплывают по очереди — кинематографичный вход текста. Только opacity/transform, задержки считаются по индексам символов.",
+      "i18n": {
+        "en": {
+          "title": "Per-character title reveal",
+          "description": "The headline splits into letters that pop in one after another — a cinematic text entrance. Opacity/transform only, with per-letter delays."
+        }
+      },
       "html": "<h2 class=\"t2n5kw-title\">Слово за словом</h2>",
       "css": ".t2n5kw-title {\n  margin: 0; font: 800 clamp(24px, 4vw, 40px)/1.15 system-ui, sans-serif;\n  letter-spacing: -.01em; color: #e8eaf0;\n}\n.t2n5kw-title span {\n  display: inline-block; opacity: 0;\n  transform: translateY(.6em);\n  animation: t2n5kw-in .5s cubic-bezier(.22,.61,.36,1) forwards;\n}\n@keyframes t2n5kw-in {\n  to { opacity: 1; transform: translateY(0); }\n}",
       "js": "const title = root.querySelector('.t2n5kw-title');\nconst text = title.textContent;\ntitle.textContent = \"\";\nconst frag = document.createDocumentFragment();\n[...text].forEach((ch, i) => {\n  const s = document.createElement(\"span\");\n  s.textContent = ch === \" \" ? \"\\u00A0\" : ch;\n  s.style.animationDelay = (i * 35) + \"ms\";\n  frag.appendChild(s);\n});\ntitle.appendChild(frag);"
@@ -488,7 +650,13 @@
         "js"
       ],
       "weight": "js",
-      "description": "Текст печатается посимвольно рядом с мигающим кареткой-курсором. Живой акцент для подзаголовков и статусов; интервал очищается при перемонтировании демо.",
+      "description": "Текст печатается посимвольно рядом с мигающим курсором. Живой акцент для подзаголовков и статусов; интервал очищается при перемонтировании демо.",
+      "i18n": {
+        "en": {
+          "title": "Typewriter effect",
+          "description": "The text types itself out character by character next to a blinking caret. A living accent for subtitles and statuses; its timer is cleaned up on remount."
+        }
+      },
       "html": "<span class=\"t7x4qa-text\"></span><span class=\"t7x4qa-caret\"></span>",
       "css": ".t7x4qa-text { font: 600 20px/1.4 ui-monospace, Consolas, monospace; color: #e8eaf0; }\n.t7x4qa-caret {\n  display: inline-block; width: 2px; height: 1.2em;\n  margin-left: 3px; vertical-align: text-bottom;\n  background: #ffd166; animation: t7x4qa-blink 1s steps(1) infinite;\n}\n@keyframes t7x4qa-blink { 50% { opacity: 0; } }",
       "js": "const textEl = root.querySelector('.t7x4qa-text');\nconst phrase = \"Скорость — это уважение к пользователю.\";\nlet i = 0;\nconst timer = setInterval(() => {\n  textEl.textContent = phrase.slice(0, ++i);\n  if (i >= phrase.length) clearInterval(timer);\n}, 45);\nreturn () => clearInterval(timer);"

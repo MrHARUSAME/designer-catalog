@@ -22,6 +22,8 @@ const CATEGORY_LETTER = {
 // Code charset excludes ambiguous chars: 0 o 1 l i
 const ID_RE = /^#[3bcdfghlmnstvx][2-9abcdefhjkmnpqrstuvwxyz]{5}$/;
 const WEIGHTS = ['css', 'js', 'gpu', 'heavy'];
+// Languages every entry must translate into; add a code here to enforce it.
+const REQUIRED_I18N = ['en'];
 
 function loadEntry(file) {
   const src = fs.readFileSync(file, 'utf8');
@@ -55,6 +57,14 @@ function validate(e) {
   }
   if (e.js != null && typeof e.js !== 'string') throw new Error(`${label}: "js" must be a string or null`);
   if (e.tags != null && !Array.isArray(e.tags)) throw new Error(`${label}: "tags" must be an array`);
+  for (const lang of REQUIRED_I18N) {
+    const tr = e.i18n && e.i18n[lang];
+    for (const field of ['title', 'description']) {
+      if (!tr || typeof tr[field] !== 'string' || !tr[field].trim()) {
+        throw new Error(`${label}: missing or empty "i18n.${lang}.${field}"`);
+      }
+    }
+  }
 }
 
 function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__dirname, 'catalog.json')) {
@@ -86,6 +96,7 @@ function build(entriesDir = path.join(__dirname, 'entries'), out = path.join(__d
       tags: e.tags || [],
       weight: e.weight,
       description: e.description,
+      i18n: e.i18n,
       html: e.html,
       css: e.css,
       js: typeof e.js === 'string' ? e.js : null,
