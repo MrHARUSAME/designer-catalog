@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T19:39:43.042Z",
+  "generated": "2026-12-19T19:44:23.892Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1195,6 +1195,29 @@
       "js": null
     },
     {
+      "id": "#l6k3qw",
+      "slug": "loader-dots-wave",
+      "category": "loader",
+      "title": "Волна из точек",
+      "tags": [
+        "loader",
+        "dots",
+        "stagger",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Три точки подпрыгивают волной — один keyframes, сдвиг фаз через animation-delay. Чистый CSS, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Bouncing dots wave",
+          "description": "Three dots bounce in a wave — one keyframes, phase shifted via animation-delay. Pure CSS, no JS."
+        }
+      },
+      "html": "<div class=\"th6k3qw-stage\">\n  <span class=\"th6k3qw-dot\"></span>\n  <span class=\"th6k3qw-dot th6k3qw-d2\"></span>\n  <span class=\"th6k3qw-dot th6k3qw-d3\"></span>\n</div>",
+      "css": ".th6k3qw-stage {\n  display: flex; align-items: center; justify-content: center; gap: 10px;\n  width: 100%; height: 170px; border-radius: 8px; background: #0e1016;\n}\n.th6k3qw-dot {\n  width: 14px; height: 14px; border-radius: 50%; background: #ffd166;\n  animation: th6k3qw-bounce 1s cubic-bezier(.5, 0, .5, 1) infinite;\n}\n.th6k3qw-d2 { background: #7dd3fc; animation-delay: .15s; }\n.th6k3qw-d3 { background: #fb7185; animation-delay: .3s; }\n@keyframes th6k3qw-bounce {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-18px); }\n}",
+      "js": null
+    },
+    {
       "id": "#l7v6xr",
       "slug": "loader-orbit",
       "category": "loader",
@@ -1365,6 +1388,29 @@
       "js": "if (!window.anime) throw new Error(d.errLib);\nanime({\n  targets: root.querySelectorAll(\".m9d4xq-list li\"),\n  opacity: [0, 1],\n  translateX: [-24, 0],\n  duration: 500,\n  delay: anime.stagger(120),\n  easing: \"easeOutCubic\",\n});"
     },
     {
+      "id": "#mk4w7q",
+      "slug": "motion-stat-bars",
+      "category": "motion",
+      "title": "Бар-чарт статистики",
+      "tags": [
+        "bars",
+        "chart",
+        "mount",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Полосы растут от нуля до значений при монтировании — CSS-анимация ширины со stagger-задержками. Чистый CSS, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Stat bar chart",
+          "description": "Bars grow from zero to their values on mount — CSS width animation with stagger delays. Pure CSS, no JS."
+        }
+      },
+      "html": "<div class=\"mk4w7q-stage\">\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b1\"></span></span>\n    <span class=\"mk4w7q-val\">72%</span>\n  </div>\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b2\"></span></span>\n    <span class=\"mk4w7q-val\">45%</span>\n  </div>\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b3\"></span></span>\n    <span class=\"mk4w7q-val\">90%</span>\n  </div>\n</div>",
+      "css": ".mk4w7q-stage {\n  display: flex; flex-direction: column; justify-content: center; gap: 12px;\n  width: 100%; height: 170px; padding: 0 24px; box-sizing: border-box;\n  border-radius: 8px; background: #0e1016;\n}\n.mk4w7q-row { display: flex; align-items: center; gap: 10px; }\n.mk4w7q-track { flex: 1; height: 10px; border-radius: 5px; background: #1c202b; overflow: hidden; }\n.mk4w7q-bar {\n  display: block; height: 100%; width: 0; border-radius: 5px;\n  animation: 1.2s cubic-bezier(.2, .7, .3, 1) forwards;\n}\n.mk4w7q-b1 { background: #ffd166; animation-name: mk4w7q-g1; }\n.mk4w7q-b2 { background: #7dd3fc; animation-name: mk4w7q-g2; animation-delay: .15s; }\n.mk4w7q-b3 { background: #a3e635; animation-name: mk4w7q-g3; animation-delay: .3s; }\n.mk4w7q-val { width: 34px; color: #8b93a7; font: 600 12px system-ui, sans-serif; text-align: right; }\n@keyframes mk4w7q-g1 { to { width: 72%; } }\n@keyframes mk4w7q-g2 { to { width: 45%; } }\n@keyframes mk4w7q-g3 { to { width: 90%; } }",
+      "js": null
+    },
+    {
       "id": "#m2v7qa",
       "slug": "motion-timeline-bounce",
       "category": "motion",
@@ -1456,6 +1502,39 @@
       "html": "<nav class=\"nq43h7-nav\">\n  <span class=\"nq43h7-pill\"></span>\n  <a href=\"#\" class=\"nq43h7-item is-active\">{{tab1}}</a>\n  <a href=\"#\" class=\"nq43h7-item\">{{tab2}}</a>\n  <a href=\"#\" class=\"nq43h7-item\">{{tab3}}</a>\n</nav>",
       "css": ".nq43h7-nav { position: relative; display: inline-flex; padding: 6px; background: #14161c; border-radius: 999px; }\n.nq43h7-pill {\n  position: absolute; left: 0; top: 0; height: 100%; width: 0;\n  border-radius: 999px; background: #23262e;\n  transition: transform .35s cubic-bezier(.22, .61, .36, 1), width .35s cubic-bezier(.22, .61, .36, 1);\n}\n.nq43h7-item {\n  position: relative; z-index: 1; padding: 9px 18px; border-radius: 999px;\n  color: #8a8f9c; font: 600 13px/1 system-ui, sans-serif; text-decoration: none;\n  transition: color .25s ease;\n}\n.nq43h7-item.is-active { color: #ffd166; }",
       "js": "const nav = root.querySelector('.nq43h7-nav');\nconst pill = root.querySelector('.nq43h7-pill');\nconst items = Array.from(nav.querySelectorAll(\".nq43h7-item\"));\nlet active = nav.querySelector(\".nq43h7-item.is-active\");\nfunction place(el) {\n  pill.style.width = el.offsetWidth + \"px\";\n  pill.style.transform = \"translateX(\" + el.offsetLeft + \"px)\";\n}\nplace(active);\nfunction onClick(e) {\n  e.preventDefault();\n  const item = e.currentTarget;\n  if (item === active) return;\n  active.classList.remove(\"is-active\");\n  active = item;\n  item.classList.add(\"is-active\");\n  place(item);\n}\nitems.forEach((it) => it.addEventListener('click', onClick));\nreturn () => {\n  items.forEach((it) => it.removeEventListener('click', onClick));\n};"
+    },
+    {
+      "id": "#ns7k4v",
+      "slug": "nav-scrollspy",
+      "category": "nav",
+      "title": "Scrollspy-оглавление",
+      "tags": [
+        "nav",
+        "scrollspy",
+        "toc",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Оглавление подсвечивает активную секцию по скроллу внутренней области — порог 24px от верха вьюпорта. Listener снимается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Scrollspy TOC",
+          "description": "The TOC highlights the active section by scrolling an inner area — 24px threshold from the viewport top. The listener is removed on remount.",
+          "demo": {
+            "s1": "Intro",
+            "s2": "Setup",
+            "s3": "Usage"
+          }
+        }
+      },
+      "demo": {
+        "s1": "Введение",
+        "s2": "Установка",
+        "s3": "Использование"
+      },
+      "html": "<div class=\"s7k4v-stage\">\n  <nav class=\"s7k4v-toc\">\n    <span class=\"s7k4v-item\">{{s1}}</span>\n    <span class=\"s7k4v-item\">{{s2}}</span>\n    <span class=\"s7k4v-item\">{{s3}}</span>\n  </nav>\n  <div class=\"s7k4v-scroll\">\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s1}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s2}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n    <section class=\"s7k4v-sec\">\n      <h4 class=\"s7k4v-head\">{{s3}}</h4>\n      <p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p><p class=\"s7k4v-text\"></p>\n    </section>\n  </div>\n</div>",
+      "css": ".s7k4v-stage {\n  display: grid; grid-template-columns: 110px 1fr; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016; overflow: hidden;\n}\n.s7k4v-toc {\n  display: flex; flex-direction: column; gap: 2px; padding: 12px 0;\n  border-right: 1px solid #1c202b;\n}\n.s7k4v-item {\n  padding: 6px 12px; border-left: 2px solid transparent;\n  color: #8b93a7; font: 500 12px system-ui, sans-serif;\n  transition: color .25s ease, border-color .25s ease;\n}\n.s7k4v-item.active { color: #ffd166; border-left-color: #ffd166; }\n.s7k4v-scroll { height: 170px; overflow-y: auto; padding: 12px 16px; box-sizing: border-box; }\n.s7k4v-sec { min-height: 130px; }\n.s7k4v-head { margin: 0 0 8px; color: #e8ecf5; font: 600 13px system-ui, sans-serif; }\n.s7k4v-text { height: 8px; margin: 0 0 8px; border-radius: 4px; background: #1c202b; }\n.s7k4v-text:nth-child(3) { width: 85%; }\n.s7k4v-text:nth-child(4) { width: 60%; }",
+      "js": "const scroll = root.querySelector(\".s7k4v-scroll\");\nconst items = Array.from(root.querySelectorAll(\".s7k4v-item\"));\nconst secs = Array.from(root.querySelectorAll(\".s7k4v-sec\"));\nfunction onScroll() {\n  const top = scroll.getBoundingClientRect().top;\n  let active = 0;\n  for (let i = 0; i < secs.length; i++) {\n    if (secs[i].getBoundingClientRect().top - top <= 24) active = i;\n  }\n  items.forEach((it, i) => it.classList.toggle(\"active\", i === active));\n}\nscroll.addEventListener(\"scroll\", onScroll, { passive: true });\nonScroll();\nreturn () => scroll.removeEventListener(\"scroll\", onScroll);"
     },
     {
       "id": "#n5w2tc",

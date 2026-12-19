@@ -51,7 +51,7 @@ kept (native-first, nothing heavy on initial load).
 | #mk4w7q | motion-stat-bars.js | motion | css | Бар-чарт статистики / Stat bar chart | bars grow to % on mount, CSS animation + delays | none |
 | #ns7k4v | nav-scrollspy.js | nav | js | Scrollspy-оглавление / Scrollspy TOC | scroll listener → active TOC item by section visibility | {s1: Введение / Intro, s2: Установка / Setup, s3: Использование / Usage} |
 | #sk3m7v | scroll-sticky-stack.js | scroll | css | Стопка секций на sticky / Sticky card stack | sticky panels with different top stack on inner scroll | {p1: Первая / First, p2: Вторая / Second, p3: Третья / Third} |
-| #ts6k4q | transition-slices.js | transition | css | Разрез-полосы / Slice transition | checkbox: 6 strips slide out staggered | {front: Панель А / Panel A, back: Панель Б / Panel B} |
+| #xc8m4q | transition-slices.js | transition | css | Разрез-полосы / Slice transition | checkbox: 6 strips slide out staggered | {front: Панель А / Panel A, back: Панель Б / Panel B} |
 | #tm8k3v | txt-mask-reveal.js | txt | css | Mask-reveal заголовка / Mask-reveal headline | mount: vertical clip-path curtain rises | {word: ЗАГОЛОВОК / HEADLINE} |
 
 Class prefixes: the 5-char ID code (`.k7d4m-…` etc.; all codes start with a

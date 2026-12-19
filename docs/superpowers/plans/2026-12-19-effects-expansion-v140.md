@@ -63,7 +63,7 @@ Base: 56 entries (v1.3.0). Target: 70.
 - `entries/scroll-sticky-stack.js` — #sk3m7v, scroll, css. Inner scroll area;
   three full-size panels `position: sticky`, `top: 0/14px/28px`, different
   backgrounds + border-radius; natural stacking on scroll. Tokens {p1},{p2},{p3}.
-- `entries/transition-slices.js` — #ts6k4q, transition, css. Checkbox hack:
+- `entries/transition-slices.js` — #xc8m4q, transition, css. Checkbox hack:
   stage with panel A under 6 vertical strips showing panel B slice per strip
   (background-position trick: each strip shows its own 1/6 of B via
   `background: url()`-less gradient? — implement strips as `overflow:hidden`

@@ -1,0 +1,38 @@
+registerEntry({
+  id: '#l6k3qw',
+  category: 'loader',
+  title: 'Волна из точек',
+  tags: ['loader', 'dots', 'stagger', 'css'],
+  weight: 'css',
+  description: 'Три точки подпрыгивают волной — один keyframes, сдвиг фаз через animation-delay. Чистый CSS, без JS.',
+  i18n: {
+    en: {
+      title: 'Bouncing dots wave',
+      description: 'Three dots bounce in a wave — one keyframes, phase shifted via animation-delay. Pure CSS, no JS.',
+    },
+  },
+  html: [
+    '<div class="th6k3qw-stage">',
+    '  <span class="th6k3qw-dot"></span>',
+    '  <span class="th6k3qw-dot th6k3qw-d2"></span>',
+    '  <span class="th6k3qw-dot th6k3qw-d3"></span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.th6k3qw-stage {',
+    '  display: flex; align-items: center; justify-content: center; gap: 10px;',
+    '  width: 100%; height: 170px; border-radius: 8px; background: #0e1016;',
+    '}',
+    '.th6k3qw-dot {',
+    '  width: 14px; height: 14px; border-radius: 50%; background: #ffd166;',
+    '  animation: th6k3qw-bounce 1s cubic-bezier(.5, 0, .5, 1) infinite;',
+    '}',
+    '.th6k3qw-d2 { background: #7dd3fc; animation-delay: .15s; }',
+    '.th6k3qw-d3 { background: #fb7185; animation-delay: .3s; }',
+    '@keyframes th6k3qw-bounce {',
+    '  0%, 100% { transform: translateY(0); }',
+    '  50% { transform: translateY(-18px); }',
+    '}',
+  ].join('\n'),
+  js: null,
+});
