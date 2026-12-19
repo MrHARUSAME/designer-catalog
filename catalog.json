@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.1.1",
-  "generated": "2026-12-19T15:23:50.711Z",
+  "generated": "2026-12-19T15:53:27.900Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -19,6 +19,41 @@
     "d": "desktop"
   },
   "entries": [
+    {
+      "id": "#3uvm22",
+      "slug": "3d-carousel",
+      "category": "3d",
+      "title": "3D-карусель панелей (CSS)",
+      "tags": [
+        "3d",
+        "carousel",
+        "css",
+        "transform"
+      ],
+      "weight": "css",
+      "description": "Бесконечная 3D-карусель для портфолио или блоков фич — без единой строки JS. Панели стоят на гранях куба, кольцо вращается keyframe-ами и замирает при наведении.",
+      "i18n": {
+        "en": {
+          "title": "3D panel carousel (CSS)",
+          "description": "An infinite 3D carousel for portfolios or feature blocks — not a single line of JS. Panels stand on the cube faces; a keyframe-animated ring spins and pauses on hover.",
+          "demo": {
+            "p1": "Projects",
+            "p2": "Services",
+            "p3": "Team",
+            "p4": "Contacts"
+          }
+        }
+      },
+      "demo": {
+        "p1": "Проекты",
+        "p2": "Услуги",
+        "p3": "Команда",
+        "p4": "Контакты"
+      },
+      "html": "<div class=\"th3uvm22-stage\">\n  <div class=\"th3uvm22-ring\">\n    <div class=\"th3uvm22-panel\">{{p1}}</div>\n    <div class=\"th3uvm22-panel\">{{p2}}</div>\n    <div class=\"th3uvm22-panel\">{{p3}}</div>\n    <div class=\"th3uvm22-panel\">{{p4}}</div>\n  </div>\n</div>",
+      "css": ".th3uvm22-stage {\n  width: 100%; height: 200px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: #0e1016; border-radius: 14px;\n  perspective: 900px;\n}\n.th3uvm22-ring {\n  position: relative; width: 150px; height: 90px;\n  transform-style: preserve-3d;\n  animation: th3uvm22-spin 16s linear infinite;\n}\n.th3uvm22-stage:hover .th3uvm22-ring { animation-play-state: paused; }\n.th3uvm22-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font: 600 14px/1 system-ui, sans-serif;\n  backface-visibility: hidden;\n}\n.th3uvm22-panel:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(2) { transform: rotateY(90deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(3) { transform: rotateY(180deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(4) { transform: rotateY(270deg) translateZ(160px); }\n@keyframes th3uvm22-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }",
+      "js": null
+    },
     {
       "id": "#35x8kp",
       "slug": "3d-rotating-cube",
@@ -78,6 +113,30 @@
       "js": "if (!window.THREE) throw new Error(d.errLib);\nconst stage = root.querySelector('.th38n2vj-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nscene.fog = new THREE.Fog(0x05060a, 10, 120);\nconst camera = new THREE.PerspectiveCamera(70, w / h, .1, 200);\nconst N = 600;\nconst pos = new Float32Array(N * 3);\nfor (let i = 0; i < N; i++) {\n  pos[i * 3] = (Math.random() - .5) * 60;\n  pos[i * 3 + 1] = (Math.random() - .5) * 40;\n  pos[i * 3 + 2] = -Math.random() * 150;\n}\nconst geo = new THREE.BufferGeometry();\ngeo.setAttribute(\"position\", new THREE.BufferAttribute(pos, 3));\nconst stars = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xe8eaf0, size: .35, sizeAttenuation: true }));\nscene.add(stars);\nlet raf = 0;\nfunction tick() {\n  const p = geo.attributes.position.array;\n  for (let i = 0; i < N; i++) {\n    p[i * 3 + 2] += .35;\n    if (p[i * 3 + 2] > camera.position.z) p[i * 3 + 2] -= 150;\n  }\n  geo.attributes.position.needsUpdate = true;\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  geo.dispose();\n  stars.material.dispose();\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
     },
     {
+      "id": "#g4r7ah",
+      "slug": "bg-aurora",
+      "category": "bg",
+      "title": "Анимированный градиент (aurora)",
+      "tags": [
+        "background",
+        "gradient",
+        "aurora",
+        "animated",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Живой градиент для героя: два размытых пятна медленно дрейфуют на transform — дёшево для композитора. Меняй цвета пятен под палитру проекта.",
+      "i18n": {
+        "en": {
+          "title": "Animated aurora gradient",
+          "description": "A living gradient for heroes: two blurred blobs drift slowly on transform — cheap for the compositor. Swap the blob colors for your project palette."
+        }
+      },
+      "html": "<div class=\"g4r7ah-aurora\"></div>",
+      "css": ".g4r7ah-aurora {\n  position: relative; width: 100%; height: 170px;\n  border-radius: 14px; overflow: hidden; background: #0e1016;\n}\n.g4r7ah-aurora::before, .g4r7ah-aurora::after {\n  content: \"\"; position: absolute; width: 60%; height: 160%;\n  border-radius: 50%; filter: blur(38px); opacity: .5;\n}\n.g4r7ah-aurora::before {\n  background: #ffd166; top: -60%; left: -10%;\n  animation: g4r7ah-a 9s ease-in-out infinite alternate;\n}\n.g4r7ah-aurora::after {\n  background: #06d6a0; bottom: -70%; right: -15%;\n  animation: g4r7ah-b 11s ease-in-out infinite alternate;\n}\n@keyframes g4r7ah-a { to { transform: translate(30%, 20%) scale(1.15); } }\n@keyframes g4r7ah-b { to { transform: translate(-25%, -15%) scale(1.1); } }",
+      "js": null
+    },
+    {
       "id": "#g3z7mk",
       "slug": "bg-film-grain",
       "category": "bg",
@@ -128,6 +187,35 @@
       "html": "<div class=\"g6q3zd-stage\"><canvas class=\"g6q3zd-canvas\"></canvas></div>",
       "css": ".g6q3zd-stage { position: relative; width: 100%; height: 160px; overflow: hidden; background: #0e1016; }\n.g6q3zd-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }",
       "js": "const stage = root.querySelector('.g6q3zd-stage');\nconst canvas = root.querySelector('.g6q3zd-canvas');\nconst ctx = canvas.getContext(\"2d\");\nconst N = 40;\nconst pts = Array.from({ length: N }, () => ({\n  x: Math.random(), y: Math.random(),\n  vx: (Math.random() - .5) * .0012,\n  vy: (Math.random() - .5) * .0012,\n}));\nconst mouse = { x: -1, y: -1 };\nlet W = 0, H = 0, raf = 0;\nfunction resize() {\n  const r = stage.getBoundingClientRect();\n  W = canvas.width = Math.max(1, r.width);\n  H = canvas.height = Math.max(1, r.height);\n}\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;\n}\nfunction onLeave() { mouse.x = -1; mouse.y = -1; }\nfunction tick() {\n  ctx.clearRect(0, 0, W, H);\n  for (const p of pts) {\n    p.x += p.vx; p.y += p.vy;\n    if (p.x < 0 || p.x > 1) p.vx *= -1;\n    if (p.y < 0 || p.y > 1) p.vy *= -1;\n    const x = p.x * W, y = p.y * H;\n    const dx = x - mouse.x, dy = y - mouse.y;\n    const d = Math.hypot(dx, dy);\n    if (d < 70 && d > 0) { p.x += (dx / d) * .004; p.y += (dy / d) * .004; }\n  }\n  ctx.lineWidth = 1;\n  ctx.strokeStyle = \"#ffd166\";\n  for (let i = 0; i < N; i++) {\n    for (let j = i + 1; j < N; j++) {\n      const ax = pts[i].x * W, ay = pts[i].y * H;\n      const bx = pts[j].x * W, by = pts[j].y * H;\n      const d = Math.hypot(ax - bx, ay - by);\n      if (d < 90) {\n        ctx.globalAlpha = (1 - d / 90) * .5;\n        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();\n      }\n    }\n  }\n  ctx.globalAlpha = 1;\n  ctx.fillStyle = \"#ffd166\";\n  for (const p of pts) {\n    ctx.beginPath();\n    ctx.arc(p.x * W, p.y * H, 2, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  raf = requestAnimationFrame(tick);\n}\nresize();\nwindow.addEventListener('resize', resize);\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  window.removeEventListener('resize', resize);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#br69rh",
+      "slug": "btn-arrow-slide",
+      "category": "btn",
+      "title": "Кнопка со скользящей стрелкой",
+      "tags": [
+        "button",
+        "hover",
+        "arrow",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Стрелка въезжает при наведении, а текст уступает ей место — CTA становится живым. Чистый CSS на transform и opacity, почти нулевая стоимость.",
+      "i18n": {
+        "en": {
+          "title": "Button with a sliding arrow",
+          "description": "The arrow slides in on hover while the label makes room — the CTA comes alive. Pure CSS on transform and opacity, near-zero cost.",
+          "demo": {
+            "cta": "Learn more"
+          }
+        }
+      },
+      "demo": {
+        "cta": "Подробнее"
+      },
+      "html": "<button class=\"br69rh-btn\"><span class=\"br69rh-label\">{{cta}}</span><span class=\"br69rh-arrow\">→</span></button>",
+      "css": ".br69rh-btn {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 13px 26px; border-radius: 10px; cursor: pointer;\n  background: #1a1d24; border: 1px solid #2a2e38;\n  color: #e8eaf0; font: 600 15px/1 system-ui, sans-serif;\n  transition: border-color .25s ease;\n}\n.br69rh-btn:hover { border-color: #ffd166; }\n.br69rh-label { display: inline-block; transition: transform .25s cubic-bezier(.22,.61,.36,1); }\n.br69rh-arrow {\n  display: inline-block; color: #ffd166;\n  transform: translateX(-6px); opacity: 0;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), opacity .25s ease;\n}\n.br69rh-btn:hover .br69rh-label { transform: translateX(-3px); }\n.br69rh-btn:hover .br69rh-arrow { transform: translateX(0); opacity: 1; }",
+      "js": null
     },
     {
       "id": "#b47k2q",
@@ -186,6 +274,41 @@
       "html": "<button class=\"b9w3te-btn\">{{cta}}</button>",
       "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#c5x34r",
+      "slug": "card-flip",
+      "category": "card",
+      "title": "3D-переворот карточки",
+      "tags": [
+        "card",
+        "flip",
+        "3d",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Карточка переворачивается на 180° при наведении и показывает обратную сторону — тариф, цитату или превью. Чистый CSS 3D: perspective, preserve-3d и backface-visibility.",
+      "i18n": {
+        "en": {
+          "title": "3D card flip",
+          "description": "The card flips 180° on hover and reveals its back side — a pricing block, a quote or a preview. Pure CSS 3D: perspective, preserve-3d and backface-visibility.",
+          "demo": {
+            "front": "Демо-карточка",
+            "frontHint": "Наведи курсор",
+            "back": "Обратная сторона",
+            "backText": "Здесь может жить любой контент: тариф, цитата, превью."
+          }
+        }
+      },
+      "demo": {
+        "front": "Демо-карточка",
+        "frontHint": "Наведи курсор",
+        "back": "Обратная сторона",
+        "backText": "Здесь может жить любой контент: тариф, цитата, превью."
+      },
+      "html": "<div class=\"c5x34r-scene\">\n  <div class=\"c5x34r-card\">\n    <div class=\"c5x34r-face c5x34r-front\">\n      <span class=\"c5x34r-front-title\">{{front}}</span>\n      <span class=\"c5x34r-front-hint\">{{frontHint}}</span>\n    </div>\n    <div class=\"c5x34r-face c5x34r-back\">\n      <span class=\"c5x34r-back-title\">{{back}}</span>\n      <span class=\"c5x34r-back-text\">{{backText}}</span>\n    </div>\n  </div>\n</div>",
+      "css": ".c5x34r-scene { perspective: 800px; width: 100%; max-width: 280px; height: 160px; margin: 0 auto; }\n.c5x34r-card {\n  position: relative; width: 100%; height: 100%;\n  transform-style: preserve-3d;\n  transition: transform .6s cubic-bezier(.4,.2,.2,1);\n}\n.c5x34r-scene:hover .c5x34r-card { transform: rotateY(180deg); }\n.c5x34r-face {\n  position: absolute; inset: 0; border-radius: 14px;\n  display: flex; flex-direction: column; align-items: center; justify-content: center;\n  gap: 8px; padding: 16px; text-align: center;\n  backface-visibility: hidden;\n}\n.c5x34r-front { background: #14161c; border: 1px solid #23262e; }\n.c5x34r-front-title { color: #e8eaf0; font: 600 16px/1.2 system-ui, sans-serif; }\n.c5x34r-front-hint { color: #8a8f9c; font-size: 12px; }\n.c5x34r-back { background: #ffd166; transform: rotateY(180deg); }\n.c5x34r-back-title { color: #0b0c10; font: 600 15px/1.2 system-ui, sans-serif; }\n.c5x34r-back-text { color: #3a3010; font-size: 13px; line-height: 1.4; }",
+      "js": null
     },
     {
       "id": "#c8q3mn",
@@ -313,6 +436,38 @@
       "js": null
     },
     {
+      "id": "#d8xam9",
+      "slug": "desktop-snap-layout",
+      "category": "desktop",
+      "title": "Snap Layouts: превью раскладки",
+      "tags": [
+        "fluent",
+        "windows",
+        "snap",
+        "layout",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Наводишь раскладку — три окна скользят в свои места, как в Fluent Snap Layouts. Все четыре раскладки описаны в CSS через data-атрибут, JS лишь ставит и снимает флаг.",
+      "i18n": {
+        "en": {
+          "title": "Snap Layouts preview",
+          "description": "Hover a layout and three windows glide into place, like Fluent Snap Layouts. Every arrangement lives in CSS behind a data attribute; JS only sets and clears the flag.",
+          "demo": {
+            "hint": "Hover a layout",
+            "win": "Window"
+          }
+        }
+      },
+      "demo": {
+        "hint": "Наведи на раскладку",
+        "win": "Окно"
+      },
+      "html": "<p class=\"d8xam9-hint\">{{hint}}</p>\n<div class=\"d8xam9-row\">\n  <button type=\"button\" class=\"d8xam9-layout\" data-layout=\"1\" aria-label=\"1\"><span></span><span></span><span></span></button>\n  <button type=\"button\" class=\"d8xam9-layout\" data-layout=\"2\" aria-label=\"2\"><span></span><span></span><span></span></button>\n  <button type=\"button\" class=\"d8xam9-layout\" data-layout=\"3\" aria-label=\"3\"><span></span><span></span><span></span></button>\n  <button type=\"button\" class=\"d8xam9-layout\" data-layout=\"4\" aria-label=\"4\"><span></span><span></span><span></span></button>\n</div>\n<div class=\"d8xam9-preview\">\n  <span class=\"d8xam9-win\" aria-label=\"{{win}}\"></span>\n  <span class=\"d8xam9-win\" aria-label=\"{{win}}\"></span>\n  <span class=\"d8xam9-win\" aria-label=\"{{win}}\"></span>\n</div>",
+      "css": ".d8xam9-hint { margin: 0 0 10px; color: #8a8f9c; font-size: 12px; }\n.d8xam9-row { display: flex; gap: 8px; margin-bottom: 12px; }\n.d8xam9-layout {\n  position: relative; width: 64px; height: 44px; padding: 0;\n  background: #14161c; border: 1px solid #23262e; border-radius: 8px; cursor: pointer;\n  transition: border-color .2s ease;\n}\n.d8xam9-layout:hover, .d8xam9-layout:focus-visible { border-color: #ffd166; outline: none; }\n.d8xam9-layout span { position: absolute; background: #3a3f4c; border-radius: 2px; }\n.d8xam9-preview { position: relative; height: 170px; background: #0e1016; border: 1px solid #23262e; border-radius: 12px; overflow: hidden; }\n.d8xam9-win {\n  position: absolute; background: #1a1d24; border: 1px solid #2a2e38; border-radius: 6px;\n  transition: all .3s cubic-bezier(.22, .61, .36, 1);\n}\n.d8xam9-win::before { content: \"\"; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #23262e; border-radius: 5px 5px 0 0; }\n.d8xam9-win:nth-child(1) { left: 20%; top: 12%; width: 45%; height: 58%; }\n.d8xam9-win:nth-child(2) { left: 30%; top: 22%; width: 45%; height: 58%; }\n.d8xam9-win:nth-child(3) { left: 40%; top: 32%; width: 45%; height: 58%; }\n.d8xam9-preview[data-active=\"1\"] .d8xam9-win:nth-child(1) { left: 2%; top: 5%; width: 47%; height: 90%; }\n.d8xam9-preview[data-active=\"1\"] .d8xam9-win:nth-child(2) { left: 51%; top: 5%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"1\"] .d8xam9-win:nth-child(3) { left: 51%; top: 52%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"2\"] .d8xam9-win:nth-child(1) { left: 2%; top: 5%; width: 96%; height: 43%; }\n.d8xam9-preview[data-active=\"2\"] .d8xam9-win:nth-child(2) { left: 2%; top: 52%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"2\"] .d8xam9-win:nth-child(3) { left: 51%; top: 52%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"3\"] .d8xam9-win:nth-child(1) { left: 2%; top: 5%; width: 30.6%; height: 90%; }\n.d8xam9-preview[data-active=\"3\"] .d8xam9-win:nth-child(2) { left: 34.7%; top: 5%; width: 30.6%; height: 90%; }\n.d8xam9-preview[data-active=\"3\"] .d8xam9-win:nth-child(3) { left: 67.4%; top: 5%; width: 30.6%; height: 90%; }\n.d8xam9-preview[data-active=\"4\"] .d8xam9-win:nth-child(1) { left: 2%; top: 5%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"4\"] .d8xam9-win:nth-child(2) { left: 2%; top: 52%; width: 47%; height: 43%; }\n.d8xam9-preview[data-active=\"4\"] .d8xam9-win:nth-child(3) { left: 51%; top: 5%; width: 47%; height: 90%; }\n.d8xam9-layout[data-layout=\"1\"] span:nth-child(1) { left: 6%; top: 10%; width: 40%; height: 80%; }\n.d8xam9-layout[data-layout=\"1\"] span:nth-child(2) { left: 52%; top: 10%; width: 42%; height: 36%; }\n.d8xam9-layout[data-layout=\"1\"] span:nth-child(3) { left: 52%; top: 54%; width: 42%; height: 36%; }\n.d8xam9-layout[data-layout=\"2\"] span:nth-child(1) { left: 6%; top: 10%; width: 88%; height: 36%; }\n.d8xam9-layout[data-layout=\"2\"] span:nth-child(2) { left: 6%; top: 54%; width: 42%; height: 36%; }\n.d8xam9-layout[data-layout=\"2\"] span:nth-child(3) { left: 52%; top: 54%; width: 42%; height: 36%; }\n.d8xam9-layout[data-layout=\"3\"] span:nth-child(1) { left: 6%; top: 10%; width: 26%; height: 80%; }\n.d8xam9-layout[data-layout=\"3\"] span:nth-child(2) { left: 37%; top: 10%; width: 26%; height: 80%; }\n.d8xam9-layout[data-layout=\"3\"] span:nth-child(3) { left: 68%; top: 10%; width: 26%; height: 80%; }\n.d8xam9-layout[data-layout=\"4\"] span:nth-child(1) { left: 6%; top: 10%; width: 40%; height: 36%; }\n.d8xam9-layout[data-layout=\"4\"] span:nth-child(2) { left: 6%; top: 54%; width: 40%; height: 36%; }\n.d8xam9-layout[data-layout=\"4\"] span:nth-child(3) { left: 52%; top: 10%; width: 42%; height: 80%; }",
+      "js": "const preview = root.querySelector('.d8xam9-preview');\nconst buttons = Array.from(root.querySelectorAll(\".d8xam9-layout\"));\nfunction onEnter(e) { preview.dataset.active = e.currentTarget.dataset.layout; }\nfunction onLeave() { delete preview.dataset.active; }\nbuttons.forEach((b) => {\n  b.addEventListener('mouseenter', onEnter);\n  b.addEventListener('mouseleave', onLeave);\n  b.addEventListener('focus', onEnter);\n  b.addEventListener('blur', onLeave);\n});\nreturn () => {\n  buttons.forEach((b) => {\n    b.removeEventListener('mouseenter', onEnter);\n    b.removeEventListener('mouseleave', onLeave);\n    b.removeEventListener('focus', onEnter);\n    b.removeEventListener('blur', onLeave);\n  });\n};"
+    },
+    {
       "id": "#f8h3jd",
       "slug": "form-floating-label",
       "category": "form",
@@ -373,6 +528,36 @@
       "js": "const field = root.querySelector('.f3v7we-field');\nconst go = root.querySelector('.f3v7we-go');\nlet timer = 0;\nfunction onClick() {\n  field.classList.remove(\"error\");\n  void field.offsetWidth; // перезапуск анимации\n  field.classList.add(\"error\");\n  clearTimeout(timer);\n  timer = setTimeout(() => field.classList.remove(\"error\"), 450);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
     },
     {
+      "id": "#fy7rzj",
+      "slug": "form-toggle-switch",
+      "category": "form",
+      "title": "Анимированный переключатель",
+      "tags": [
+        "form",
+        "toggle",
+        "switch",
+        "checkbox",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Тумблер вкл/выкл на настоящем checkbox: шайба скользит, трек меняет цвет, кольцо фокуса сохранено. Доступность из коробки — клавиатура и скринридеры работают без JS.",
+      "i18n": {
+        "en": {
+          "title": "Animated toggle switch",
+          "description": "An on/off toggle built on a real checkbox: the knob slides, the track recolors, the focus ring survives. Accessibility out of the box — keyboard and screen readers work without JS.",
+          "demo": {
+            "label": "Notifications"
+          }
+        }
+      },
+      "demo": {
+        "label": "Уведомления"
+      },
+      "html": "<label class=\"fy7rzj-toggle\">\n  <input type=\"checkbox\" class=\"fy7rzj-input\" aria-label=\"{{label}}\">\n  <span class=\"fy7rzj-track\"><span class=\"fy7rzj-knob\"></span></span>\n  <span class=\"fy7rzj-label\">{{label}}</span>\n</label>",
+      "css": ".fy7rzj-toggle {\n  position: relative; display: inline-flex; align-items: center; gap: 12px;\n  color: #e8eaf0; font: 500 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.fy7rzj-input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.fy7rzj-track {\n  position: relative; flex: none; width: 52px; height: 28px;\n  border-radius: 999px; background: #23262e; border: 1px solid #2a2e38;\n  transition: background .25s ease, border-color .25s ease;\n}\n.fy7rzj-knob {\n  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;\n  border-radius: 50%; background: #8a8f9c;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;\n}\n.fy7rzj-input:checked + .fy7rzj-track { background: #ffd166; border-color: #ffd166; }\n.fy7rzj-input:checked + .fy7rzj-track .fy7rzj-knob { transform: translateX(24px); background: #0b0c10; }\n.fy7rzj-input:focus-visible + .fy7rzj-track { outline: 2px solid #ffd166; outline-offset: 2px; }",
+      "js": null
+    },
+    {
       "id": "#v8t5hs",
       "slug": "fx-glass-card",
       "category": "fx",
@@ -430,6 +615,65 @@
       },
       "html": "<span class=\"v3z7mk-glitch\" data-text=\"{{glitch}}\">{{glitch}}</span>",
       "css": ".v3z7mk-glitch {\n  position: relative; display: inline-block;\n  isolation: isolate;\n  font: 800 34px/1 system-ui, sans-serif; color: #e8eaf0;\n  letter-spacing: .02em;\n}\n.v3z7mk-glitch::before,\n.v3z7mk-glitch::after {\n  content: attr(data-text);\n  position: absolute; inset: 0;\n  overflow: hidden;\n}\n.v3z7mk-glitch::before {\n  color: #7dd3fc; z-index: -1;\n  text-shadow: 2px 0 rgba(125, 211, 252, .8);\n  animation: v3z7mk-a 2.2s linear infinite;\n}\n.v3z7mk-glitch::after {\n  color: #fb7185; z-index: -2;\n  text-shadow: -2px 0 rgba(251, 113, 133, .8);\n  animation: v3z7mk-b 2.6s linear infinite;\n}\n@keyframes v3z7mk-a {\n  0% { clip-path: inset(20% 0 51% 0); transform: translate(-4px, -2px); }\n  10% { clip-path: inset(62% 0 7% 0); transform: translate(4px, 2px); }\n  20% { clip-path: inset(44% 0 36% 0); transform: translate(-4px, 2px); }\n  30% { clip-path: inset(70% 0 10% 0); transform: translate(4px, -2px); }\n  40% { clip-path: inset(25% 0 55% 0); transform: translate(-4px, -2px); }\n  50% { clip-path: inset(53% 0 27% 0); transform: translate(4px, 2px); }\n  60% { clip-path: inset(30% 0 50% 0); transform: translate(-4px, 2px); }\n  70% { clip-path: inset(65% 0 15% 0); transform: translate(4px, -2px); }\n  80% { clip-path: inset(40% 0 40% 0); transform: translate(-4px, -2px); }\n  90% { clip-path: inset(58% 0 22% 0); transform: translate(4px, 2px); }\n  100% { clip-path: inset(20% 0 51% 0); transform: translate(-4px, -2px); }\n}\n@keyframes v3z7mk-b {\n  0% { clip-path: inset(65% 0 15% 0); transform: translate(4px, 2px); }\n  10% { clip-path: inset(28% 0 52% 0); transform: translate(-4px, -2px); }\n  20% { clip-path: inset(55% 0 25% 0); transform: translate(4px, -2px); }\n  30% { clip-path: inset(35% 0 45% 0); transform: translate(-4px, 2px); }\n  40% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 2px); }\n  50% { clip-path: inset(45% 0 35% 0); transform: translate(-4px, -2px); }\n  60% { clip-path: inset(20% 0 60% 0); transform: translate(4px, -2px); }\n  70% { clip-path: inset(50% 0 30% 0); transform: translate(-4px, 2px); }\n  80% { clip-path: inset(62% 0 18% 0); transform: translate(4px, 2px); }\n  90% { clip-path: inset(38% 0 42% 0); transform: translate(-4px, -2px); }\n  100% { clip-path: inset(65% 0 15% 0); transform: translate(4px, 2px); }\n}",
+      "js": null
+    },
+    {
+      "id": "#v982bf",
+      "slug": "fx-gradient-text",
+      "category": "fx",
+      "title": "Переливающийся градиентный текст",
+      "tags": [
+        "text",
+        "gradient",
+        "shine",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Заголовок переливается градиентом — готовый акцент для героя секции. background-clip: text плюс один бесконечный keyframe; текст остаётся выбираемым.",
+      "i18n": {
+        "en": {
+          "title": "Shimmering gradient text",
+          "description": "The headline shimmers with a gradient — a ready accent for a section hero. background-clip: text plus one infinite keyframe; the text stays selectable.",
+          "demo": {
+            "title": "Shimmering headline"
+          }
+        }
+      },
+      "demo": {
+        "title": "Переливающийся заголовок"
+      },
+      "html": "<h2 class=\"v982bf-text\">{{title}}</h2>",
+      "css": ".v982bf-text {\n  margin: 0; font: 800 30px/1.25 system-ui, sans-serif;\n  background: linear-gradient(90deg, #ffd166, #ef476f, #06d6a0, #ffd166);\n  background-size: 200% 100%;\n  -webkit-background-clip: text; background-clip: text;\n  color: transparent;\n  animation: v982bf-slide 6s linear infinite;\n}\n@keyframes v982bf-slide { to { background-position: 200% 0; } }",
+      "js": null
+    },
+    {
+      "id": "#h4sb7a",
+      "slug": "hover-image-zoom",
+      "category": "hover",
+      "title": "Зум изображения при наведении",
+      "tags": [
+        "hover",
+        "zoom",
+        "image",
+        "card",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Картинка медленно увеличивается при наведении — классика карточек товаров. Механизм: рамка с overflow-hidden плюс scale; градиент здесь плейсхолдер вместо фото.",
+      "i18n": {
+        "en": {
+          "title": "Image zoom on hover",
+          "description": "The image scales up slowly on hover — a product-card staple. The mechanism is an overflow-hidden frame plus scale; the gradient here is a placeholder for a real photo.",
+          "demo": {
+            "caption": "Dawn in the mountains"
+          }
+        }
+      },
+      "demo": {
+        "caption": "Рассвет в горах"
+      },
+      "html": "<figure class=\"h4sb7a-card\">\n  <div class=\"h4sb7a-frame\"><div class=\"h4sb7a-img\"></div></div>\n  <figcaption class=\"h4sb7a-caption\">{{caption}}</figcaption>\n</figure>",
+      "css": ".h4sb7a-card { margin: 0; width: 100%; max-width: 300px; }\n.h4sb7a-frame { overflow: hidden; border-radius: 14px; border: 1px solid #23262e; }\n.h4sb7a-img {\n  aspect-ratio: 16 / 10;\n  background: linear-gradient(160deg, #1b2a4a 0%, #7a4a63 45%, #d98e5f 75%, #f2c078 100%);\n  transform: scale(1);\n  transition: transform .5s cubic-bezier(.22,.61,.36,1);\n}\n.h4sb7a-frame:hover .h4sb7a-img { transform: scale(1.08); }\n.h4sb7a-caption { margin-top: 10px; color: #8a8f9c; font-size: 13px; }",
       "js": null
     },
     {
@@ -531,6 +775,62 @@
       "js": null
     },
     {
+      "id": "#l6cwz8",
+      "slug": "loader-skeleton",
+      "category": "loader",
+      "title": "Skeleton-загрузка (shimmer)",
+      "tags": [
+        "loader",
+        "skeleton",
+        "shimmer",
+        "placeholder",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Серые блоки с пробегающим бликом заменяют контент, пока он грузится, — интерфейс не прыгает. Shimmer это transform-анимация псевдоэлемента: дёшево и универсально.",
+      "i18n": {
+        "en": {
+          "title": "Skeleton loader (shimmer)",
+          "description": "Grey blocks with a running highlight stand in for content while it loads — the layout never jumps. The shimmer is a transform animation on a pseudo-element: cheap and universal."
+        }
+      },
+      "html": "<div class=\"l6cwz8-sk\">\n  <div class=\"l6cwz8-avatar\"></div>\n  <div class=\"l6cwz8-lines\"><span></span><span></span><span></span></div>\n</div>",
+      "css": ".l6cwz8-sk { display: flex; gap: 14px; align-items: flex-start; width: 100%; max-width: 320px; }\n.l6cwz8-avatar, .l6cwz8-lines span {\n  position: relative; overflow: hidden;\n  background: #23262e; border-radius: 8px;\n}\n.l6cwz8-avatar { width: 48px; height: 48px; border-radius: 50%; flex: none; }\n.l6cwz8-lines { flex: 1; display: grid; gap: 9px; padding-top: 4px; }\n.l6cwz8-lines span { display: block; height: 12px; }\n.l6cwz8-lines span:nth-child(1) { width: 100%; }\n.l6cwz8-lines span:nth-child(2) { width: 82%; }\n.l6cwz8-lines span:nth-child(3) { width: 64%; }\n.l6cwz8-avatar::after, .l6cwz8-lines span::after {\n  content: \"\"; position: absolute; inset: 0;\n  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .09), transparent);\n  transform: translateX(-100%);\n  animation: l6cwz8-shimmer 1.4s infinite;\n}\n@keyframes l6cwz8-shimmer { 100% { transform: translateX(100%); } }",
+      "js": null
+    },
+    {
+      "id": "#m9qetu",
+      "slug": "motion-count-up",
+      "category": "motion",
+      "title": "Счётчик чисел (anime.js)",
+      "tags": [
+        "anime",
+        "counter",
+        "number",
+        "stat",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Большое число доезжает до цели за полторы секунды — готовый счётчик для лендинга. anime.js анимирует прокси-объект с round: 1, а текст пишется в update.",
+      "i18n": {
+        "en": {
+          "title": "Count-up number (anime.js)",
+          "description": "A big number counts up to its target in a second and a half — a ready stat counter for landing pages. anime.js animates a proxy object with round: 1 while the text is written in update.",
+          "demo": {
+            "label": "Orders shipped",
+            "errLib": "anime.js is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "label": "Заказов собрано",
+        "errLib": "anime.js не загружен"
+      },
+      "html": "<div class=\"m9qetu-stat\">\n  <span class=\"m9qetu-num\">0</span>\n  <span class=\"m9qetu-label\">{{label}}</span>\n</div>",
+      "css": ".m9qetu-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; }\n.m9qetu-num { color: #ffd166; font: 800 54px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }\n.m9qetu-label { color: #8a8f9c; font-size: 14px; }",
+      "js": "if (!window.anime) throw new Error(d.errLib);\nconst num = root.querySelector('.m9qetu-num');\nconst obj = { v: 0 };\nconst anim = anime({\n  targets: obj,\n  v: 128,\n  round: 1,\n  duration: 1600,\n  easing: \"easeOutExpo\",\n  update: () => { num.textContent = obj.v; },\n});\nreturn () => { anim.pause(); };"
+    },
+    {
       "id": "#m9d4xq",
       "slug": "motion-stagger-list",
       "category": "motion",
@@ -628,6 +928,39 @@
       "js": "const burger = root.querySelector('.n9m4kq-burger');\nfunction onClick() {\n  burger.classList.toggle(\"open\");\n  const open = burger.classList.contains(\"open\");\n  burger.setAttribute(\"aria-label\", open ? d.closeMenu : d.openMenu);\n}\nburger.addEventListener('click', onClick);\nreturn () => burger.removeEventListener('click', onClick);"
     },
     {
+      "id": "#nq43h7",
+      "slug": "nav-pill-slide",
+      "category": "nav",
+      "title": "Скользящая pill-подложка меню",
+      "tags": [
+        "nav",
+        "tabs",
+        "pill",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Активная вкладка подсвечивается подложкой, которая скользит между пунктами меню. JS только измеряет цель и пишет transform — анимацию делает CSS, без пересчётов раскладки.",
+      "i18n": {
+        "en": {
+          "title": "Sliding pill nav indicator",
+          "description": "The active tab is marked by a pill that glides between menu items. JS only measures the target and writes a transform — CSS animates the slide, no layout thrash.",
+          "demo": {
+            "tab1": "Home",
+            "tab2": "Projects",
+            "tab3": "Contacts"
+          }
+        }
+      },
+      "demo": {
+        "tab1": "Главная",
+        "tab2": "Проекты",
+        "tab3": "Контакты"
+      },
+      "html": "<nav class=\"nq43h7-nav\">\n  <span class=\"nq43h7-pill\"></span>\n  <a href=\"#\" class=\"nq43h7-item is-active\">{{tab1}}</a>\n  <a href=\"#\" class=\"nq43h7-item\">{{tab2}}</a>\n  <a href=\"#\" class=\"nq43h7-item\">{{tab3}}</a>\n</nav>",
+      "css": ".nq43h7-nav { position: relative; display: inline-flex; padding: 6px; background: #14161c; border-radius: 999px; }\n.nq43h7-pill {\n  position: absolute; left: 0; top: 0; height: 100%; width: 0;\n  border-radius: 999px; background: #23262e;\n  transition: transform .35s cubic-bezier(.22, .61, .36, 1), width .35s cubic-bezier(.22, .61, .36, 1);\n}\n.nq43h7-item {\n  position: relative; z-index: 1; padding: 9px 18px; border-radius: 999px;\n  color: #8a8f9c; font: 600 13px/1 system-ui, sans-serif; text-decoration: none;\n  transition: color .25s ease;\n}\n.nq43h7-item.is-active { color: #ffd166; }",
+      "js": "const nav = root.querySelector('.nq43h7-nav');\nconst pill = root.querySelector('.nq43h7-pill');\nconst items = Array.from(nav.querySelectorAll(\".nq43h7-item\"));\nlet active = nav.querySelector(\".nq43h7-item.is-active\");\nfunction place(el) {\n  pill.style.width = el.offsetWidth + \"px\";\n  pill.style.transform = \"translateX(\" + el.offsetLeft + \"px)\";\n}\nplace(active);\nfunction onClick(e) {\n  e.preventDefault();\n  const item = e.currentTarget;\n  if (item === active) return;\n  active.classList.remove(\"is-active\");\n  active = item;\n  item.classList.add(\"is-active\");\n  place(item);\n}\nitems.forEach((it) => it.addEventListener('click', onClick));\nreturn () => {\n  items.forEach((it) => it.removeEventListener('click', onClick));\n};"
+    },
+    {
       "id": "#n5w2tc",
       "slug": "nav-underline-slide",
       "category": "nav",
@@ -691,6 +1024,40 @@
       "js": "const scroller = root.querySelector('.s4k9nz-scroll');\nconst back = root.querySelector('.s4k9nz-back');\nfunction onScroll() {\n  back.style.transform = `translateY(${scroller.scrollTop * .5}px)`;\n}\nscroller.addEventListener('scroll', onScroll, { passive: true });\nreturn () => scroller.removeEventListener('scroll', onScroll);"
     },
     {
+      "id": "#suv8rm",
+      "slug": "scroll-progress",
+      "category": "scroll",
+      "title": "Прогресс-бар чтения",
+      "tags": [
+        "scroll",
+        "progress",
+        "reading",
+        "article",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Полоса сверху показывает, сколько текста прочитано внутри прокручиваемого блока. Один scroll-listener и одна запись в style — без рывков и библиотек.",
+      "i18n": {
+        "en": {
+          "title": "Reading progress bar",
+          "description": "A bar on top shows how much text was read inside a scrollable block. One scroll listener and one style write — no jank, no libraries.",
+          "demo": {
+            "title": "How we build animations",
+            "hint": "Scroll this block",
+            "body": "This block scrolls independently of the page — right inside the demo card. The bar on top shows how much text you have already read. The mechanism is simple: scrollTop is divided by the scrollable height and turned into a percentage. The result becomes the bar width. One update per scroll event, one style write — no jank. This is how articles, guides and docs mark reading progress."
+          }
+        }
+      },
+      "demo": {
+        "title": "Как мы делаем анимации",
+        "hint": "Прокрути этот блок",
+        "body": "Этот блок прокручивается независимо от страницы — прямо внутри демо-карточки. Полоса сверху показывает, сколько текста вы уже прочли. Механизм простой: scrollTop делится на прокручиваемую высоту и превращается в проценты. Результат становится шириной полосы. Одно обновление на событие прокрутки, одна запись в style — без рывков. Так помечают прогресс в статьях, гайдах и документации."
+      },
+      "html": "<div class=\"suv8rm-wrap\">\n  <div class=\"suv8rm-bar\"></div>\n  <div class=\"suv8rm-scroller\">\n    <h3 class=\"suv8rm-title\">{{title}}</h3>\n    <p class=\"suv8rm-hint\">{{hint}}</p>\n    <p class=\"suv8rm-body\">{{body}}</p>\n  </div>\n</div>",
+      "css": ".suv8rm-wrap {\n  position: relative; width: 100%; max-width: 340px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 14px; overflow: hidden;\n}\n.suv8rm-bar { position: absolute; top: 0; left: 0; z-index: 1; height: 3px; width: 0; background: #ffd166; }\n.suv8rm-scroller { max-height: 220px; overflow-y: auto; padding: 18px; }\n.suv8rm-title { margin: 0 0 8px; color: #e8eaf0; font: 700 17px/1.3 system-ui, sans-serif; }\n.suv8rm-hint { margin: 0 0 12px; color: #8a8f9c; font-size: 12px; }\n.suv8rm-body { margin: 0; color: #c3c7d1; font-size: 14px; line-height: 1.65; }",
+      "js": "const scroller = root.querySelector('.suv8rm-scroller');\nconst bar = root.querySelector('.suv8rm-bar');\nfunction update() {\n  const max = scroller.scrollHeight - scroller.clientHeight;\n  const pct = max > 0 ? (scroller.scrollTop / max) * 100 : 0;\n  bar.style.width = pct + \"%\";\n}\nupdate();\nscroller.addEventListener('scroll', update);\nreturn () => {\n  scroller.removeEventListener('scroll', update);\n};"
+    },
+    {
       "id": "#s7m2wq",
       "slug": "scroll-reveal-up",
       "category": "scroll",
@@ -723,6 +1090,39 @@
       "html": "<div class=\"s7m2wq-scroll\">\n  <p class=\"s7m2wq-item\">{{line1}}</p>\n  <p class=\"s7m2wq-item\">{{line2}}</p>\n  <p class=\"s7m2wq-item\">{{line3}}</p>\n  <p class=\"s7m2wq-item\">{{line4}}</p>\n</div>",
       "css": ".s7m2wq-scroll {\n  width: 100%; height: 170px; overflow: auto; padding: 14px;\n  background: #0e1016; border-radius: 8px;\n}\n.s7m2wq-item {\n  margin: 0 0 26px; padding: 16px;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font-size: 14px;\n  opacity: 0; transform: translateY(24px);\n  transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);\n}\n.s7m2wq-item.in { opacity: 1; transform: translateY(0); }",
       "js": "const scroller = root.querySelector('.s7m2wq-scroll');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add(\"in\");\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .4 });\nscroller.querySelectorAll(\".s7m2wq-item\").forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
+    },
+    {
+      "id": "#xyqk58",
+      "slug": "transition-blur",
+      "category": "transition",
+      "title": "Blur-переход между панелями",
+      "tags": [
+        "transition",
+        "blur",
+        "panels",
+        "gpu"
+      ],
+      "weight": "gpu",
+      "description": "Панель уходит в расфокус, вторая приходит — переход с эффектом глубины вместо кроссфейда. Blur, opacity и scale анимируются на GPU; двойные клики защищены.",
+      "i18n": {
+        "en": {
+          "title": "Blur transition between panels",
+          "description": "A panel blurs out while the other comes into focus — a depth-of-field swap instead of a crossfade. Blur, opacity and scale animate on the GPU; double-clicks are guarded.",
+          "demo": {
+            "panelA": "Panel A",
+            "panelB": "Panel B",
+            "swap": "Swap panel"
+          }
+        }
+      },
+      "demo": {
+        "panelA": "Панель A",
+        "panelB": "Панель B",
+        "swap": "Сменить панель"
+      },
+      "html": "<div class=\"xyqk58-stage\">\n  <div class=\"xyqk58-panel xyqk58-a\">{{panelA}}</div>\n  <div class=\"xyqk58-panel xyqk58-b is-out\">{{panelB}}</div>\n</div>\n<button class=\"xyqk58-swap\">{{swap}}</button>",
+      "css": ".xyqk58-stage { position: relative; width: 100%; max-width: 320px; height: 160px; margin: 0 auto 12px; }\n.xyqk58-panel {\n  position: absolute; inset: 0; border-radius: 14px;\n  display: flex; align-items: center; justify-content: center;\n  font: 700 18px/1 system-ui, sans-serif;\n  transition: filter .45s ease, opacity .45s ease, transform .45s ease;\n}\n.xyqk58-a { background: #14161c; border: 1px solid #23262e; color: #e8eaf0; }\n.xyqk58-b { background: #ffd166; color: #0b0c10; }\n.xyqk58-panel.is-out { filter: blur(14px); opacity: 0; transform: scale(1.04); }\n.xyqk58-swap {\n  display: block; margin: 0 auto; padding: 10px 22px;\n  border-radius: 10px; border: 1px solid #2a2e38;\n  background: #1a1d24; color: #e8eaf0;\n  font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n  transition: border-color .25s ease;\n}\n.xyqk58-swap:hover { border-color: #ffd166; }",
+      "js": "const btn = root.querySelector('.xyqk58-swap');\nlet showingA = true;\nconst panelA = root.querySelector(\".xyqk58-a\");\nconst panelB = root.querySelector(\".xyqk58-b\");\nlet busy = false, timer = 0;\nfunction onClick() {\n  if (busy) return;\n  busy = true;\n  showingA = !showingA;\n  panelA.classList.toggle(\"is-out\", !showingA);\n  panelB.classList.toggle(\"is-out\", showingA);\n  timer = setTimeout(() => { busy = false; }, 480);\n}\nbtn.addEventListener('click', onClick);\nreturn () => {\n  btn.removeEventListener('click', onClick);\n  clearTimeout(timer);\n};"
     },
     {
       "id": "#x9d2ft",
@@ -788,6 +1188,40 @@
       "html": "<div class=\"x4k9nz-demo\">\n  <div class=\"x4k9nz-panel x4k9nz-on\"><span>{{screen1}}</span></div>\n  <div class=\"x4k9nz-panel x4k9nz-b\"><span>{{screen2}}</span></div>\n  <div class=\"x4k9nz-curtain\"></div>\n  <button class=\"x4k9nz-go\">{{cta}}</button>\n</div>",
       "css": ".x4k9nz-demo {\n  position: relative; width: 100%; height: 170px;\n  overflow: hidden; border-radius: 8px; background: #0e1016;\n}\n.x4k9nz-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  color: #e8eaf0; font-size: 18px; font-weight: 700;\n}\n.x4k9nz-b { background: #1b1e27; opacity: 0; }\n.x4k9nz-demo.b .x4k9nz-b { opacity: 1; }\n.x4k9nz-demo.b .x4k9nz-a { opacity: 0; }\n.x4k9nz-demo.a .x4k9nz-a { opacity: 1; }\n.x4k9nz-curtain {\n  position: absolute; inset: 0; z-index: 2;\n  background: #ffd166; transform: scaleX(0); transform-origin: left;\n  pointer-events: none;\n}\n.x4k9nz-demo.run .x4k9nz-curtain {\n  animation: x4k9nz-wipe .9s cubic-bezier(.65,0,.35,1) forwards;\n}\n@keyframes x4k9nz-wipe {\n  0% { transform: scaleX(0); transform-origin: left; }\n  45% { transform: scaleX(1); transform-origin: left; }\n  55% { transform: scaleX(1); transform-origin: right; }\n  100% { transform: scaleX(0); transform-origin: right; }\n}\n.x4k9nz-go {\n  position: absolute; z-index: 3; bottom: 10px; right: 10px;\n  padding: 8px 16px; border-radius: 8px; border: 1px solid #ffd166;\n  background: rgba(11,12,16,.7); color: #ffd166;\n  font: 600 13px/1 system-ui, sans-serif; cursor: pointer;\n}",
       "js": "const demo = root.querySelector('.x4k9nz-demo');\nconst go = root.querySelector('.x4k9nz-go');\nlet timer = 0;\nfunction onClick() {\n  if (demo.classList.contains(\"run\")) return;\n  demo.classList.add(\"run\");\n  timer = setTimeout(() => {\n    demo.classList.toggle(\"b\");\n    demo.classList.toggle(\"a\");\n  }, 450);\n  setTimeout(() => demo.classList.remove(\"run\"), 950);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
+    },
+    {
+      "id": "#trrv5u",
+      "slug": "txt-marker-highlight",
+      "category": "txt",
+      "title": "Выделение маркером",
+      "tags": [
+        "text",
+        "highlight",
+        "marker",
+        "accent",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Фраза подчёркивается «маркером», который прочёркивается при наведении — акцент для лидов и заголовков. Один градиент плюс анимация background-size, без библиотек.",
+      "i18n": {
+        "en": {
+          "title": "Marker highlight",
+          "description": "A phrase gets underlined by a \"marker\" that strokes in on hover — an accent for leads and headings. One gradient plus a background-size animation, no libraries.",
+          "demo": {
+            "pre": "Обычный текст, а потом ",
+            "phrase": "важный фрагмент",
+            "post": " — и вот акцент."
+          }
+        }
+      },
+      "demo": {
+        "pre": "Обычный текст, а потом ",
+        "phrase": "важный фрагмент",
+        "post": " — и вот акцент."
+      },
+      "html": "<p class=\"trrv5u-line\">{{pre}}<mark class=\"trrv5u-mark\">{{phrase}}</mark>{{post}}</p>",
+      "css": ".trrv5u-line { margin: 0; max-width: 340px; color: #e8eaf0; font: 500 18px/1.6 system-ui, sans-serif; }\n.trrv5u-mark {\n  color: inherit; background: none;\n  background-image: linear-gradient(100deg, rgba(255, 209, 102, .65), rgba(255, 209, 102, .45));\n  background-repeat: no-repeat;\n  background-position: 0 92%;\n  background-size: 0% 40%;\n  transition: background-size .45s cubic-bezier(.22, .61, .36, 1);\n}\n.trrv5u-line:hover .trrv5u-mark { background-size: 100% 40%; }",
+      "js": null
     },
     {
       "id": "#t2n5kw",
