@@ -100,6 +100,13 @@ Do not revisit these without an explicit user request:
   enforces key completeness); 42 tests. v1.1.1 (2026-12-19) — release notes
   now require a `CHANGELOG.md` summary section (see Release + Frozen
   decisions); 44 tests.
+- v1.2.0 released (2026-12-19) — +14 effects (42 total, 3 per category):
+  weight mix 9 css / 4 js / 1 gpu, all bilingual from day one; candidate list
+  approved by the user, built via the canonical flow in four batches with a
+  build+test gate per batch. Spec:
+  `docs/superpowers/specs/2026-12-19-effects-expansion-v120-design.md`, plan:
+  `docs/superpowers/plans/2026-12-19-effects-expansion-v120.md`. 44 tests
+  (unchanged — content-only pass).
 - Bilingual design
   ruling v2 (2026-12-19, user directives, supersedes the `titleEn`/`descriptionEn`
   suffix ruling): full-interface RU⇄EN switch with country flags (🇷🇺/🇬🇧),
@@ -112,9 +119,9 @@ Do not revisit these without an explicit user request:
   and are rewritten to max 2 sentences reflecting the demoed interaction, RU+EN;
   tags are NOT translated (already English-technical); search haystack covers
   both languages. Spec: `docs/superpowers/specs/2026-12-19-catalog-i18n-design.md`.
-  Expansion (+14 effects) is a separate pass after v1.1.0: propose the
-  per-category candidate list to the user for approval, then add entries via the
-  canonical flow. README English version = later candidate.
+  Expansion (+14 effects) shipped as v1.2.0 (2026-12-19): the per-category
+  candidate list was proposed and approved by the user, then the entries went
+  in via the canonical flow. README English version = later candidate.
 - Deferred improvements (minor, from the v1.0.0 final review; non-blocking —
   batch into the v1.1.0 cycle): guard `build()` after the package.json rewrite
   in release.js (try/catch + friendly message); re-print the notes when
