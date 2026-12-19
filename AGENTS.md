@@ -115,6 +115,12 @@ Do not revisit these without an explicit user request:
 - v1.2.1 released (2026-12-19) — post-release smoke fixes: root wrappers for
   the snap-layout and blur-transition demos (they collapsed inside the flex
   `.stage`), home stat count now live from catalog.json. 44 tests.
+- v1.2.2 released (2026-12-19) — readability fixes after user review:
+  `#h4sb7a` placeholder got structure (sun + two mountain silhouettes via
+  layered radial/conic gradients) and stronger zoom 1.12; language switcher
+  flags are inline SVG (Windows lacks flag-emoji fonts, they degraded to
+  letters); `#d2k8vn` acrylic got a colorful backdrop so the blur reads plus
+  a real feTurbulence noise layer as its description promises. 44 tests.
 - Bilingual design
   ruling v2 (2026-12-19, user directives, supersedes the `titleEn`/`descriptionEn`
   suffix ruling): full-interface RU⇄EN switch with country flags (🇷🇺/🇬🇧),
