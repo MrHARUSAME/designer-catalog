@@ -4,7 +4,13 @@ registerEntry({
   title: 'Морфинг бургера в крестик',
   tags: ['burger', 'menu', 'morph', 'css'],
   weight: 'gpu',
-  description: 'Три полоски бургера складываются в крестик при открытии меню — маленький, но приятный отклик. Стандарт мобильной навигации. Только transform/opacity трёх span.',
+  description: 'Три полоски бургера складываются в крестик при открытии меню — приятный отклик мобильной навигации. Только transform/opacity трёх span.',
+  i18n: {
+    en: {
+      title: 'Burger-to-close morph',
+      description: 'The burger\'s three bars fold into a cross as the menu opens — a pleasant touch for mobile navigation. Transform/opacity on three spans only.',
+    },
+  },
   html: '<button class="n9m4kq-burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>',
   css: [
     '.n9m4kq-burger {',

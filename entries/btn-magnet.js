@@ -4,7 +4,13 @@ registerEntry({
   title: 'Магнитная кнопка',
   tags: ['button', 'magnet', 'cursor', 'js'],
   weight: 'js',
-  description: 'Кнопка «тянется» к курсору и пружинисто возвращается на место. Отражает внимание пользователя к действию. Применяй на единственном главном действии страницы. Стоимость низкая: только transform.',
+  description: 'Кнопка тянется к курсору и пружинисто возвращается, когда тот уходит. Только transform — дёшево и наглядно для главного действия страницы.',
+  i18n: {
+    en: {
+      title: 'Magnetic button',
+      description: 'The button leans toward the cursor and springs back when it leaves. Transform-only, so it stays cheap on the page\'s main action.',
+    },
+  },
   html: '<button class="b9w3te-btn">Наведи курсор</button>',
   css: [
     '.b9w3te-btn {',

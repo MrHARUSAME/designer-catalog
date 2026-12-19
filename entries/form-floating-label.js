@@ -4,7 +4,13 @@ registerEntry({
   title: 'Плавающая подпись поля',
   tags: ['input', 'label', 'floating', 'css'],
   weight: 'css',
-  description: 'Подпись внутри поля при фокусе или вводе улетает наверх рамки — экономит место и выглядит современно. Стандарт для форм логина/регистрации. Чистый CSS (:placeholder-shown), без JS.',
+  description: 'При фокусе и вводе подпись внутри поля улетает наверх рамки — экономит место и выглядит современно. Чистый CSS на :placeholder-shown, без JS.',
+  i18n: {
+    en: {
+      title: 'Floating field label',
+      description: 'On focus and input the label inside the field flies up onto the border — saves space and looks modern. Pure CSS on :placeholder-shown, no JS.',
+    },
+  },
   html: [
     '<div class="f8h3jd-field">',
     '  <input class="f8h3jd-input" type="text" placeholder=" ">',

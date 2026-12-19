@@ -4,7 +4,13 @@ registerEntry({
   title: 'Лайк-кнопка с прыжком иконки',
   tags: ['like', 'micro', 'toggle', 'js'],
   weight: 'gpu',
-  description: 'Клик — сердечко «подпрыгивает» и загорается цветом, счётчик увеличивается. Классическая микро-награда: пользователь видит откликсистемы на действие. Применяй в лайках, подписках, добавлении в избранное. Только transform/opacity — дёшево.',
+  description: 'По клику сердечко подпрыгивает и загорается цветом, а счётчик растёт или уменьшается. Классическая микро-награда: отклик на лайк виден сразу.',
+  i18n: {
+    en: {
+      title: 'Like button with icon bounce',
+      description: 'Clicking makes the heart bounce and light up while the counter grows or shrinks. A classic micro-reward: the like is answered instantly.',
+    },
+  },
   html: '<button class="h5v2kq-like" aria-pressed="false"><span class="h5v2kq-ico">&#9825;</span><span class="h5v2kq-num">128</span></button>',
   css: [
     '.h5v2kq-like {',

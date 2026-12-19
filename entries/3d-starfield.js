@@ -4,7 +4,13 @@ registerEntry({
   title: 'Полёт сквозь звёзды (Three.js)',
   tags: ['three', 'webgl', 'starfield', 'space'],
   weight: 'heavy',
-  description: 'Тысячи точек летят на камеру — эффект полёта в космосе. Готовый «вау-фон» для лендингов технологий и игр. Points-меш, дёшево для GPU; на слабых машинах заменяй на CSS-звёзды. Cleanup: rAF + dispose.',
+  description: 'Тысячи точек летят на камеру — полёт сквозь звёзды для лендингов технологий и игр. Points-меш дёшев для GPU; на слабых машинах заменяй на CSS-звёзды.',
+  i18n: {
+    en: {
+      title: 'Starfield flight (Three.js)',
+      description: 'Thousands of points fly toward the camera — a space-flight backdrop for tech and game landing pages. A Points mesh that is cheap on the GPU; on weak machines swap in CSS stars.',
+    },
+  },
   html: '<div class="th38n2vj-stage"></div>',
   css: [
     '.th38n2vj-stage { width: 100%; height: 170px; overflow: hidden; background: #05060a; }',

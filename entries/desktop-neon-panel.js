@@ -4,7 +4,13 @@ registerEntry({
   title: 'Неоновая тёмная панель',
   tags: ['desktop', 'neon', 'dark', 'glow'],
   weight: 'gpu',
-  description: 'Тёмная панель с неоновой кромкой и свечением акцентов — «игровая» эстетика десктоп-лаунчеров. В Electron/Tauri CSS переносится 1:1; в Qt — через QGraphicsEffect Glow. Свечение — box-shadow (дорого), ограничь 1-2 элементами.',
+  description: 'Тёмная панель с неоновой кромкой и свечением акцентов — игровая эстетика десктоп-лаунчеров. Свечение — box-shadow (дорого), ограничь 1–2 элементами; в Electron/Tauri CSS переносится 1:1.',
+  i18n: {
+    en: {
+      title: 'Neon dark panel',
+      description: 'A dark panel with a neon edge and glowing accents — the gaming look of desktop launchers. The glow is box-shadow (expensive), so limit it to one or two elements; in Electron/Tauri the CSS ports 1:1.',
+    },
+  },
   html: [
     '<div class="d7n3wt-panel">',
     '  <div class="d7n3wt-row"><span class="d7n3wt-dot"></span>Сессия активна</div>',

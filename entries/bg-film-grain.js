@@ -4,7 +4,13 @@ registerEntry({
   title: 'Плёночное зерно поверх страницы',
   tags: ['grain', 'noise', 'film', 'overlay'],
   weight: 'css',
-  description: 'Тонкий анимированный шум поверх фона — кинематографичная «плёночность» без единого JS. Применяй как глобальный оверлей на тёмных hero-секциях. SVG feTurbulence в data-URI, нулевой вес сети, opacity-анимация.',
+  description: 'Тонкий анимированный шум плёночного зерна наплывает на фон — кинематографичная «плёночность» без единого JS. SVG feTurbulence в data-URI, нулевой вес сети.',
+  i18n: {
+    en: {
+      title: 'Film grain overlay',
+      description: 'A thin animated film-grain noise drifts over the background — a cinematic texture without any JS. SVG feTurbulence in a data-URI, zero network weight.',
+    },
+  },
   html: '<div class="g3z7mk-stage"><span class="g3z7mk-label">Зерно поверх контента</span></div>',
   css: [
     '.g3z7mk-stage {',

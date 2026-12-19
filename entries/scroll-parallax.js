@@ -4,7 +4,13 @@ registerEntry({
   title: 'Параллакс-слой фона',
   tags: ['parallax', 'scroll', 'depth'],
   weight: 'gpu',
-  description: 'Фон прокручивается медленнее контента — появляется глубина сцены. Применяй в hero-секциях с одним-двумя слоями. Только transform на скролле (passive listener), без библиотек.',
+  description: 'Фон прокручивается медленнее контента — сцена обретает глубину. Только transform на скролле через passive listener, без библиотек.',
+  i18n: {
+    en: {
+      title: 'Parallax background layer',
+      description: 'The background scrolls slower than the content, giving the scene depth. Transform-only on scroll via a passive listener, no libraries.',
+    },
+  },
   html: [
     '<div class="s4k9nz-scroll">',
     '  <div class="s4k9nz-layer s4k9nz-back"></div>',

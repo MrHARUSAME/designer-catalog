@@ -4,7 +4,13 @@ registerEntry({
   title: 'Тряска поля при ошибке',
   tags: ['input', 'error', 'shake', 'validation'],
   weight: 'gpu',
-  description: 'Поле «трясётся» при ошибке валидации — телесный отклик без alert-ов. Применяй при неверном пароле/email. keyframes translateX — дёшево; триггер сбрасывается после анимации.',
+  description: 'Поле трясётся при ошибке валидации — телесный отклик без alert-ов. Keyframes translateX дёшевы; триггер сбрасывается после анимации.',
+  i18n: {
+    en: {
+      title: 'Error shake on field',
+      description: 'The field shakes on a validation error — a bodily response without alerts. Cheap translateX keyframes; the trigger resets after the animation.',
+    },
+  },
   html: [
     '<div class="f3v7we-field">',
     '  <input class="f3v7we-input" type="text" placeholder="Введите email">',

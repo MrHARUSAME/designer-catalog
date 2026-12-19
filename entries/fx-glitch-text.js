@@ -4,7 +4,13 @@ registerEntry({
   title: 'Глитч-текст',
   tags: ['glitch', 'text', 'cyber', 'css'],
   weight: 'css',
-  description: 'Текст «рвётся» на голубой и розовый слои с постоянным мерцанием — кибер-эффект для заголовков и статусов. Применяй дозированно (1 элемент на экран). Чистый CSS: две псевдокопии текста с clip-полосами; isolation: isolate держит их над фоном карточки.',
+  description: 'Текст рвётся на голубой и розовый слои с постоянным мерцанием — кибер-эффект для заголовков и статусов. Чистый CSS: две псевдокопии с clip-полосами; применяй дозированно, 1 элемент на экран.',
+  i18n: {
+    en: {
+      title: 'Glitch text',
+      description: 'The text tears into cyan and magenta layers with constant flicker — a cyber effect for headlines and statuses. Pure CSS: two pseudo-copies with clip strips; keep it to one element per screen.',
+    },
+  },
   html: '<span class="v3z7mk-glitch" data-text="ГЛИТЧ">ГЛИТЧ</span>',
   css: [
     '.v3z7mk-glitch {',

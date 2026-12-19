@@ -4,7 +4,13 @@ registerEntry({
   title: 'Светящаяся вращающаяся рамка',
   tags: ['border', 'glow', 'conic-gradient', 'css'],
   weight: 'gpu',
-  description: 'По периметру карточки бежит светящийся градиент — «живая» рамка, привлекает внимание к важному блоку. Применяй на выделенных карточках (тариф, фичa). Чистый CSS: вращается псевдоэлемент под маской, transform-friendly.',
+  description: 'По периметру карточки бежит светящийся градиент — живая рамка для важного блока. Чистый CSS: вращающийся псевдоэлемент под маской, transform-friendly.',
+  i18n: {
+    en: {
+      title: 'Glowing rotating border',
+      description: 'A glowing gradient runs around the card perimeter — a living frame for the block that matters. Pure CSS: a rotating pseudo-element masked under the card.',
+    },
+  },
   html: '<div class="c8q3mn-wrap"><div class="c8q3mn-inner"><h3>Выделенный тариф</h3><p>Рамка вращается — блок сразу бросается в глаза.</p></div></div>',
   css: [
     '.c8q3mn-wrap {',

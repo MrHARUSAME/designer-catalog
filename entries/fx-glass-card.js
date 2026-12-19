@@ -4,7 +4,13 @@ registerEntry({
   title: 'Стеклянная карточка (glassmorphism)',
   tags: ['glass', 'blur', 'backdrop', 'card'],
   weight: 'gpu',
-  description: 'Полупрозрачная карточка с размытием фона за ней — «стекло» в духе VisionOS/Fluent. Применяй на панелях поверх яркого фона (видео, градиенты). backdrop-filter — GPU, но на слабых устройствах добавь fallback-цвет.',
+  description: 'Полупрозрачная карточка с размытием фона за ней — «стекло» в духе VisionOS/Fluent. backdrop-filter — GPU; на слабых устройствах добавь fallback-цвет.',
+  i18n: {
+    en: {
+      title: 'Glass card (glassmorphism)',
+      description: 'A translucent card blurs whatever is behind it — VisionOS/Fluent-style glass. backdrop-filter is GPU work; add a fallback color for weak devices.',
+    },
+  },
   html: [
     '<div class="v8t5hs-stage">',
     '  <div class="v8t5hs-card">',

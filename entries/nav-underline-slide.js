@@ -4,7 +4,13 @@ registerEntry({
   title: 'Скользящее подчёркивание меню',
   tags: ['nav', 'underline', 'slide', 'tabs'],
   weight: 'gpu',
-  description: 'Под активным пунктом меню едет подсвеченная черта — тактильный ориентир в табах и навигации. Только transform/width с transition; позиция считается по offsetLeft пункта. Без библиотек.',
+  description: 'Под активным пунктом меню едет подсвеченная черта — тактильный ориентир в табах. Позиция считается по offsetLeft пункта; только transform/width с transition.',
+  i18n: {
+    en: {
+      title: 'Sliding menu underline',
+      description: 'A highlighted line glides under the active menu item — a tactile anchor in tabs. Its position comes from the item\'s offsetLeft; transform/width with a transition.',
+    },
+  },
   html: [
     '<nav class="n5w2tc-nav">',
     '  <button class="n5w2tc-item on">Главная</button>',

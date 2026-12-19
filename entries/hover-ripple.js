@@ -4,7 +4,13 @@ registerEntry({
   title: 'Ripple-эффект по клику',
   tags: ['ripple', 'click', 'material', 'js'],
   weight: 'gpu',
-  description: 'Из точки клика расходится круговая волна — материал-дизайн отклика. Показывает, что система «приняла» нажатие. Применяй на кнопках и списках в плотных интерфейсах. Только transform/opacity, удаляется после анимации.',
+  description: 'Из точки клика расходится круговая волна и гаснет — система «приняла» нажатие. Волна живёт на transform/opacity и удаляется после анимации.',
+  i18n: {
+    en: {
+      title: 'Click ripple effect',
+      description: 'A circular wave spreads from the click point and fades — the press is visibly accepted. It runs on transform/opacity and removes itself after the animation.',
+    },
+  },
   html: '<button class="h8n4wz-btn">Кликни по мне</button>',
   css: [
     '.h8n4wz-btn {',

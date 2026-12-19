@@ -23,6 +23,14 @@ registerEntry({
   category: 'btn',            // TODO: категория из списка выше
   title: 'Название эффекта',  // TODO: короткое, по-русски
   description: 'Что делает и где применять — текст для агента-дизайнера.', // TODO
+  // Английская версия обязательна (валидация билда); до 2 предложений про
+  // демонстрируемое действие. Теги не переводятся.
+  i18n: {
+    en: {
+      title: 'Effect name in English',  // TODO
+      description: 'Two-sentence EN copy about the demoed interaction.', // TODO
+    },
+  },
   tags: [],                   // TODO: теги для поиска, например ['кнопка', 'hover']
   weight: 'css',              // TODO: css | js | gpu | heavy
 

@@ -4,7 +4,13 @@ registerEntry({
   title: 'Каскадное появление списка (anime.js stagger)',
   tags: ['anime', 'stagger', 'list', 'timeline'],
   weight: 'js',
-  description: 'Элементы списка появляются по очереди со сдвигом — порядок читается как «визитная карточка». anime.js stagger делает это одной строкой. Применяй к карточкам фич, шагам онбординга. Библиотека 17 КБ, грузи лениво.',
+  description: 'Элементы списка появляются по очереди со сдвигом — порядок читается как визитная карточка. anime.js stagger делает это одной строкой; библиотеку 17 КБ грузи лениво.',
+  i18n: {
+    en: {
+      title: 'Staggered list reveal (anime.js stagger)',
+      description: 'List items appear one after another with a delay, so the order reads like a showreel. anime.js stagger does it in one line; lazily load the 17 KB library.',
+    },
+  },
   html: [
     '<ul class="m9d4xq-list">',
     '  <li>Собираем идею</li>',

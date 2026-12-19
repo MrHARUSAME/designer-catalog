@@ -4,7 +4,13 @@ registerEntry({
   title: 'Вращающийся куб (Three.js)',
   tags: ['three', 'webgl', '3d', 'cube'],
   weight: 'heavy',
-  description: 'Классическая WebGL-сцена: куб с рёбрами вращается в 3D. Базовый «кирпичик» для 3D-блоков: заменяй геометрию на свою модель. Только на явно запросный 3D-фон; на слабом ПК выключай. rAF и renderer.dispose() в cleanup.',
+  description: 'Куб с рёбрами вращается в 3D — базовый «кирпичик» WebGL-сцены. Заменяй геометрию на свою модель; на слабом ПК отключай — это явно запросный 3D-фон.',
+  i18n: {
+    en: {
+      title: 'Rotating cube (Three.js)',
+      description: 'A wireframe cube spins in 3D — the base brick of a WebGL scene. Swap the geometry for your own model and disable it on weak PCs; this is explicitly request-heavy 3D.',
+    },
+  },
   html: '<div class="th35x8kp-stage"></div>',
   css: [
     '.th35x8kp-stage { width: 100%; height: 170px; overflow: hidden; background: #0e1016; }',

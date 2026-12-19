@@ -4,7 +4,13 @@ registerEntry({
   title: 'Сеть частиц на canvas',
   tags: ['particles', 'network', 'canvas', 'background'],
   weight: 'js',
-  description: 'Полупрозрачные точки соединяются линиями, при наведении курсора разлетаются — «живой» технологичный фон. Применяй под hero-блоками тёмных сайтов. VANILLA canvas без библиотек; 40 частиц — лёгкая нагрузка, rAF останавливается при перемонтировании.',
+  description: 'Полупрозрачные точки соединяются линиями и разлетаются от курсора — живой техно-фон под hero-блок. Vanilla canvas: 40 частиц, rAF останавливается при перемонтировании.',
+  i18n: {
+    en: {
+      title: 'Particle network canvas',
+      description: 'Semi-transparent dots link into lines and scatter from the cursor — a living tech background for hero blocks. Vanilla canvas with 40 particles and a paused rAF on remount.',
+    },
+  },
   html: '<div class="g6q3zd-stage"><canvas class="g6q3zd-canvas"></canvas></div>',
   css: [
     '.g6q3zd-stage { position: relative; width: 100%; height: 160px; overflow: hidden; background: #0e1016; }',

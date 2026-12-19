@@ -4,7 +4,13 @@ registerEntry({
   title: 'Появление снизу при скролле',
   tags: ['reveal', 'scroll', 'intersection-observer'],
   weight: 'gpu',
-  description: 'Элементы всплывают снизу и проявляются, когда попадают в поле зрения — главный приём «живых» лендингов. IntersectionObserver, без библиотек; после срабатывания блок больше не наблюда. Только opacity/transform.',
+  description: 'Элементы всплывают снизу и проявляются, когда попадают в поле зрения — приём «живых» лендингов. IntersectionObserver без библиотек; после срабатывания блок больше не наблюда.',
+  i18n: {
+    en: {
+      title: 'Reveal from below on scroll',
+      description: 'Elements rise from below and fade in as they enter the viewport — the signature move of living landing pages. IntersectionObserver without libraries; the block is unobserved after firing.',
+    },
+  },
   html: [
     '<div class="s7m2wq-scroll">',
     '  <p class="s7m2wq-item">Прокрути этот блок вниз…</p>',

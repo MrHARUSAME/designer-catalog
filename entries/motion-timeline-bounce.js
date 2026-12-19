@@ -4,7 +4,13 @@ registerEntry({
   title: 'Таймлайн с прыжками (anime.js sequence)',
   tags: ['anime', 'timeline', 'sequence', 'bounce'],
   weight: 'js',
-  description: 'Цепочка ключевых кадров: подскок, поворот, нажатие — режиссура движения одной секвенцией. Так строят «фирменные» анимации логотипов. anime.timeline() = таймлайн с offset-ами. Библиотека 17 КБ.',
+  description: 'Цепочка ключевых кадров — подскок, поворот, нажатие — играет одной секвенцией: так строят фирменные анимации логотипов. anime.timeline() с offset-ами; библиотека 17 КБ.',
+  i18n: {
+    en: {
+      title: 'Timeline with bounces (anime.js sequence)',
+      description: 'A chain of keyframes — hop, spin, press — plays as one sequence, the way signature logo animations are built. anime.timeline() with offsets; 17 KB library.',
+    },
+  },
   html: '<div class="m2v7qa-stage"><span class="m2v7qa-chip">✦</span></div>',
   css: [
     '.m2v7qa-stage { display: flex; align-items: center; justify-content: center; height: 120px; }',

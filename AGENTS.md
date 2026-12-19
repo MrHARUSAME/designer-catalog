@@ -30,7 +30,10 @@ npm start       # catalog server on http://localhost:4173 (opens the browser)
    `_` are skipped by the build, so the template can live in `entries/`).
 2. Fill the fields: ID, title, agent-facing description, tags, weight, demo
    html/css/js. CSS selectors start with the 5-character ID code to avoid
-   demo-style collisions.
+   demo-style collisions. Every entry also carries an English translation in
+   the additive `i18n: { en: { title, description } }` map (required by the
+   build); descriptions stay ≤ 2 sentences about the demoed interaction, tags
+   are not translated.
 3. `npm run build` — validates (ID, category, weight) and rebuilds `catalog.json`.
    An invalid entry blocks the rebuild; the error names file and reason.
 4. `npm test` — must stay green.
@@ -82,17 +85,21 @@ Do not revisit these without an explicit user request:
 - v1.0.0 released (2026-12-19) — baseline: 28 effects, 14 categories, shipped
   through the release pipeline itself (tag `v1.0.0` + GitHub Release with the
   auto-generated changelog).
-- Next (v1.1.0 cycle): make the catalog bilingual (RU + EN) and expand the
-  effect catalog. Bilingual design ruling (2026-12-19, user directive:
-  «добавить английский язык со следующей версии, дальше вести на 2 языках»):
-  additive entry fields `titleEn` + `descriptionEn` next to the Russian
-  `title`/`description`; catalog format stays `version: 1` (additive, not
-  breaking → ships as a minor); build enforces both languages on every entry,
-  so the existing 28 entries get English backfilled in the same release;
-  catalog UI gets an RU/EN switch; tags stay Russian for now (English tags =
-  later candidate); README English version = later candidate. Expansion:
-  propose the per-category candidate list to the user for approval, then add
-  entries via the canonical flow. Both ship as v1.1.0.
+- Next (v1.1.0 cycle): make the catalog bilingual (RU + EN). Bilingual design
+  ruling v2 (2026-12-19, user directives, supersedes the `titleEn`/`descriptionEn`
+  suffix ruling): full-interface RU⇄EN switch with country flags (🇷🇺/🇬🇧),
+  exactly one active language persisted in localStorage; UI strings in keyed
+  dictionaries (`assets/i18n.js`), entry translations in an additive per-entry
+  `i18n: { en: { title, description } }` map — adding a future language must not
+  require rewriting hardcoded text; catalog format stays `version: 1` (additive →
+  minor); build enforces `i18n.en` on every entry (28 backfills); card
+  descriptions become visible (were empty placeholders since the first UI commit)
+  and are rewritten to max 2 sentences reflecting the demoed interaction, RU+EN;
+  tags are NOT translated (already English-technical); search haystack covers
+  both languages. Spec: `docs/superpowers/specs/2026-12-19-catalog-i18n-design.md`.
+  Expansion (+14 effects) is a separate pass after v1.1.0: propose the
+  per-category candidate list to the user for approval, then add entries via the
+  canonical flow. README English version = later candidate.
 - Deferred improvements (minor, from the v1.0.0 final review; non-blocking —
   batch into the v1.1.0 cycle): guard `build()` after the package.json rewrite
   in release.js (try/catch + friendly message); re-print the notes when

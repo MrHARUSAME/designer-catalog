@@ -4,7 +4,13 @@ registerEntry({
   title: 'Морфирующий блоб',
   tags: ['loader', 'blob', 'morph', 'css'],
   weight: 'gpu',
-  description: 'Мягкая «капля» плавно перетекает из формы в форму — живой, органичный лоадер для креативных интерфейсов. Применяй в прелоадах и пустых состояниях. border-radius + rotate, GPU-friendly.',
+  description: 'Мягкая капля плавно перетекает из формы в форму — живой органичный лоадер для прелоадов и пустых состояний. border-radius + rotate, GPU-friendly.',
+  i18n: {
+    en: {
+      title: 'Morphing blob loader',
+      description: 'A soft drop morphs fluidly from shape to shape — an organic loader for preloads and empty states. border-radius plus rotate, GPU-friendly.',
+    },
+  },
   html: '<div class="l8j3pk-blob"></div>',
   css: [
     '.l8j3pk-blob {',

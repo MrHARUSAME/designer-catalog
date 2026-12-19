@@ -4,7 +4,13 @@ registerEntry({
   title: 'Орбитальный спиннер',
   tags: ['loader', 'spinner', 'orbit', 'css'],
   weight: 'css',
-  description: 'Три точки вращаются по орбите с разными задержками — «планетарный» лоадер вместо скучного кружка. Применяй при загрузке данных и прелоадах. Только transform rotate — дёшево.',
+  description: 'Три точки вращаются по орбите с разными задержками — «планетарный» спиннер вместо скучного кружка. Только transform rotate — дёшево.',
+  i18n: {
+    en: {
+      title: 'Orbital spinner',
+      description: 'Three dots orbit with staggered delays — a planetary spinner instead of a dull circle. Transform rotate only, cheap.',
+    },
+  },
   html: [
     '<div class="l7v6xr-orbit">',
     '  <div class="l7v6xr-arm"><span class="l7v6xr-dot"></span></div>',

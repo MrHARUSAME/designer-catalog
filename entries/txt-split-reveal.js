@@ -4,7 +4,13 @@ registerEntry({
   title: 'Посимвольное появление заголовка',
   tags: ['split', 'reveal', 'typography', 'js'],
   weight: 'gpu',
-  description: 'Заголовок разбивается на буквы, и они всплывают по очереди с лёгким сдвигом — «кинематографичный» вход текста. Применяй на hero-заголовках и крупных акцентах. Только opacity/transform, без библиотек.',
+  description: 'Заголовок разбивается на буквы, и они всплывают по очереди — кинематографичный вход текста. Только opacity/transform, задержки считаются по индексам символов.',
+  i18n: {
+    en: {
+      title: 'Per-character title reveal',
+      description: 'The headline splits into letters that pop in one after another — a cinematic text entrance. Opacity/transform only, with per-letter delays.',
+    },
+  },
   html: '<h2 class="t2n5kw-title">Слово за словом</h2>',
   css: [
     '.t2n5kw-title {',

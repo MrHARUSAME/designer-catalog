@@ -4,7 +4,13 @@ registerEntry({
   title: 'Заливка кнопки при наведении',
   tags: ['button', 'hover', 'fill', 'css'],
   weight: 'css',
-  description: 'Фон кнопки заполняется цветом слева направо при наведении курсора. Чистый CSS, анимация на transform (GPU), почти нулевая стоимость. Применяй на главных кнопках действия: «Сканировать», «Купить», «Начать».',
+  description: 'Фон кнопки заполняется цветом слева направо при наведении курсора. Чистый CSS на transform — почти нулевая стоимость.',
+  i18n: {
+    en: {
+      title: 'Button fill on hover',
+      description: 'The button fill sweeps in from left to right as the cursor hovers it. Pure CSS on transform — near-zero cost.',
+    },
+  },
   html: '<button class="b47k2q-btn">Наведи на меня</button>',
   css: [
     '.b47k2q-btn {',

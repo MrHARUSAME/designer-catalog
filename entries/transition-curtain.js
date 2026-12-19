@@ -4,7 +4,13 @@ registerEntry({
   title: 'Шторка между экранами',
   tags: ['curtain', 'wipe', 'transition', 'page'],
   weight: 'gpu',
-  description: 'Полоса-«шторка» закрывает экран слева направо, под ней меняется контент, и шторка уходит вправо — dramaturgичный переход как в кино. Применяй между экранами онбординга или между разделами. Только transform scaleX.',
+  description: 'Шторка закрывает экран слева направо, под ней меняется контент, и шторка уходит вправо — dramaturgичный переход как в кино. Только transform scaleX.',
+  i18n: {
+    en: {
+      title: 'Curtain transition between screens',
+      description: 'A curtain closes left to right, the content swaps underneath, then it sweeps away right — a cinematic screen change. Transform scaleX only.',
+    },
+  },
   html: [
     '<div class="x4k9nz-demo">',
     '  <div class="x4k9nz-panel x4k9nz-on"><span>Экран 1</span></div>',

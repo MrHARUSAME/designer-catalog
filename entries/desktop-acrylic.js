@@ -4,7 +4,13 @@ registerEntry({
   title: 'Акрильная панель (эмуляция Fluent Acrylic)',
   tags: ['desktop', 'acrylic', 'fluent', 'mica', 'blur'],
   weight: 'gpu',
-  description: 'Матовое «акриловое» стекло Windows-приложений: размытие + лёгкий шум + светлая кромка. В вебе — backdrop-filter; в десктопе — PyQt-Fluent-Widgets (Acrylic/Mica), WinUI Mica, Electron с vibrancy. Применяй на боковых панелях и модалках.',
+  description: 'Матовое акриловое стекло Windows-приложений: размытие, лёгкий шум и светлая кромка. В вебе — backdrop-filter; в десктопе — Fluent Acrylic/Mica или Electron с vibrancy.',
+  i18n: {
+    en: {
+      title: 'Acrylic panel (Fluent Acrylic emulation)',
+      description: 'The matte acrylic glass of Windows apps: blur, light noise and a bright edge. On the web it is backdrop-filter; on desktop, Fluent Acrylic/Mica or Electron with vibrancy.',
+    },
+  },
   html: [
     '<div class="d2k8vn-stage">',
     '  <div class="d2k8vn-acrylic">',

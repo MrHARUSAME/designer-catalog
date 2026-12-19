@@ -4,7 +4,13 @@ registerEntry({
   title: 'Кроссфейд между панелями',
   tags: ['crossfade', 'opacity', 'transition'],
   weight: 'gpu',
-  description: 'Две панели плавно перетекают друг в друга по прозрачности — самый мягкий и ненавязчивый переход. Применяй для смены состояний одного экрана (табы, режимы, до/после). Только opacity.',
+  description: 'Две панели плавно перетекают друг в друга по прозрачности — самый мягкий переход между состояниями экрана. Только opacity.',
+  i18n: {
+    en: {
+      title: 'Crossfade between panels',
+      description: 'Two panels melt into each other through opacity — the softest transition between screen states. Opacity only.',
+    },
+  },
   html: [
     '<div class="x9d2ft-demo">',
     '  <div class="x9d2ft-panel x9d2ft-on"><span>Панель A</span></div>',
