@@ -9,6 +9,9 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font: 15px/1.5 system-ui, 'Segoe UI', sans-serif;
@@ -300,4 +303,23 @@ body.home .layout { grid-template-columns: 1fr; }
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; }
   #sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+}
+/* sticky footer: page is a 100vh flex column, margin-top:auto pins the
+   footer to the bottom of the document (not position:fixed to the monitor) */
+#site-footer {
+  margin-top: auto; flex-shrink: 0;
+  height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font: 400 12px system-ui, 'Segoe UI', sans-serif;
+}
+.site-footer-line { display: flex; align-items: center; white-space: nowrap; }
+/* «|» separator with ~3mm (12px) air on each side */
+.site-footer-sep { margin: 0 12px; opacity: .7; }
+#site-footer a { color: var(--muted); text-decoration: none; }
+#site-footer a:hover { color: var(--accent); }
+@media (max-width: 560px) {
+  #site-footer { height: auto; padding: 8px 12px; }
+  .site-footer-line { flex-wrap: wrap; white-space: normal; justify-content: center; }
 }

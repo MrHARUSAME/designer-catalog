@@ -537,6 +537,40 @@ search.addEventListener('keydown', (e) => {
 
 window.addEventListener('hashchange', render);
 
+/* ---------- footer scramble loop (port of #t9v3mc) ---------- */
+const FOOTER_GLYPHS = "░▒▓<>#%&$@!?/\\|_-=+*";
+const FOOTER_LOOP_MS = 30000;
+let footerScrambleTimer = 0;
+let footerTargets = [];
+
+function footerScramble() {
+  if (!footerTargets.length) return;
+  clearInterval(footerScrambleTimer);
+  let frame = 0;
+  footerScrambleTimer = setInterval(() => {
+    frame++;
+    const settled = Math.floor(frame / 3);
+    let allSettled = true;
+    for (const { el, word } of footerTargets) {
+      let out = '';
+      for (let i = 0; i < word.length; i++) {
+        if (i < settled || word[i] === ' ') out += word[i];
+        else out += FOOTER_GLYPHS[Math.floor(Math.random() * FOOTER_GLYPHS.length)];
+      }
+      el.textContent = out;
+      if (settled < word.length) allSettled = false;
+    }
+    if (allSettled) clearInterval(footerScrambleTimer);
+  }, 40);
+}
+
+function initFooterScramble() {
+  footerTargets = Array.from(document.querySelectorAll('#site-footer [data-scramble]'))
+    .map((el) => ({ el, word: el.textContent.trim() }));
+  document.getElementById('site-footer').addEventListener('pointerenter', footerScramble);
+  setInterval(footerScramble, FOOTER_LOOP_MS);
+}
+
 (async function init() {
   initLang();
   renderLangSwitch();
@@ -552,6 +586,10 @@ window.addEventListener('hashchange', render);
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     catalog = await res.json();
+    document.getElementById('site-version').textContent =
+      'DESIGNER CATALOG - v' + catalog.catalogVersion;
+    initFooterScramble();
+    footerScramble();
     render();
   } catch (err) {
     const note = document.createElement('div');
