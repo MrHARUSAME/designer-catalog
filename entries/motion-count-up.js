@@ -1,0 +1,41 @@
+registerEntry({
+  id: '#m9qetu',
+  category: 'motion',
+  title: 'Счётчик чисел (anime.js)',
+  tags: ['anime', 'counter', 'number', 'stat', 'js'],
+  weight: 'js',
+  description: 'Большое число доезжает до цели за полторы секунды — готовый счётчик для лендинга. anime.js анимирует прокси-объект с round: 1, а текст пишется в update.',
+  i18n: {
+    en: {
+      title: 'Count-up number (anime.js)',
+      description: 'A big number counts up to its target in a second and a half — a ready stat counter for landing pages. anime.js animates a proxy object with round: 1 while the text is written in update.',
+      demo: { label: 'Orders shipped', errLib: 'anime.js is not loaded' },
+    },
+  },
+  demo: { label: 'Заказов собрано', errLib: 'anime.js не загружен' },
+  html: [
+    '<div class="m9qetu-stat">',
+    '  <span class="m9qetu-num">0</span>',
+    '  <span class="m9qetu-label">{{label}}</span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.m9qetu-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; }',
+    '.m9qetu-num { color: #ffd166; font: 800 54px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }',
+    '.m9qetu-label { color: #8a8f9c; font-size: 14px; }',
+  ].join('\n'),
+  js: [
+    'if (!window.anime) throw new Error(d.errLib);',
+    "const num = root.querySelector('.m9qetu-num');",
+    'const obj = { v: 0 };',
+    'const anim = anime({',
+    '  targets: obj,',
+    '  v: 128,',
+    '  round: 1,',
+    '  duration: 1600,',
+    '  easing: "easeOutExpo",',
+    '  update: () => { num.textContent = obj.v; },',
+    '});',
+    'return () => { anim.pause(); };',
+  ].join('\n'),
+});
