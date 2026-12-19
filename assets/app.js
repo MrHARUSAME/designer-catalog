@@ -6,8 +6,12 @@ const CATEGORY_ORDER = ['btn', 'hover', 'txt', 'card', 'bg', '3d', 'scroll', 'tr
 
 const PAGES = [{ id: 'all' }, ...CATEGORY_ORDER.map((c) => ({ id: c }))];
 
-// Country flags for the language switcher (one per supported language).
-const FLAGS = { ru: '🇷🇺', en: '🇬🇧' };
+// Inline SVG flags: regional-indicator emoji have no glyph font on Windows
+// (they degrade to the letters "RU"/"GB"), so the switcher draws them itself.
+const FLAGS = {
+  ru: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.34" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.66" width="24" height="5.34" fill="#d52b1e"/></svg>',
+  en: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g fill="#b22234"><rect width="24" height="1.23"/><rect y="2.46" width="24" height="1.23"/><rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/><rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/><rect y="14.77" width="24" height="1.23"/></g><rect width="9.6" height="8.61" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.4" r=".55"/><circle cx="4" cy="1.4" r=".55"/><circle cx="6.4" cy="1.4" r=".55"/><circle cx="8.8" cy="1.4" r=".55"/><circle cx="2.8" cy="3.3" r=".55"/><circle cx="5.2" cy="3.3" r=".55"/><circle cx="7.6" cy="3.3" r=".55"/><circle cx="1.6" cy="5.2" r=".55"/><circle cx="4" cy="5.2" r=".55"/><circle cx="6.4" cy="5.2" r=".55"/><circle cx="8.8" cy="5.2" r=".55"/><circle cx="2.8" cy="7.1" r=".55"/><circle cx="5.2" cy="7.1" r=".55"/><circle cx="7.6" cy="7.1" r=".55"/></g></svg>',
+};
 
 const sidebar = document.getElementById('sidebar');
 const view = document.getElementById('view');
@@ -158,7 +162,7 @@ function renderLangSwitch() {
     b.setAttribute('aria-pressed', String(code === lang()));
     const flag = document.createElement('span');
     flag.className = 'lang-flag';
-    flag.textContent = FLAGS[code];
+    flag.innerHTML = FLAGS[code];
     b.append(flag, code.toUpperCase());
     b.addEventListener('click', () => setLang(code));
     box.appendChild(b);

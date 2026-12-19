@@ -52,7 +52,8 @@ body {
 }
 .lang-btn:hover { color: var(--text); }
 .lang-btn.active { background: var(--accent); color: #0b0c10; }
-.lang-flag { font-size: 13px; }
+.lang-flag { display: inline-flex; }
+.lang-flag svg { display: block; width: 16px; height: 11px; border-radius: 2px; }
 .layout {
   display: grid;
   grid-template-columns: 220px 1fr;
