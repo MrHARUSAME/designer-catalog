@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.3.0",
-  "generated": "2026-12-19T19:35:41.184Z",
+  "generated": "2026-12-19T19:39:43.042Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -217,6 +217,29 @@
       },
       "html": "<div class=\"g3z7mk-stage\"><span class=\"g3z7mk-label\">{{label}}</span></div>",
       "css": ".g3z7mk-stage {\n  position: relative; width: 100%; height: 160px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: linear-gradient(135deg, #1b1e27, #14161c);\n}\n.g3z7mk-stage::after {\n  content: \"\"; position: absolute; inset: -60%; pointer-events: none;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.55'/></svg>\");\n  opacity: .07;\n  animation: g3z7mk-noise .6s steps(4) infinite;\n}\n.g3z7mk-label { color: #9aa0ae; font-size: 14px; }\n@keyframes g3z7mk-noise {\n  0% { transform: translate(0, 0); }\n  25% { transform: translate(-2%, 3%); }\n  50% { transform: translate(3%, -2%); }\n  75% { transform: translate(-3%, -3%); }\n  100% { transform: translate(2%, 2%); }\n}",
+      "js": null
+    },
+    {
+      "id": "#gw5k8n",
+      "slug": "bg-layered-waves",
+      "category": "bg",
+      "title": "Слоистые волны",
+      "tags": [
+        "background",
+        "waves",
+        "blob",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Три гигантских скруглённых слоя медленно вращаются внутри маски сцены — их края колышутся, как волны. Чистый CSS, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Layered waves",
+          "description": "Three giant rounded layers slowly rotate inside a masked stage — their edges sway like waves. Pure CSS, no JS."
+        }
+      },
+      "html": "<div class=\"w5k8n-stage\">\n  <span class=\"w5k8n-wave w5k8n-wave-1\"></span>\n  <span class=\"w5k8n-wave w5k8n-wave-2\"></span>\n  <span class=\"w5k8n-wave w5k8n-wave-3\"></span>\n</div>",
+      "css": ".w5k8n-stage {\n  position: relative; overflow: hidden; width: 100%; height: 170px;\n  border-radius: 8px; background: linear-gradient(180deg, #0b1220, #111c33);\n}\n.w5k8n-wave {\n  position: absolute; left: 50%; aspect-ratio: 1; width: 190%;\n  border-radius: 38%;\n  will-change: transform;\n}\n.w5k8n-wave-1 { bottom: -78%; background: rgba(99, 102, 241, .28); animation: w5k8n-spin 16s linear infinite; }\n.w5k8n-wave-2 { bottom: -72%; background: rgba(56, 189, 248, .24); animation: w5k8n-spin 12s linear infinite reverse; }\n.w5k8n-wave-3 { bottom: -66%; background: rgba(125, 211, 252, .2); animation: w5k8n-spin 8s linear infinite; }\n@keyframes w5k8n-spin {\n  from { transform: translateX(-50%) rotate(0deg); }\n  to { transform: translateX(-50%) rotate(360deg); }\n}",
       "js": null
     },
     {
@@ -769,6 +792,35 @@
       "js": null
     },
     {
+      "id": "#fm3k7q",
+      "slug": "form-password-meter",
+      "category": "form",
+      "title": "Метр силы пароля",
+      "tags": [
+        "form",
+        "input",
+        "password",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Полоса под полем растёт и меняет цвет по длине пароля, цифрам и спецсимволам. Чистый JS: listener снимается при перемонтировании.",
+      "i18n": {
+        "en": {
+          "title": "Password strength meter",
+          "description": "A bar under the field grows and changes color with password length, digits and symbols. Pure JS: the listener is removed on remount.",
+          "demo": {
+            "label": "Password"
+          }
+        }
+      },
+      "demo": {
+        "label": "Пароль"
+      },
+      "html": "<div class=\"m3k7q-stage\">\n  <label class=\"m3k7q-field\">\n    <span class=\"m3k7q-label\">{{label}}</span>\n    <input class=\"m3k7q-input\" type=\"password\" placeholder=\"••••••••\" autocomplete=\"off\">\n    <span class=\"m3k7q-track\"><span class=\"m3k7q-fill\" data-level=\"0\"></span></span>\n  </label>\n</div>",
+      "css": ".m3k7q-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.m3k7q-field { width: 220px; display: flex; flex-direction: column; gap: 8px; }\n.m3k7q-label { color: #8b93a7; font: 500 12px system-ui, sans-serif; }\n.m3k7q-input {\n  padding: 10px 12px; border-radius: 8px; border: 1px solid #2a2f3d;\n  background: #14161c; color: #e8ecf5; outline: none;\n  font: 500 14px system-ui, sans-serif;\n}\n.m3k7q-input:focus { border-color: #7dd3fc; }\n.m3k7q-track { height: 6px; border-radius: 3px; background: #1c202b; overflow: hidden; }\n.m3k7q-fill {\n  display: block; height: 100%; width: 0; border-radius: 3px;\n  background: #fb7185; transition: width .35s ease, background-color .35s ease;\n}\n.m3k7q-fill[data-level=\"1\"] { width: 25%; background: #fb7185; }\n.m3k7q-fill[data-level=\"2\"] { width: 50%; background: #fbbf24; }\n.m3k7q-fill[data-level=\"3\"] { width: 75%; background: #a3e635; }\n.m3k7q-fill[data-level=\"4\"] { width: 100%; background: #ffd166; }",
+      "js": "const input = root.querySelector(\".m3k7q-input\");\nconst fill = root.querySelector(\".m3k7q-fill\");\nfunction score(v) {\n  let s = 0;\n  if (v.length >= 8) s++;\n  if (v.length >= 12) s++;\n  if (/\\d/.test(v)) s++;\n  if (/[^a-zA-Z0-9]/.test(v)) s++;\n  return v ? Math.min(s, 4) : 0;\n}\nfunction onInput() {\n  fill.dataset.level = String(score(input.value));\n}\ninput.addEventListener(\"input\", onInput);\nreturn () => input.removeEventListener(\"input\", onInput);"
+    },
+    {
       "id": "#f3v7we",
       "slug": "form-shake-error",
       "category": "form",
@@ -859,6 +911,35 @@
       "js": null
     },
     {
+      "id": "#vq7s2m",
+      "slug": "fx-cursor-spotlight",
+      "category": "fx",
+      "title": "Прожектор за курсором",
+      "tags": [
+        "spotlight",
+        "mask",
+        "cursor",
+        "js"
+      ],
+      "weight": "js",
+      "description": "Тёмная сцена, но под курсором прорезается яркий слой — radial-gradient маска следует за курсором через CSS-переменные. При выходе курсора маска гаснет.",
+      "i18n": {
+        "en": {
+          "title": "Cursor spotlight",
+          "description": "A dark stage, but a bright layer shows through under the cursor — a radial-gradient mask follows the pointer via CSS variables. The mask fades out when the cursor leaves.",
+          "demo": {
+            "hint": "Move your cursor"
+          }
+        }
+      },
+      "demo": {
+        "hint": "Проведите курсором"
+      },
+      "html": "<div class=\"q7s2m-stage\">\n  <div class=\"q7s2m-color\"></div>\n  <div class=\"q7s2m-hint\">{{hint}}</div>\n</div>",
+      "css": ".q7s2m-stage {\n  position: relative; overflow: hidden; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016; cursor: crosshair;\n}\n.q7s2m-color {\n  position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease;\n  background: conic-gradient(from 210deg at 35% 40%, #ffd166, #fb7185, #c4b5fd, #7dd3fc, #a3e635, #ffd166);\n  -webkit-mask-image: radial-gradient(circle 90px at var(--sx, 50%) var(--sy, 50%), #000 40%, transparent 70%);\n  mask-image: radial-gradient(circle 90px at var(--sx, 50%) var(--sy, 50%), #000 40%, transparent 70%);\n}\n.q7s2m-color::after {\n  content: \"\"; position: absolute; inset: 0;\n  background:\n    repeating-linear-gradient(0deg, rgba(14, 16, 22, .35) 0 1px, transparent 1px 22px),\n    repeating-linear-gradient(90deg, rgba(14, 16, 22, .35) 0 1px, transparent 1px 22px);\n}\n.q7s2m-stage.lit .q7s2m-color { opacity: 1; }\n.q7s2m-hint {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  color: #8b93a7; font: 500 13px system-ui, sans-serif;\n  pointer-events: none; transition: opacity .3s ease;\n}\n.q7s2m-stage.lit .q7s2m-hint { opacity: 0; }",
+      "js": "const stage = root.querySelector(\".q7s2m-stage\");\nfunction onMove(ev) {\n  const r = stage.getBoundingClientRect();\n  stage.style.setProperty(\"--sx\", (ev.clientX - r.left) + \"px\");\n  stage.style.setProperty(\"--sy\", (ev.clientY - r.top) + \"px\");\n  stage.classList.add(\"lit\");\n}\nfunction onLeave() {\n  stage.classList.remove(\"lit\");\n}\nstage.addEventListener(\"pointermove\", onMove);\nstage.addEventListener(\"pointerleave\", onLeave);\nreturn () => {\n  stage.removeEventListener(\"pointermove\", onMove);\n  stage.removeEventListener(\"pointerleave\", onLeave);\n};"
+    },
+    {
       "id": "#v8t5hs",
       "slug": "fx-glass-card",
       "category": "fx",
@@ -945,6 +1026,35 @@
       },
       "html": "<h2 class=\"v982bf-text\">{{title}}</h2>",
       "css": ".v982bf-text {\n  margin: 0; font: 800 30px/1.25 system-ui, sans-serif;\n  background: linear-gradient(90deg, #ffd166, #ef476f, #06d6a0, #ffd166);\n  background-size: 200% 100%;\n  -webkit-background-clip: text; background-clip: text;\n  color: transparent;\n  animation: v982bf-slide 6s linear infinite;\n}\n@keyframes v982bf-slide { to { background-position: 200% 0; } }",
+      "js": null
+    },
+    {
+      "id": "#hv4k8m",
+      "slug": "hover-clip-wipe",
+      "category": "hover",
+      "title": "Клип-вор: ч/б → цвет",
+      "tags": [
+        "hover",
+        "clip-path",
+        "reveal",
+        "css"
+      ],
+      "weight": "css",
+      "description": "При наведении ч/б-шторка уезжает вверх, открывая цветное «фото». Один CSS-transition на clip-path, без JS.",
+      "i18n": {
+        "en": {
+          "title": "Clip wipe: B&W to color",
+          "description": "On hover a black-and-white curtain slides up, revealing the color «photo». One CSS transition on clip-path, no JS.",
+          "demo": {
+            "title": "Mountains"
+          }
+        }
+      },
+      "demo": {
+        "title": "Горы"
+      },
+      "html": "<div class=\"v4k8m-stage\">\n  <figure class=\"v4k8m-fig\">\n    <span class=\"v4k8m-color\"></span>\n    <span class=\"v4k8m-gray\"></span>\n    <figcaption class=\"v4k8m-cap\">{{title}}</figcaption>\n  </figure>\n</div>",
+      "css": ".v4k8m-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.v4k8m-fig {\n  position: relative; width: 250px; height: 138px; margin: 0;\n  border-radius: 10px; overflow: hidden; cursor: pointer;\n}\n.v4k8m-color, .v4k8m-gray { position: absolute; inset: 0; }\n.v4k8m-color {\n  background:\n    radial-gradient(circle 26px at 72% 24%, #fff7d6 0 60%, rgba(255, 247, 214, 0) 100%),\n    linear-gradient(165deg, #fbbf24 0%, #fb7185 38%, #7dd3fc 72%, #a3e635 100%);\n}\n.v4k8m-gray {\n  background:\n    radial-gradient(circle 26px at 72% 24%, #fff7d6 0 60%, rgba(255, 247, 214, 0) 100%),\n    linear-gradient(165deg, #fbbf24 0%, #fb7185 38%, #7dd3fc 72%, #a3e635 100%);\n  filter: grayscale(1) brightness(.8);\n  clip-path: inset(0 0 0 0);\n  transition: clip-path .8s cubic-bezier(.7, 0, .2, 1);\n}\n.v4k8m-fig:hover .v4k8m-gray { clip-path: inset(0 0 100% 0); }\n.v4k8m-cap {\n  position: absolute; left: 12px; bottom: 10px; z-index: 2;\n  color: #fff; font: 600 14px system-ui, sans-serif;\n  text-shadow: 0 1px 6px rgba(0, 0, 0, .55);\n}",
       "js": null
     },
     {
