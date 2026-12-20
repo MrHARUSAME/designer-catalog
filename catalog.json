@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T14:39:59.670Z",
+  "generated": "2026-12-20T14:44:18.150Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2932,7 +2932,7 @@
         "text": "Внимание"
       },
       "html": "<div class=\"t6k8ms-surface\">\n  <span class=\"t6k8ms-head\">{{text}}</span>\n</div>",
-      "css": ".t6k8ms-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.t6k8ms-head {\n  display: inline-block; margin: 0;\n  font-size: 26px; font-weight: 800; letter-spacing: .02em;\n  color: #23263a;\n  animation: t6k8ms-pop .6s ease both;\n}\n@keyframes t6k8ms-pop {\n  0% {\n    text-shadow: 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555;\n    transform: translate(-8px, 8px);\n  }\n  100% {\n    text-shadow: 1px -1px #555555, 2px -2px #555555, 3px -3px #555555, 4px -4px #555555, 5px -5px #555555, 6px -6px #555555, 7px -7px #555555, 8px -8px #555555;\n    transform: translate(0, 0);\n  }\n}",
+      "css": ".t6k8ms-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.t6k8ms-head {\n  display: inline-block; margin: 0;\n  font-size: 26px; font-weight: 800; letter-spacing: .02em;\n  color: #23263a;\n  animation: t6k8ms-pop .6s ease both;\n}\n@keyframes t6k8ms-pop {\n  0% {\n    text-shadow: 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555;\n    transform: translate(8px, -8px);\n  }\n  100% {\n    text-shadow: 1px -1px #555555, 2px -2px #555555, 3px -3px #555555, 4px -4px #555555, 5px -5px #555555, 6px -6px #555555, 7px -7px #555555, 8px -8px #555555;\n    transform: translate(0, 0);\n  }\n}",
       "js": null
     },
     {
