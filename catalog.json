@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:43:52.647Z",
+  "generated": "2026-12-20T12:49:01.178Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2038,6 +2038,39 @@
       "js": "const scroll = root.querySelector(\".s7k4v-scroll\");\nconst items = Array.from(root.querySelectorAll(\".s7k4v-item\"));\nconst secs = Array.from(root.querySelectorAll(\".s7k4v-sec\"));\nfunction onScroll() {\n  const top = scroll.getBoundingClientRect().top;\n  let active = 0;\n  for (let i = 0; i < secs.length; i++) {\n    if (secs[i].getBoundingClientRect().top - top <= 24) active = i;\n  }\n  if (scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2) active = secs.length - 1;\n  items.forEach((it, i) => it.classList.toggle(\"active\", i === active));\n}\nscroll.addEventListener(\"scroll\", onScroll, { passive: true });\nonScroll();\nreturn () => scroll.removeEventListener(\"scroll\", onScroll);"
     },
     {
+      "id": "#n8k4ms",
+      "slug": "nav-slide-in",
+      "category": "nav",
+      "title": "Чистый въезд меню",
+      "tags": [
+        "nav",
+        "dropdown",
+        "slide",
+        "entrance"
+      ],
+      "weight": "css",
+      "description": "Панель выпадающего меню въезжает слева без перекосов — спокойный, деловой вариант появления. В отличие от искривлённых входов, здесь только сдвиг и проявление.",
+      "i18n": {
+        "en": {
+          "title": "Clean menu slide-in",
+          "description": "The dropdown panel slides in from the left without any skew — a calm, business-like entrance. Unlike skewed entrances, this is pure shift and fade.",
+          "demo": {
+            "a": "Profile",
+            "b": "Settings",
+            "c": "Sign out"
+          }
+        }
+      },
+      "demo": {
+        "a": "Профиль",
+        "b": "Настройки",
+        "c": "Выход"
+      },
+      "html": "<div class=\"n8k4ms-menu\">\n  <span class=\"n8k4ms-item\">{{a}}</span>\n  <span class=\"n8k4ms-item\">{{b}}</span>\n  <span class=\"n8k4ms-item n8k4ms-item-accent\">{{c}}</span>\n</div>",
+      "css": ".n8k4ms-menu {\n  display: flex; flex-direction: column; min-width: 180px;\n  border-radius: 12px; border: 1px solid #2a2f3a;\n  background: #161a24; overflow: hidden;\n  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);\n  animation: n8k4ms-slide-in .6s ease-out both;\n}\n.n8k4ms-item {\n  padding: 11px 18px; color: #c8ccd8; font-size: 14px;\n  border-bottom: 1px solid #222733;\n}\n.n8k4ms-item:last-child { border-bottom: 0; }\n.n8k4ms-item-accent { color: #ff9db1; }\n@keyframes n8k4ms-slide-in {\n  0% { transform: translateX(-100%); opacity: 0; }\n  100% { transform: translateX(0); opacity: 1; }\n}",
+      "js": null
+    },
+    {
       "id": "#n5w2tc",
       "slug": "nav-underline-slide",
       "category": "nav",
@@ -2233,6 +2266,29 @@
       "js": "const demo = root.querySelector('.s2m7vh-demo');\nconst head = root.querySelector('.s2m7vh-head');\nfunction onScroll() {\n  head.classList.toggle('s2m7vh-shrunk', demo.scrollTop > 24);\n}\ndemo.addEventListener('scroll', onScroll, { passive: true });\nreturn () => {\n  demo.removeEventListener('scroll', onScroll);\n};"
     },
     {
+      "id": "#s6k4vn",
+      "slug": "scroll-soft-in",
+      "category": "scroll",
+      "title": "Мягкий въезд снизу",
+      "tags": [
+        "scroll",
+        "reveal",
+        "blur",
+        "stretch"
+      ],
+      "weight": "js",
+      "description": "Элемент всплывает снизу растянутым и размытым, затем собирается в резкий — мягкий reveal при прокрутке. Срабатывает один раз, когда элемент попадает в поле зрения.",
+      "i18n": {
+        "en": {
+          "title": "Soft slide-up reveal",
+          "description": "The element rises from below stretched and blurred, then gathers into sharpness — a soft reveal on scroll. It fires once, when the element enters the viewport."
+        }
+      },
+      "html": "<div class=\"s6k4vn-scroller\">\n  <span class=\"s6k4vn-item\"><i class=\"s6k4vn-bar\"></i><i class=\"s6k4vn-bar s6k4vn-bar-short\"></i></span>\n  <span class=\"s6k4vn-item s6k4vn-item-tall\"><i class=\"s6k4vn-bar\"></i><i class=\"s6k4vn-bar s6k4vn-bar-short\"></i></span>\n  <span class=\"s6k4vn-item\"><i class=\"s6k4vn-bar\"></i><i class=\"s6k4vn-bar s6k4vn-bar-short\"></i></span>\n</div>",
+      "css": ".s6k4vn-scroller {\n  width: min(280px, 100%); height: 190px; overflow-y: auto;\n  display: flex; flex-direction: column; gap: 14px;\n  padding: 14px; border-radius: 12px;\n  border: 1px solid #2a2f3a; background: #12141c;\n}\n.s6k4vn-item {\n  display: block; padding: 14px; border-radius: 10px;\n  border: 1px solid #262b38; background: #1a1e2a;\n  opacity: 0;\n}\n.s6k4vn-item-tall { min-height: 120px; }\n.s6k4vn-bar { display: block; height: 9px; border-radius: 5px; background: #2c3140; }\n.s6k4vn-bar-short { width: 55%; margin-top: 9px; background: linear-gradient(90deg, #6a5cff, #4c8dff); }\n.s6k4vn-item.in { animation: s6k4vn-soft-in .9s ease both; }\n@keyframes s6k4vn-soft-in {\n  0% {\n    transform: translateY(1000px) scaleY(2.5) scaleX(.2);\n    transform-origin: 50% 100%;\n    filter: blur(40px);\n    opacity: 0;\n  }\n  100% {\n    transform: translateY(0) scaleY(1) scaleX(1);\n    transform-origin: 50% 50%;\n    filter: blur(0);\n    opacity: 1;\n  }\n}",
+      "js": "const scroller = root.querySelector('.s6k4vn-scroller');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add('in');\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .35 });\nscroller.querySelectorAll('.s6k4vn-item').forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
+    },
+    {
       "id": "#sk3m7v",
       "slug": "scroll-sticky-stack",
       "category": "scroll",
@@ -2392,6 +2448,29 @@
       },
       "html": "<label class=\"x7h4kq-flip\">\n  <input type=\"checkbox\" class=\"x7h4kq-input\">\n  <div class=\"x7h4kq-scene\">\n    <div class=\"x7h4kq-inner\">\n      <div class=\"x7h4kq-face x7h4kq-front\">{{front}}</div>\n      <div class=\"x7h4kq-face x7h4kq-back\">{{back}}</div>\n    </div>\n  </div>\n</label>",
       "css": ".x7h4kq-flip { display: block; width: 100%; cursor: pointer; }\n.x7h4kq-input { position: absolute; opacity: 0; pointer-events: none; }\n.x7h4kq-scene { position: relative; width: 100%; height: 170px; perspective: 800px; }\n.x7h4kq-inner {\n  position: absolute; inset: 0; transform-style: preserve-3d;\n  transition: transform .7s cubic-bezier(.4, .1, .2, 1);\n}\n.x7h4kq-input:checked ~ .x7h4kq-scene .x7h4kq-inner { transform: rotateY(180deg); }\n.x7h4kq-face {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  border-radius: 10px; backface-visibility: hidden;\n  font: 600 16px system-ui, sans-serif; color: #0b0c10;\n}\n.x7h4kq-front { background: linear-gradient(160deg, #ffd166, #e8a63e); }\n.x7h4kq-back {\n  background: linear-gradient(160deg, #7dd3fc, #4fb3e8);\n  transform: rotateY(180deg);\n}",
+      "js": null
+    },
+    {
+      "id": "#x4k8ms",
+      "slug": "transition-puff-out",
+      "category": "transition",
+      "title": "Растворение в дымке",
+      "tags": [
+        "transition",
+        "exit",
+        "blur",
+        "dissolve"
+      ],
+      "weight": "css",
+      "description": "Элемент растёт в масштабе, теряет резкость и растворяется — мягкий выход без поворотов и сдвигов. Уместен для всплывающих подсказок и тостов.",
+      "i18n": {
+        "en": {
+          "title": "Dissolve into mist",
+          "description": "The element grows in scale, loses sharpness and dissolves — a gentle exit without rotations or shifts. Suited to tooltips and toasts."
+        }
+      },
+      "html": "<div class=\"x4k8ms-toast\">\n  <span class=\"x4k8ms-dot\"></span>\n  <span class=\"x4k8ms-line\"></span>\n</div>",
+      "css": ".x4k8ms-toast {\n  display: inline-flex; align-items: center; gap: 12px;\n  padding: 12px 20px; border-radius: 12px;\n  border: 1px solid #2a2f3a; background: #1a1e2a;\n  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);\n  animation: x4k8ms-puff-out .9s ease both;\n}\n.x4k8ms-dot { width: 10px; height: 10px; border-radius: 50%; background: #7ddc6f; }\n.x4k8ms-line { display: block; width: 120px; height: 9px; border-radius: 5px; background: #2c3140; }\n@keyframes x4k8ms-puff-out {\n  0% { transform: scale(1); filter: blur(0); opacity: 1; }\n  100% { transform: scale(2); filter: blur(4px); opacity: 0; }\n}",
       "js": null
     },
     {

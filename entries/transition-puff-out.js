@@ -1,0 +1,37 @@
+registerEntry({
+  id: '#x4k8ms',
+  category: 'transition',
+  title: 'Растворение в дымке',
+  tags: ['transition', 'exit', 'blur', 'dissolve'],
+  weight: 'css',
+  description: 'Элемент растёт в масштабе, теряет резкость и растворяется — мягкий выход без поворотов и сдвигов. Уместен для всплывающих подсказок и тостов.',
+  i18n: {
+    en: {
+      title: 'Dissolve into mist',
+      description: 'The element grows in scale, loses sharpness and dissolves — a gentle exit without rotations or shifts. Suited to tooltips and toasts.',
+    },
+  },
+  demo: null,
+  html: [
+    '<div class="x4k8ms-toast">',
+    '  <span class="x4k8ms-dot"></span>',
+    '  <span class="x4k8ms-line"></span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.x4k8ms-toast {',
+    '  display: inline-flex; align-items: center; gap: 12px;',
+    '  padding: 12px 20px; border-radius: 12px;',
+    '  border: 1px solid #2a2f3a; background: #1a1e2a;',
+    '  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);',
+    '  animation: x4k8ms-puff-out .9s ease both;',
+    '}',
+    '.x4k8ms-dot { width: 10px; height: 10px; border-radius: 50%; background: #7ddc6f; }',
+    '.x4k8ms-line { display: block; width: 120px; height: 9px; border-radius: 5px; background: #2c3140; }',
+    '@keyframes x4k8ms-puff-out {',
+    '  0% { transform: scale(1); filter: blur(0); opacity: 1; }',
+    '  100% { transform: scale(2); filter: blur(4px); opacity: 0; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});
