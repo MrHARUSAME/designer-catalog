@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:33:28.804Z",
+  "generated": "2026-12-20T12:38:58.144Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -804,6 +804,29 @@
       "js": null
     },
     {
+      "id": "#d7k4mn",
+      "slug": "desktop-door-swing",
+      "category": "desktop",
+      "title": "Дверца распахивается",
+      "tags": [
+        "panel",
+        "door",
+        "exit",
+        "theatrical"
+      ],
+      "weight": "css",
+      "description": "Панель распахивается влево вокруг нижнего угла, как дверца, и растворяется — театральный выход окна или уведомления. Опора снизу делает движение особенно зрелищным.",
+      "i18n": {
+        "en": {
+          "title": "Door swing open",
+          "description": "The panel swings open to the left around its bottom corner, like a door, and dissolves — a theatrical exit for a window or notification. The bottom pivot makes the motion especially showy."
+        }
+      },
+      "html": "<div class=\"d7k4mn-panel\">\n  <span class=\"d7k4mn-bar d7k4mn-bar-head\"></span>\n  <span class=\"d7k4mn-bar\"></span>\n  <span class=\"d7k4mn-bar d7k4mn-bar-short\"></span>\n</div>",
+      "css": ".d7k4mn-panel {\n  width: min(240px, 100%); padding: 18px;\n  border-radius: 12px; border: 1px solid #2f3a3a;\n  background: linear-gradient(160deg, #16211f, #10161a);\n  box-shadow: 0 14px 34px rgba(0, 0, 0, .4);\n  animation: d7k4mn-door 1.2s both;\n}\n.d7k4mn-bar { display: block; height: 10px; border-radius: 5px; background: #263230; }\n.d7k4mn-bar + .d7k4mn-bar { margin-top: 10px; }\n.d7k4mn-bar-head { width: 55%; background: linear-gradient(90deg, #5cd6a5, #4c8dff); }\n.d7k4mn-bar-short { width: 70%; }\n@keyframes d7k4mn-door {\n  0% {\n    transform-origin: bottom left;\n    transform: rotate(0deg);\n    opacity: 1;\n    animation-timing-function: ease-out;\n  }\n  100% {\n    transform-origin: bottom left;\n    transform: rotate(-110deg);\n    opacity: 0;\n    animation-timing-function: ease-in-out;\n  }\n}",
+      "js": null
+    },
+    {
       "id": "#d9k4tp",
       "slug": "desktop-hinge",
       "category": "desktop",
@@ -1010,6 +1033,35 @@
       "js": null
     },
     {
+      "id": "#f4k8ms",
+      "slug": "form-focus-in",
+      "category": "form",
+      "title": "Подпись входит в фокус",
+      "tags": [
+        "form",
+        "label",
+        "blur",
+        "entrance"
+      ],
+      "weight": "css",
+      "description": "Подпись поля слетается из расфокуса: буквы с разлёта собираются в чёткий текст — акцент на момент выбора поля. Держите разлёт умеренным, иначе строка не влезет.",
+      "i18n": {
+        "en": {
+          "title": "Caption focuses in",
+          "description": "The field caption gathers out of defocus: letters converge from a spread into sharp text — an accent on the moment of focusing a field. Keep the spread moderate or the line will not fit.",
+          "demo": {
+            "label": "Your email"
+          }
+        }
+      },
+      "demo": {
+        "label": "Ваш e-mail"
+      },
+      "html": "<div class=\"f4k8ms-field\">\n  <span class=\"f4k8ms-label\">{{label}}</span>\n  <span class=\"f4k8ms-input\"></span>\n</div>",
+      "css": ".f4k8ms-field { width: min(260px, 100%); }\n.f4k8ms-label {\n  display: block; margin-bottom: 10px;\n  color: #9aa2b8; font-size: 13px; font-weight: 600; white-space: nowrap;\n  animation: f4k8ms-contract 1s ease both;\n}\n.f4k8ms-input {\n  display: block; height: 40px; border-radius: 10px;\n  border: 1px solid #2a2f3a; background: #12141c;\n}\n@keyframes f4k8ms-contract {\n  0% { letter-spacing: .35em; filter: blur(12px); opacity: 0; }\n  100% { letter-spacing: normal; filter: blur(0); opacity: 1; }\n}",
+      "js": null
+    },
+    {
       "id": "#fm3k7q",
       "slug": "form-password-meter",
       "category": "form",
@@ -1097,6 +1149,35 @@
       },
       "html": "<label class=\"fy7rzj-toggle\">\n  <input type=\"checkbox\" class=\"fy7rzj-input\" aria-label=\"{{label}}\">\n  <span class=\"fy7rzj-track\"><span class=\"fy7rzj-knob\"></span></span>\n  <span class=\"fy7rzj-label\">{{label}}</span>\n</label>",
       "css": ".fy7rzj-toggle {\n  position: relative; display: inline-flex; align-items: center; gap: 12px;\n  color: #e8eaf0; font: 500 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.fy7rzj-input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.fy7rzj-track {\n  position: relative; flex: none; width: 52px; height: 28px;\n  border-radius: 999px; background: #23262e; border: 1px solid #2a2e38;\n  transition: background .25s ease, border-color .25s ease;\n}\n.fy7rzj-knob {\n  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;\n  border-radius: 50%; background: #8a8f9c;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;\n}\n.fy7rzj-input:checked + .fy7rzj-track { background: #ffd166; border-color: #ffd166; }\n.fy7rzj-input:checked + .fy7rzj-track .fy7rzj-knob { transform: translateX(24px); background: #0b0c10; }\n.fy7rzj-input:focus-visible + .fy7rzj-track { outline: 2px solid #ffd166; outline-offset: 2px; }",
+      "js": null
+    },
+    {
+      "id": "#v6k4mn",
+      "slug": "fx-boing-in",
+      "category": "fx",
+      "title": "Пружинистый въезд",
+      "tags": [
+        "entrance",
+        "spring",
+        "badge",
+        "playful"
+      ],
+      "weight": "css",
+      "description": "Значок опускается с верхней опоры и отпружинивает: перелёт в 50° гасится за полсекунды — игровой акцент для наград и подсказок.",
+      "i18n": {
+        "en": {
+          "title": "Boing entrance",
+          "description": "The badge drops from a top pivot and springs back: the 50° overshoot settles in half a second — a playful accent for rewards and hints.",
+          "demo": {
+            "label": "Surprise"
+          }
+        }
+      },
+      "demo": {
+        "label": "Сюрприз"
+      },
+      "html": "<span class=\"v6k4mn-badge\">\n  <span class=\"v6k4mn-star\"></span>\n  <span>{{label}}</span>\n</span>",
+      "css": ".v6k4mn-badge {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 20px; border-radius: 999px;\n  border: 1px solid #3a2f22; background: #1c1710;\n  color: #f0d9a8; font-size: 14px; font-weight: 600;\n  transform-origin: 50% 0%;\n  animation: v6k4mn-boing 1s ease both;\n}\n.v6k4mn-star {\n  width: 10px; height: 10px; border-radius: 50%;\n  background: #ffc857; box-shadow: 0 0 10px rgba(255, 200, 87, .8);\n}\n@keyframes v6k4mn-boing {\n  0% { opacity: 0; transform: perspective(800px) rotateX(-90deg); }\n  50% { opacity: 1; transform: perspective(800px) rotateX(50deg); }\n  100% { opacity: 1; transform: perspective(800px) rotateX(0deg); }\n}",
       "js": null
     },
     {
