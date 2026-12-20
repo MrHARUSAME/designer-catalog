@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-19T22:55:11.570Z",
+  "generated": "2026-12-20T12:08:26.234Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -83,6 +83,37 @@
       },
       "html": "<div class=\"th3uvm22-stage\">\n  <div class=\"th3uvm22-ring\">\n    <div class=\"th3uvm22-panel\">{{p1}}</div>\n    <div class=\"th3uvm22-panel\">{{p2}}</div>\n    <div class=\"th3uvm22-panel\">{{p3}}</div>\n    <div class=\"th3uvm22-panel\">{{p4}}</div>\n  </div>\n</div>",
       "css": ".th3uvm22-stage {\n  width: 100%; height: 200px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: #0e1016; border-radius: 14px;\n  perspective: 900px;\n}\n.th3uvm22-ring {\n  position: relative; width: 150px; height: 90px;\n  transform-style: preserve-3d;\n  animation: th3uvm22-spin 16s linear infinite;\n}\n.th3uvm22-stage:hover .th3uvm22-ring { animation-play-state: paused; }\n.th3uvm22-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font: 600 14px/1 system-ui, sans-serif;\n  backface-visibility: hidden;\n}\n.th3uvm22-panel:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(2) { transform: rotateY(90deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(3) { transform: rotateY(180deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(4) { transform: rotateY(270deg) translateZ(160px); }\n@keyframes th3uvm22-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }",
+      "js": null
+    },
+    {
+      "id": "#3n5k8p",
+      "slug": "3d-flip-in",
+      "category": "3d",
+      "title": "Флип-въезд карточки",
+      "tags": [
+        "3d",
+        "flip",
+        "entrance",
+        "perspective"
+      ],
+      "weight": "css",
+      "description": "Карточка появляется резким флипом вокруг оси X: наклон 90°, лёгкий отскок, покой. Подчёркивает важное появление — баннер, статус, новый блок.",
+      "i18n": {
+        "en": {
+          "title": "Card flip-in entrance",
+          "description": "The card appears with a sharp flip around the X axis: a 90° tilt, a light bounce, rest. Use it to underline an important entrance — a banner, a status, a new block.",
+          "demo": {
+            "badge": "New block",
+            "text": "The card flew in with a flip around the X axis — with a light bounce at the end."
+          }
+        }
+      },
+      "demo": {
+        "badge": "Новый блок",
+        "text": "Карточка прилетела флипом вокруг оси X — с лёгким отскоком в конце."
+      },
+      "html": "<div class=\"th3n5k8p-card\">\n  <span class=\"th3n5k8p-badge\">{{badge}}</span>\n  <p class=\"th3n5k8p-text\">{{text}}</p>\n</div>",
+      "css": ".th3n5k8p-card {\n  width: min(320px, 100%); padding: 18px 20px;\n  border-radius: 14px; border: 1px solid #2a2f3a;\n  background: linear-gradient(160deg, #181c26, #12141c);\n  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);\n  animation: th3n5k8p-flip .9s ease both;\n}\n.th3n5k8p-badge {\n  display: inline-block; padding: 3px 10px; border-radius: 999px;\n  background: rgba(106, 92, 255, .16); color: #a99cff;\n  font-size: 12px; letter-spacing: .05em; text-transform: uppercase;\n}\n.th3n5k8p-text { margin: 12px 0 0; color: #c8ccd8; font-size: 14px; line-height: 1.5; }\n@keyframes th3n5k8p-flip {\n  0% { transform: perspective(420px) rotateX(90deg); animation-timing-function: ease-in; opacity: 0; }\n  40% { transform: perspective(420px) rotateX(-18deg); animation-timing-function: ease-in; }\n  60% { transform: perspective(420px) rotateX(8deg); opacity: 1; }\n  80% { transform: perspective(420px) rotateX(-4deg); }\n  100% { transform: perspective(420px) rotateX(0deg); }\n}",
       "js": null
     },
     {
@@ -243,6 +274,35 @@
       "js": null
     },
     {
+      "id": "#gq5t2n",
+      "slug": "bg-panorama",
+      "category": "bg",
+      "title": "Панорама фона",
+      "tags": [
+        "background",
+        "pan",
+        "gradient",
+        "hero"
+      ],
+      "weight": "css",
+      "description": "Фон плавно панорамируется по горизонтали — градиент «дышит» без единой строки JavaScript. Поставьте под герой-секцию; для фотографии увеличьте background-size.",
+      "i18n": {
+        "en": {
+          "title": "Panning background",
+          "description": "The background pans smoothly across the screen — the gradient breathes without a single line of JavaScript. Place it under a hero section; for a photograph, raise the background-size.",
+          "demo": {
+            "tag": "Live background"
+          }
+        }
+      },
+      "demo": {
+        "tag": "Живой фон"
+      },
+      "html": "<div class=\"gq5t2n-pan\">\n  <span class=\"gq5t2n-tag\">{{tag}}</span>\n</div>",
+      "css": ".gq5t2n-pan {\n  position: relative; width: 100%; height: 170px;\n  border-radius: 14px; overflow: hidden;\n  background-image: linear-gradient(105deg, #131c46 0%, #3a56b4 22%, #8a3fae 46%, #d14f82 62%, #3a56b4 82%, #131c46 100%);\n  background-size: 180% 100%;\n  animation: gq5t2n-pan 9s ease-in-out infinite alternate;\n}\n.gq5t2n-tag {\n  position: absolute; left: 12px; bottom: 10px;\n  padding: 4px 12px; border-radius: 999px;\n  background: rgba(10, 12, 20, .55); color: #e8eaf2;\n  font-size: 12px; letter-spacing: .04em;\n}\n@keyframes gq5t2n-pan {\n  from { background-position: 0% 50%; }\n  to { background-position: 100% 50%; }\n}",
+      "js": null
+    },
+    {
       "id": "#g7k2vd",
       "slug": "bg-particle-network-2v",
       "category": "bg",
@@ -374,6 +434,35 @@
       "html": "<button class=\"b9w3te-btn\">{{cta}}</button>",
       "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#bp8m4x",
+      "slug": "btn-pulse",
+      "category": "btn",
+      "title": "Пульс кнопки",
+      "tags": [
+        "btn",
+        "cta",
+        "pulse",
+        "attention"
+      ],
+      "weight": "css",
+      "description": "Кнопка ровно дышит масштабом 1 → 1.1 → 1 — мягкий постоянный зов внимания. Для ключевых CTA, которые нельзя пропустить; выключите после первого клика.",
+      "i18n": {
+        "en": {
+          "title": "Pulsing button",
+          "description": "The button breathes evenly with a scale of 1 → 1.1 → 1 — a soft, constant call for attention. Use it for key CTAs that must not be missed, and stop it after the first click.",
+          "demo": {
+            "cta": "Sign up"
+          }
+        }
+      },
+      "demo": {
+        "cta": "Записаться"
+      },
+      "html": "<button class=\"bp8m4x-cta\" type=\"button\">{{cta}}</button>",
+      "css": ".bp8m4x-cta {\n  padding: 12px 36px; border: 0; border-radius: 999px;\n  background: linear-gradient(135deg, #6a5cff, #b44cff);\n  color: #fff; font-size: 15px; font-weight: 600; letter-spacing: .02em;\n  cursor: pointer; box-shadow: 0 8px 24px rgba(122, 92, 255, .35);\n  animation: bp8m4x-pulsate 1.5s ease-in-out infinite;\n}\n.bp8m4x-cta:hover { filter: brightness(1.08); }\n.bp8m4x-cta:focus-visible { outline: 2px solid #a99cff; outline-offset: 3px; }\n@keyframes bp8m4x-pulsate {\n  0% { transform: scale(1); }\n  50% { transform: scale(1.09); }\n  100% { transform: scale(1); }\n}",
+      "js": null
     },
     {
       "id": "#bq4s8m",
