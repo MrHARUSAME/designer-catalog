@@ -1,0 +1,30 @@
+registerEntry({
+  id: '#t4k8vm',
+  category: 'txt',
+  title: 'Проявление из расфокуса',
+  tags: ['text', 'heading', 'blur', 'entrance'],
+  weight: 'css',
+  description: 'Заголовок проявляется из размытия: расфокус плавно собирается в чёткость — мягкий акцент на важной строке. Держите длительность короткой, чтобы текст не «тормозил».',
+  i18n: {
+    en: {
+      title: 'Focus-in text reveal',
+      description: 'The heading emerges from blur: the defocus gently gathers into sharpness — a soft accent for an important line. Keep the duration short so the text does not feel sluggish.',
+      demo: { heading: 'The headline steps into focus' },
+    },
+  },
+  demo: { heading: 'Заголовок входит в фокус' },
+  html: '<h4 class="t4k8vm-head">{{heading}}</h4>',
+  css: [
+    '.t4k8vm-head {',
+    '  margin: 0; max-width: 340px;',
+    '  font-size: clamp(22px, 4vw, 30px); font-weight: 700; line-height: 1.25;',
+    '  color: #e8eaf2; text-align: center;',
+    '  animation: t4k8vm-focus 1.1s ease both;',
+    '}',
+    '@keyframes t4k8vm-focus {',
+    '  0% { filter: blur(12px); opacity: 0; }',
+    '  100% { filter: blur(0); opacity: 1; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:20:15.874Z",
+  "generated": "2026-12-20T12:28:44.406Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1718,6 +1718,29 @@
       "js": "const burger = root.querySelector('.n9m4kq-burger');\nfunction onClick() {\n  burger.classList.toggle(\"open\");\n  const open = burger.classList.contains(\"open\");\n  burger.setAttribute(\"aria-label\", open ? d.closeMenu : d.openMenu);\n}\nburger.addEventListener('click', onClick);\nreturn () => burger.removeEventListener('click', onClick);"
     },
     {
+      "id": "#n5k8rs",
+      "slug": "nav-lightspeed",
+      "category": "nav",
+      "title": "Влёт пунктов меню",
+      "tags": [
+        "nav",
+        "menu",
+        "entrance",
+        "stagger"
+      ],
+      "weight": "css",
+      "description": "Пункты меню влетают слева с перекосом и складываются в ровный ряд — быстрый, энергичный вход навигации. Задайте каждому пункту задержку, и получится лестница.",
+      "i18n": {
+        "en": {
+          "title": "Light-speed menu entrance",
+          "description": "Menu items fly in from the left with a skew and settle into an even row — a fast, energetic navigation entrance. Give each item a delay and you get a staircase."
+        }
+      },
+      "html": "<nav class=\"n5k8rs-menu\">\n  <span class=\"n5k8rs-item\"><i class=\"n5k8rs-dot\"></i><i class=\"n5k8rs-line\"></i></span>\n  <span class=\"n5k8rs-item\"><i class=\"n5k8rs-dot\"></i><i class=\"n5k8rs-line\"></i></span>\n  <span class=\"n5k8rs-item\"><i class=\"n5k8rs-dot\"></i><i class=\"n5k8rs-line\"></i></span>\n</nav>",
+      "css": ".n5k8rs-menu { display: flex; flex-direction: column; gap: 8px; }\n.n5k8rs-item {\n  display: flex; align-items: center; gap: 12px;\n  padding: 10px 16px; border-radius: 10px;\n  border: 1px solid #2a2f3a; background: #161a24;\n  animation: n5k8rs-lightspeed .7s ease both;\n}\n.n5k8rs-item:nth-child(2) { animation-delay: .12s; }\n.n5k8rs-item:nth-child(3) { animation-delay: .24s; }\n.n5k8rs-dot { width: 8px; height: 8px; border-radius: 50%; background: #6a5cff; }\n.n5k8rs-line { display: block; width: 96px; height: 8px; border-radius: 4px; background: #2c3140; }\n.n5k8rs-item:nth-child(2) .n5k8rs-line { width: 72px; }\n.n5k8rs-item:nth-child(3) .n5k8rs-line { width: 84px; }\n@keyframes n5k8rs-lightspeed {\n  0% { transform: translate3d(-100%, 0, 0) skewX(30deg); opacity: 0; }\n  60% { transform: skewX(-20deg); opacity: 1; }\n  80% { transform: skewX(5deg); }\n  100% { transform: translateZ(0); }\n}",
+      "js": null
+    },
+    {
       "id": "#nq43h7",
       "slug": "nav-pill-slide",
       "category": "nav",
@@ -2169,6 +2192,58 @@
       },
       "html": "<label class=\"c8m4q-stage\">\n  <input class=\"c8m4q-check\" type=\"checkbox\">\n  <span class=\"c8m4q-front\">{{front}}</span>\n  <span class=\"c8m4q-strips\">\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n  </span>\n</label>",
       "css": ".c8m4q-stage {\n  position: relative; display: block; width: 100%; height: 170px;\n  border-radius: 8px; overflow: hidden; cursor: pointer; background: #0e1016;\n}\n.c8m4q-check { position: absolute; opacity: 0; }\n.c8m4q-front {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  background: #14161c; color: #e8ecf5; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strips { position: absolute; inset: 0; display: flex; }\n.c8m4q-strip {\n  position: relative; flex: 1; overflow: hidden;\n  transition: transform .5s cubic-bezier(.6, 0, .3, 1);\n}\n.c8m4q-bcopy {\n  position: absolute; top: 0; left: 0; height: 100%; width: 600%;\n  display: grid; place-items: center;\n  background: linear-gradient(150deg, #2b3550, #171c2b);\n  color: #ffd166; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strip:nth-child(2) .c8m4q-bcopy { left: -100%; }\n.c8m4q-strip:nth-child(3) .c8m4q-bcopy { left: -200%; }\n.c8m4q-strip:nth-child(4) .c8m4q-bcopy { left: -300%; }\n.c8m4q-strip:nth-child(5) .c8m4q-bcopy { left: -400%; }\n.c8m4q-strip:nth-child(6) .c8m4q-bcopy { left: -500%; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(1) { transform: translateY(-110%); }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(2) { transform: translateY(110%); transition-delay: .05s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(3) { transform: translateY(-110%); transition-delay: .1s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(4) { transform: translateY(110%); transition-delay: .15s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(5) { transform: translateY(-110%); transition-delay: .2s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(6) { transform: translateY(110%); transition-delay: .25s; }",
+      "js": null
+    },
+    {
+      "id": "#x7m4ks",
+      "slug": "transition-slit-out",
+      "category": "transition",
+      "title": "Схлопывание в щель",
+      "tags": [
+        "transition",
+        "exit",
+        "modal",
+        "3d"
+      ],
+      "weight": "css",
+      "description": "Панель складывается вокруг горизонтали в узкую щель и уходит в глубину — эффектный выход модального окна или карточки. Нужен перспективному контейнеру, иначе поворот выглядит плоским.",
+      "i18n": {
+        "en": {
+          "title": "Collapse into a slit",
+          "description": "The panel folds around its horizontal axis into a narrow slit and recedes into depth — a striking exit for a modal or card. It needs a perspective container, otherwise the rotation looks flat."
+        }
+      },
+      "html": "<div class=\"x7m4ks-scene\">\n  <div class=\"x7m4ks-panel\">\n    <span class=\"x7m4ks-bar x7m4ks-bar-head\"></span>\n    <span class=\"x7m4ks-bar\"></span>\n    <span class=\"x7m4ks-bar x7m4ks-bar-short\"></span>\n  </div>\n</div>",
+      "css": ".x7m4ks-scene { perspective: 700px; }\n.x7m4ks-panel {\n  width: min(240px, 100%); padding: 18px;\n  border-radius: 12px; border: 1px solid #33304a;\n  background: linear-gradient(165deg, #201d30, #141220);\n  box-shadow: 0 14px 34px rgba(0, 0, 0, .4);\n  animation: x7m4ks-slit-out 1.1s ease both;\n}\n.x7m4ks-bar { display: block; height: 10px; border-radius: 5px; background: #2c3140; }\n.x7m4ks-bar + .x7m4ks-bar { margin-top: 10px; }\n.x7m4ks-bar-head { width: 55%; background: linear-gradient(90deg, #8f7bff, #4c8dff); }\n.x7m4ks-bar-short { width: 70%; }\n@keyframes x7m4ks-slit-out {\n  0% { transform: translateZ(0) rotateX(0); opacity: 1; }\n  54% { transform: translateZ(-160px) rotateX(87deg); opacity: 1; }\n  100% { transform: translateZ(-800px) rotateX(90deg); opacity: 0; }\n}",
+      "js": null
+    },
+    {
+      "id": "#t4k8vm",
+      "slug": "txt-focus-in",
+      "category": "txt",
+      "title": "Проявление из расфокуса",
+      "tags": [
+        "text",
+        "heading",
+        "blur",
+        "entrance"
+      ],
+      "weight": "css",
+      "description": "Заголовок проявляется из размытия: расфокус плавно собирается в чёткость — мягкий акцент на важной строке. Держите длительность короткой, чтобы текст не «тормозил».",
+      "i18n": {
+        "en": {
+          "title": "Focus-in text reveal",
+          "description": "The heading emerges from blur: the defocus gently gathers into sharpness — a soft accent for an important line. Keep the duration short so the text does not feel sluggish.",
+          "demo": {
+            "heading": "The headline steps into focus"
+          }
+        }
+      },
+      "demo": {
+        "heading": "Заголовок входит в фокус"
+      },
+      "html": "<h4 class=\"t4k8vm-head\">{{heading}}</h4>",
+      "css": ".t4k8vm-head {\n  margin: 0; max-width: 340px;\n  font-size: clamp(22px, 4vw, 30px); font-weight: 700; line-height: 1.25;\n  color: #e8eaf2; text-align: center;\n  animation: t4k8vm-focus 1.1s ease both;\n}\n@keyframes t4k8vm-focus {\n  0% { filter: blur(12px); opacity: 0; }\n  100% { filter: blur(0); opacity: 1; }\n}",
       "js": null
     },
     {
