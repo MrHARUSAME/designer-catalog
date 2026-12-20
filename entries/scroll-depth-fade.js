@@ -41,7 +41,7 @@ registerEntry({
     '.s8k4ms-line-short { flex: .6; }',
     '.s8k4ms-row.in { animation: s8k4ms-depth .8s ease both; }',
     '@keyframes s8k4ms-depth {',
-    '  0% { transform: translateZ(80px); opacity: 0; }',
+    '  0% { transform: translateZ(-80px); opacity: 0; }',
     '  100% { transform: translateZ(0); opacity: 1; }',
     '}',
   ].join('\n'),

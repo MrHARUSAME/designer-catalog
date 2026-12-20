@@ -22,7 +22,7 @@ registerEntry({
     '</div>',
   ].join('\n'),
   css: [
-    '.x7m4ks-scene { perspective: 700px; }',
+    '.x7m4ks-scene { perspective: 700px; width: 100%; display: flex; justify-content: center; }',
     '.x7m4ks-panel {',
     '  width: min(240px, 100%); padding: 18px;',
     '  border-radius: 12px; border: 1px solid #33304a;',
