@@ -1,0 +1,31 @@
+registerEntry({
+  id: '#t8k4mn',
+  category: 'txt',
+  title: 'Сборка интервала',
+  tags: ['text', 'heading', 'tracking', 'entrance'],
+  weight: 'css',
+  description: 'Буквы расходятся из сжатого состояния: межбуквенный интервал растёт, пока текст проявляется — эффектный вход заголовка или логотипа.',
+  i18n: {
+    en: {
+      title: 'Tracking-in headline',
+      description: 'Letters spread out of a squeezed state: the tracking grows while the text fades in — a striking entrance for a headline or logo.',
+      demo: { text: 'Letter spacing' },
+    },
+  },
+  demo: { text: 'Межбуквенный интервал' },
+  html: '<h4 class="t8k4mn-head">{{text}}</h4>',
+  css: [
+    '.t8k4mn-head {',
+    '  margin: 0; max-width: 360px;',
+    '  font-size: clamp(20px, 3.6vw, 28px); font-weight: 700; line-height: 1.3;',
+    '  color: #e8eaf2; text-align: center;',
+    '  animation: t8k4mn-track 1.2s ease both;',
+    '}',
+    '@keyframes t8k4mn-track {',
+    '  0% { letter-spacing: -.5em; opacity: 0; }',
+    '  40% { opacity: .6; }',
+    '  100% { letter-spacing: 0; opacity: 1; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});

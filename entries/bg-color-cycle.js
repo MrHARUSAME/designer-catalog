@@ -1,0 +1,30 @@
+registerEntry({
+  id: '#g6k8ms',
+  category: 'bg',
+  title: 'Цикл трёх цветов',
+  tags: ['background', 'ambient', 'color', 'cycle'],
+  weight: 'css',
+  description: 'Фон плавно ходит по трём цветам и возвращается в начало — живой ambient-блок. Анимация перекрашивает слой, так что держите её на небольших площадях.',
+  i18n: {
+    en: {
+      title: 'Three-color cycle',
+      description: 'The background walks smoothly through three colors and returns to the start — a living ambient block. It repaints the layer, so keep it on small areas.',
+    },
+  },
+  demo: null,
+  html: '<span class="g6k8ms-swatch"></span>',
+  css: [
+    '.g6k8ms-swatch {',
+    '  display: block; width: min(280px, 100%); height: 130px;',
+    '  border-radius: 14px; border: 1px solid #2a2f3a;',
+    '  animation: g6k8ms-cycle 9s linear infinite;',
+    '}',
+    '@keyframes g6k8ms-cycle {',
+    '  0% { background: #19dcea; }',
+    '  33.3% { background: #b22cff; }',
+    '  66.6% { background: #ea2222; }',
+    '  100% { background: #19dcea; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});
