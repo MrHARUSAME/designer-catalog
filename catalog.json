@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:28:44.406Z",
+  "generated": "2026-12-20T12:33:28.804Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -251,6 +251,29 @@
       "js": null
     },
     {
+      "id": "#g8k4mn",
+      "slug": "bg-kenburns",
+      "category": "bg",
+      "title": "Живой кадр",
+      "tags": [
+        "background",
+        "photo",
+        "ken-burns",
+        "zoom"
+      ],
+      "weight": "css",
+      "description": "Кадр плавно наезжает и дрейфует — фотография оживает без видео. Контейнер скрывает лишнее через overflow, поэтому зум не вылезает за рамки.",
+      "i18n": {
+        "en": {
+          "title": "Living photo",
+          "description": "The frame slowly pushes in and drifts — a photo comes alive without video. The container hides the excess with overflow, so the zoom never escapes the frame."
+        }
+      },
+      "html": "<div class=\"g8k4mn-frame\">\n  <div class=\"g8k4mn-photo\"></div>\n</div>",
+      "css": ".g8k4mn-frame {\n  width: min(300px, 100%); aspect-ratio: 16 / 10;\n  border-radius: 14px; border: 1px solid #2a2f3a;\n  overflow: hidden; background: #12141c;\n}\n.g8k4mn-photo {\n  width: 100%; height: 100%;\n  background:\n    radial-gradient(120px 90px at 72% 26%, rgba(255, 196, 120, .55), transparent 70%),\n    linear-gradient(165deg, #3d2f5c, #1f2a4a 48%, #14324a);\n  transform-origin: 25% 25%;\n  animation: g8k4mn-kenburns 8s ease-in-out infinite alternate;\n}\n@keyframes g8k4mn-kenburns {\n  0% { transform: scale(1) translate(0, 0); }\n  100% { transform: scale(1.25) translate(-20px, -15px); }\n}",
+      "js": null
+    },
+    {
       "id": "#gw5k8n",
       "slug": "bg-layered-waves",
       "category": "bg",
@@ -405,6 +428,35 @@
       "html": "<button class=\"b47k2q-btn\">{{cta}}</button>",
       "css": ".b47k2q-btn {\n  position: relative; overflow: hidden;\n  padding: 14px 32px; border: 2px solid #ffd166;\n  background: transparent; color: #ffd166;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  border-radius: 10px; cursor: pointer;\n  transition: color .25s ease;\n}\n.b47k2q-btn::before {\n  content: \"\"; position: absolute; inset: 0; z-index: -1;\n  background: #ffd166; transform: translateX(-101%);\n  transition: transform .3s cubic-bezier(.22,.61,.36,1);\n}\n.b47k2q-btn:hover { color: #0b0c10; }\n.b47k2q-btn:hover::before { transform: translateX(0); }",
       "js": null
+    },
+    {
+      "id": "#b7k4ms",
+      "slug": "btn-jelly",
+      "category": "btn",
+      "title": "Желейный отклик кнопки",
+      "tags": [
+        "button",
+        "click",
+        "jelly",
+        "feedback"
+      ],
+      "weight": "js",
+      "description": "По клику кнопка мнётся как желе: серия сжатий по горизонтали гаснет покачиванием. Плотный, «вкусный» отклик для главного действия.",
+      "i18n": {
+        "en": {
+          "title": "Jelly button response",
+          "description": "On click the button crumples like jelly: a series of horizontal squashes fades out with a wobble. A dense, satisfying response for the primary action.",
+          "demo": {
+            "label": "Press me"
+          }
+        }
+      },
+      "demo": {
+        "label": "Нажми меня"
+      },
+      "html": "<button class=\"b7k4ms-btn\" type=\"button\">{{label}}</button>",
+      "css": ".b7k4ms-btn {\n  padding: 12px 26px; border: 0; border-radius: 10px;\n  background: linear-gradient(135deg, #6a5cff, #4c8dff);\n  color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;\n  box-shadow: 0 8px 20px rgba(76, 141, 255, .25);\n}\n.b7k4ms-jelly { animation: b7k4ms-jello .9s ease both; }\n@keyframes b7k4ms-jello {\n  0% { transform: scale3d(1, 1, 1); }\n  30% { transform: scale3d(1.25, .75, 1); }\n  40% { transform: scale3d(.75, 1.25, 1); }\n  50% { transform: scale3d(1.15, .85, 1); }\n  65% { transform: scale3d(.95, 1.05, 1); }\n  75% { transform: scale3d(1.05, .95, 1); }\n  100% { transform: scale3d(1, 1, 1); }\n}",
+      "js": "const btn = root.querySelector('.b7k4ms-btn');\nconst play = () => {\n  btn.classList.remove('b7k4ms-jelly');\n  void btn.offsetWidth;\n  btn.classList.add('b7k4ms-jelly');\n};\nconst stop = () => btn.classList.remove('b7k4ms-jelly');\nbtn.addEventListener('click', play);\nbtn.addEventListener('animationend', stop);\nreturn () => {\n  btn.removeEventListener('click', play);\n  btn.removeEventListener('animationend', stop);\n};"
     },
     {
       "id": "#b9w3te",
@@ -609,6 +661,29 @@
       },
       "html": "<div class=\"c8q3mn-wrap\"><div class=\"c8q3mn-inner\"><h3>{{planTitle}}</h3><p>{{planText}}</p></div></div>",
       "css": ".c8q3mn-wrap {\n  position: relative; border-radius: 16px; overflow: hidden; padding: 2px;\n}\n.c8q3mn-wrap::before {\n  content: \"\"; position: absolute; inset: -150%;\n  background: conic-gradient(#ffd166, transparent 30%, #fb7185 55%, transparent 80%);\n  animation: c8q3mn-spin 3s linear infinite;\n}\n.c8q3mn-inner {\n  position: relative; z-index: 1; border-radius: 14px;\n  background: #14161c; padding: 22px 26px; color: #e8eaf0;\n}\n.c8q3mn-inner h3 { margin: 0 0 8px; font-size: 17px; }\n.c8q3mn-inner p { margin: 0; font-size: 13.5px; color: #9aa0ae; }\n@keyframes c8q3mn-spin { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#c8k4vn",
+      "slug": "card-shadow-drop",
+      "category": "card",
+      "title": "Падающая тень",
+      "tags": [
+        "card",
+        "shadow",
+        "hover",
+        "lift"
+      ],
+      "weight": "css",
+      "description": "При наведении под карточкой расцветает мягкая тень — приём подъёма над поверхностью. На светлом фоне читается лучше всего: на тёмном чёрная тень не видна.",
+      "i18n": {
+        "en": {
+          "title": "Drop shadow",
+          "description": "On hover a soft shadow blooms under the card — a lift effect. It reads best on a light background: on a dark surface a black shadow is invisible."
+        }
+      },
+      "html": "<div class=\"c8k4vn-surface\">\n  <div class=\"c8k4vn-tile\">\n    <span class=\"c8k4vn-bar\"></span>\n    <span class=\"c8k4vn-bar c8k4vn-bar-short\"></span>\n  </div>\n</div>",
+      "css": ".c8k4vn-surface {\n  padding: 24px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.c8k4vn-tile {\n  width: 170px; padding: 14px; border-radius: 10px;\n  background: #fbfcfe; cursor: pointer;\n}\n.c8k4vn-bar { display: block; height: 9px; border-radius: 5px; background: #d6dae6; }\n.c8k4vn-bar-short { width: 60%; margin-top: 9px; background: linear-gradient(90deg, #6a5cff, #4c8dff); }\n.c8k4vn-tile:hover { animation: c8k4vn-drop .5s ease both; }\n@keyframes c8k4vn-drop {\n  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }\n  100% { box-shadow: 0 0 20px 0 rgba(0, 0, 0, .35); }\n}",
       "js": null
     },
     {
