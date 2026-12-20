@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:59:15.029Z",
+  "generated": "2026-12-20T13:03:12.943Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2351,6 +2351,29 @@
       "js": null
     },
     {
+      "id": "#s8k4ms",
+      "slug": "scroll-depth-fade",
+      "category": "scroll",
+      "title": "Проявление из глубины",
+      "tags": [
+        "scroll",
+        "reveal",
+        "depth",
+        "fade"
+      ],
+      "weight": "js",
+      "description": "Строка всплывает из глубины экрана: смещение по Z тает вместе с прозрачностью — спокойный reveal без сдвигов вбок. Срабатывает один раз, когда строка попадает в поле зрения.",
+      "i18n": {
+        "en": {
+          "title": "Depth fade reveal",
+          "description": "The row surfaces from the depth of the screen: the Z-offset fades along with opacity — a calm reveal with no sideways shifts. It fires once, when the row enters the viewport."
+        }
+      },
+      "html": "<div class=\"s8k4ms-scroller\">\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line\"></i></span>\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line s8k4ms-line-short\"></i></span>\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line\"></i></span>\n</div>",
+      "css": ".s8k4ms-scroller {\n  width: min(280px, 100%); height: 190px; overflow-y: auto;\n  display: flex; flex-direction: column; gap: 12px;\n  padding: 14px; border-radius: 12px;\n  border: 1px solid #2a2f3a; background: #12141c;\n  perspective: 400px;\n}\n.s8k4ms-row {\n  display: flex; align-items: center; gap: 12px;\n  padding: 12px 14px; border-radius: 10px;\n  border: 1px solid #262b38; background: #1a1e2a;\n  opacity: 0;\n}\n.s8k4ms-avatar {\n  width: 26px; height: 26px; border-radius: 50%;\n  background: linear-gradient(140deg, #6a5cff, #4c8dff); flex-shrink: 0;\n}\n.s8k4ms-line { display: block; height: 9px; border-radius: 5px; background: #2c3140; flex: 1; }\n.s8k4ms-line-short { flex: .6; }\n.s8k4ms-row.in { animation: s8k4ms-depth .8s ease both; }\n@keyframes s8k4ms-depth {\n  0% { transform: translateZ(80px); opacity: 0; }\n  100% { transform: translateZ(0); opacity: 1; }\n}",
+      "js": "const scroller = root.querySelector('.s8k4ms-scroller');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add('in');\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .35 });\nscroller.querySelectorAll('.s8k4ms-row').forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
+    },
+    {
       "id": "#s4k9nz",
       "slug": "scroll-parallax",
       "category": "scroll",
@@ -2632,6 +2655,29 @@
       "js": "const demo = root.querySelector('.x4k9nz-demo');\nconst go = root.querySelector('.x4k9nz-go');\nlet timer = 0;\nfunction onClick() {\n  if (demo.classList.contains(\"run\")) return;\n  demo.classList.add(\"run\");\n  timer = setTimeout(() => {\n    demo.classList.toggle(\"b\");\n    demo.classList.toggle(\"a\");\n  }, 450);\n  setTimeout(() => demo.classList.remove(\"run\"), 950);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
     },
     {
+      "id": "#x6k8ms",
+      "slug": "transition-hole-out",
+      "category": "transition",
+      "title": "Сжатие в точку",
+      "tags": [
+        "transition",
+        "exit",
+        "collapse",
+        "spin"
+      ],
+      "weight": "css",
+      "description": "Карточка втягивается в точку, докручиваясь на полобороты: заметный, но короткий выход для всплывающих окон. Держите длительность до секунды, иначе движение затягивается.",
+      "i18n": {
+        "en": {
+          "title": "Collapse to a point",
+          "description": "The card gets sucked into a point, spinning through half a turn: a noticeable but short exit for popups. Keep the duration under a second or the motion drags."
+        }
+      },
+      "html": "<div class=\"x6k8ms-pop\">\n  <span class=\"x6k8ms-dot\"></span>\n  <span class=\"x6k8ms-line\"></span>\n  <span class=\"x6k8ms-line x6k8ms-line-short\"></span>\n</div>",
+      "css": ".x6k8ms-pop {\n  width: min(230px, 100%); padding: 16px;\n  border-radius: 12px; border: 1px solid #2a2f3a;\n  background: #1a1e2a;\n  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);\n  animation: x6k8ms-hole .8s ease-in both;\n}\n.x6k8ms-dot {\n  display: block; width: 12px; height: 12px; border-radius: 50%;\n  background: #ff8a5c; box-shadow: 0 0 10px rgba(255, 138, 92, .7);\n  margin-bottom: 12px;\n}\n.x6k8ms-line { display: block; height: 9px; border-radius: 5px; background: #2c3140; }\n.x6k8ms-line + .x6k8ms-line { margin-top: 9px; }\n.x6k8ms-line-short { width: 60%; }\n@keyframes x6k8ms-hole {\n  0% { opacity: 1; transform-origin: 50% 50%; transform: scale(1, 1) rotateY(0deg); }\n  100% { opacity: 0; transform-origin: 50% 50%; transform: scale(0, 0) rotateY(180deg); }\n}",
+      "js": null
+    },
+    {
       "id": "#x7h4kq",
       "slug": "transition-page-flip",
       "category": "transition",
@@ -2859,6 +2905,35 @@
       "html": "<div class=\"t9v3mc-stage\"><span class=\"t9v3mc-word\">{{word}}</span></div>",
       "css": ".t9v3mc-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.t9v3mc-word {\n  color: #ffd166; font: 700 20px ui-monospace, SFMono-Regular, Menlo, monospace;\n  letter-spacing: .12em; min-height: 1.2em;\n}",
       "js": "const el = root.querySelector('.t9v3mc-word');\nconst GLYPHS = \"░▒▓<>#%&$@!?/\\\\|_-=+*\";\nconst WORD = d.word;\nlet timer = 0;\nfunction run() {\n  clearInterval(timer);\n  let frame = 0;\n  timer = setInterval(() => {\n    frame++;\n    const settled = Math.floor(frame / 3);\n    let out = \"\";\n    for (let i = 0; i < WORD.length; i++) {\n      if (i < settled || WORD[i] === \" \") out += WORD[i];\n      else out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n    }\n    el.textContent = out;\n    if (settled >= WORD.length) clearInterval(timer);\n  }, 40);\n}\nrun();\nroot.addEventListener('pointerenter', run);\nreturn () => {\n  clearInterval(timer);\n  root.removeEventListener('pointerenter', run);\n};"
+    },
+    {
+      "id": "#t6k8ms",
+      "slug": "txt-shadow-pop",
+      "category": "txt",
+      "title": "Ступенчатая тень текста",
+      "tags": [
+        "text",
+        "shadow",
+        "pop",
+        "retro"
+      ],
+      "weight": "css",
+      "description": "У надписи выпрыгивает ступенчатая тень вверх, а сама надпись прижимается вниз — ретро-объём для акцентов. Ступени читаются на светлой подложке.",
+      "i18n": {
+        "en": {
+          "title": "Stepped text shadow",
+          "description": "A stepped shadow pops upward from the caption while the caption itself is pressed down — retro volume for accents. The steps read best on a light surface.",
+          "demo": {
+            "text": "Attention"
+          }
+        }
+      },
+      "demo": {
+        "text": "Внимание"
+      },
+      "html": "<div class=\"t6k8ms-surface\">\n  <span class=\"t6k8ms-head\">{{text}}</span>\n</div>",
+      "css": ".t6k8ms-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.t6k8ms-head {\n  display: inline-block; margin: 0;\n  font-size: 26px; font-weight: 800; letter-spacing: .02em;\n  color: #23263a;\n  animation: t6k8ms-pop .6s ease both;\n}\n@keyframes t6k8ms-pop {\n  0% {\n    text-shadow: 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555, 0 0 #555555;\n    transform: translateY(0);\n  }\n  100% {\n    text-shadow: 0 -1px #555555, 0 -2px #555555, 0 -3px #555555, 0 -4px #555555, 0 -5px #555555, 0 -6px #555555, 0 -7px #555555, 0 -8px #555555;\n    transform: translateY(8px);\n  }\n}",
+      "js": null
     },
     {
       "id": "#t2n5kw",
