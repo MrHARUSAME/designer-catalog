@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:38:58.144Z",
+  "generated": "2026-12-20T12:43:52.647Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1523,6 +1523,29 @@
       "js": null
     },
     {
+      "id": "#h6k4vn",
+      "slug": "hover-shadow-pop",
+      "category": "hover",
+      "title": "Ступенчатая тень",
+      "tags": [
+        "hover",
+        "shadow",
+        "retro",
+        "tile"
+      ],
+      "weight": "css",
+      "description": "При наведении у плитки выпрыгивает ступенчатая тень, а сама плитка съезжает влево-вниз — ретро-приём подъёма. Ступени читаются на светлом фоне.",
+      "i18n": {
+        "en": {
+          "title": "Stepped shadow pop",
+          "description": "On hover a stepped shadow pops out from under the tile while the tile slides down-left — a retro lift effect. The steps read best on a light background."
+        }
+      },
+      "html": "<div class=\"h6k4vn-surface\">\n  <span class=\"h6k4vn-tile\">\n    <i class=\"h6k4vn-bar\"></i>\n    <i class=\"h6k4vn-bar h6k4vn-bar-short\"></i>\n  </span>\n</div>",
+      "css": ".h6k4vn-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.h6k4vn-tile {\n  display: block; width: 96px; height: 96px; padding: 14px;\n  border-radius: 12px; background: #fbfcfe; cursor: pointer;\n}\n.h6k4vn-bar { display: block; height: 9px; border-radius: 5px; background: #d6dae6; }\n.h6k4vn-bar-short { width: 60%; margin-top: 9px; background: linear-gradient(90deg, #ff8a5c, #ffc857); }\n.h6k4vn-tile:hover { animation: h6k4vn-pop .45s ease both; }\n@keyframes h6k4vn-pop {\n  0% {\n    box-shadow: 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e;\n    transform: translateX(0) translateY(0);\n  }\n  100% {\n    box-shadow: 1px -1px #3e3e3e, 2px -2px #3e3e3e, 3px -3px #3e3e3e, 4px -4px #3e3e3e, 5px -5px #3e3e3e, 6px -6px #3e3e3e, 7px -7px #3e3e3e, 8px -8px #3e3e3e;\n    transform: translateX(-8px) translateY(8px);\n  }\n}",
+      "js": null
+    },
+    {
       "id": "#l8j3pk",
       "slug": "loader-blob",
       "category": "loader",
@@ -1612,6 +1635,29 @@
       },
       "html": "<div class=\"l7v6xr-orbit\">\n  <div class=\"l7v6xr-arm\"><span class=\"l7v6xr-dot\"></span></div>\n  <div class=\"l7v6xr-arm a2\"><span class=\"l7v6xr-dot s2\"></span></div>\n  <div class=\"l7v6xr-arm a3\"><span class=\"l7v6xr-dot s3\"></span></div>\n</div>",
       "css": ".l7v6xr-orbit { position: relative; width: 64px; height: 64px; }\n.l7v6xr-arm { position: absolute; inset: 0; animation: l7v6xr-spin 1.6s linear infinite; }\n.l7v6xr-arm.a2 { animation-delay: -.53s; }\n.l7v6xr-arm.a3 { animation-delay: -1.06s; }\n.l7v6xr-dot {\n  position: absolute; top: 0; left: 50%; margin-left: -6px;\n  width: 12px; height: 12px; border-radius: 50%; background: #ffd166;\n}\n.l7v6xr-dot.s2 { width: 9px; height: 9px; margin-left: -4.5px; background: #7dd3fc; }\n.l7v6xr-dot.s3 { width: 6px; height: 6px; margin-left: -3px; background: #fb7185; }\n@keyframes l7v6xr-spin { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#l6k8ms",
+      "slug": "loader-ping-ring",
+      "category": "loader",
+      "title": "Расходящееся кольцо",
+      "tags": [
+        "loader",
+        "ping",
+        "status",
+        "pulse"
+      ],
+      "weight": "css",
+      "description": "Кольцо расходится от точки и гаснет — статус «в сети» или новый сигнал. Один transform-цикл на повтор, дёшево для бесконечной анимации.",
+      "i18n": {
+        "en": {
+          "title": "Ping ring",
+          "description": "A ring expands from a dot and fades — an online status or a new signal. One transform cycle per loop: cheap for an infinite animation."
+        }
+      },
+      "html": "<span class=\"l6k8ms-ping\">\n  <span class=\"l6k8ms-ring\"></span>\n  <span class=\"l6k8ms-dot\"></span>\n</span>",
+      "css": ".l6k8ms-ping { position: relative; display: inline-block; width: 44px; height: 44px; }\n.l6k8ms-ring {\n  position: absolute; inset: 0; border-radius: 50%;\n  border: 2px solid #6a5cff;\n  animation: l6k8ms-ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;\n}\n.l6k8ms-dot {\n  position: absolute; top: 50%; left: 50%; width: 12px; height: 12px;\n  margin: -6px 0 0 -6px; border-radius: 50%;\n  background: #8f7bff; box-shadow: 0 0 10px rgba(143, 123, 255, .8);\n}\n@keyframes l6k8ms-ping {\n  0% { transform: scale(.2); opacity: .8; }\n  80% { transform: scale(1.2); opacity: 0; }\n  100% { transform: scale(2.2); opacity: 0; }\n}",
       "js": null
     },
     {
@@ -1811,6 +1857,35 @@
       },
       "html": "<div class=\"mk4w7q-stage\">\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b1\"></span></span>\n    <span class=\"mk4w7q-val\">72%</span>\n  </div>\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b2\"></span></span>\n    <span class=\"mk4w7q-val\">45%</span>\n  </div>\n  <div class=\"mk4w7q-row\">\n    <span class=\"mk4w7q-track\"><span class=\"mk4w7q-bar mk4w7q-b3\"></span></span>\n    <span class=\"mk4w7q-val\">90%</span>\n  </div>\n</div>",
       "css": ".mk4w7q-stage {\n  display: flex; flex-direction: column; justify-content: center; gap: 12px;\n  width: 100%; height: 170px; padding: 0 24px; box-sizing: border-box;\n  border-radius: 8px; background: #0e1016;\n}\n.mk4w7q-row { display: flex; align-items: center; gap: 10px; }\n.mk4w7q-track { flex: 1; height: 10px; border-radius: 5px; background: #1c202b; overflow: hidden; }\n.mk4w7q-bar {\n  display: block; height: 100%; width: 0; border-radius: 5px;\n  animation: 1.2s cubic-bezier(.2, .7, .3, 1) forwards;\n}\n.mk4w7q-b1 { background: #ffd166; animation-name: mk4w7q-g1; }\n.mk4w7q-b2 { background: #7dd3fc; animation-name: mk4w7q-g2; animation-delay: .15s; }\n.mk4w7q-b3 { background: #a3e635; animation-name: mk4w7q-g3; animation-delay: .3s; }\n.mk4w7q-val { width: 34px; color: #8b93a7; font: 600 12px system-ui, sans-serif; text-align: right; }\n@keyframes mk4w7q-g1 { to { width: 72%; } }\n@keyframes mk4w7q-g2 { to { width: 45%; } }\n@keyframes mk4w7q-g3 { to { width: 90%; } }",
+      "js": null
+    },
+    {
+      "id": "#m7k4vn",
+      "slug": "motion-swirl-in",
+      "category": "motion",
+      "title": "Спиральный прилёт",
+      "tags": [
+        "motion",
+        "entrance",
+        "spiral",
+        "badge"
+      ],
+      "weight": "css",
+      "description": "Элемент влетает по спирали: полтора оборота и масштаб 0 → 1 собираются в ровный значок — эффектное появление для наград и достижений.",
+      "i18n": {
+        "en": {
+          "title": "Swirl fly-in",
+          "description": "The element flies in along a spiral: a turn and a half plus scale 0 → 1 settle into an even badge — a showy entrance for rewards and achievements.",
+          "demo": {
+            "label": "Reward"
+          }
+        }
+      },
+      "demo": {
+        "label": "Награда"
+      },
+      "html": "<span class=\"m7k4vn-chip\">\n  <span class=\"m7k4vn-star\"></span>\n  <span>{{label}}</span>\n</span>",
+      "css": ".m7k4vn-chip {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 20px; border-radius: 999px;\n  border: 1px solid #3a2f22; background: #1c1710;\n  color: #f0d9a8; font-size: 14px; font-weight: 600;\n  animation: m7k4vn-swirl 1s ease both;\n}\n.m7k4vn-star {\n  width: 10px; height: 10px; border-radius: 50%;\n  background: #ffc857; box-shadow: 0 0 10px rgba(255, 200, 87, .8);\n}\n@keyframes m7k4vn-swirl {\n  0% { transform: rotate(-540deg) scale(0); opacity: 0; }\n  100% { transform: rotate(0deg) scale(1); opacity: 1; }\n}",
       "js": null
     },
     {
