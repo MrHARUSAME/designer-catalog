@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.4.0",
-  "generated": "2026-12-20T12:08:26.234Z",
+  "generated": "2026-12-20T12:15:07.460Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -674,6 +674,29 @@
       "js": "const wrap = root.querySelector('.c5t8hv-wrap');\nconst card = root.querySelector('.c5t8hv-card');\nfunction onMove(e) {\n  const r = wrap.getBoundingClientRect();\n  const px = (e.clientX - r.left) / r.width - .5;\n  const py = (e.clientY - r.top) / r.height - .5;\n  card.style.transition = \"transform 0s\";\n  card.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 14).toFixed(2)}deg)`;\n}\nfunction onLeave() {\n  card.style.transition = \"\";\n  card.style.transform = \"\";\n}\nwrap.addEventListener('pointermove', onMove);\nwrap.addEventListener('pointerleave', onLeave);\nreturn () => {\n  wrap.removeEventListener('pointermove', onMove);\n  wrap.removeEventListener('pointerleave', onLeave);\n};"
     },
     {
+      "id": "#c7m2kw",
+      "slug": "card-tilt-in",
+      "category": "card",
+      "title": "Наклон-въезд карточки",
+      "tags": [
+        "card",
+        "entrance",
+        "tilt",
+        "3d"
+      ],
+      "weight": "css",
+      "description": "Карточка въезжает сверху с наклоном: поворот, сдвиг и лёгкий перекос собираются в ровное положение. Мягко вводит новые элементы списка или галереи.",
+      "i18n": {
+        "en": {
+          "title": "Tilt-in card entrance",
+          "description": "The card enters from the top with a tilt: rotation, shift and a slight skew settle into place. A soft way to introduce new list or gallery items."
+        }
+      },
+      "html": "<div class=\"c7m2kw-card\">\n  <span class=\"c7m2kw-line c7m2kw-line-a\"></span>\n  <span class=\"c7m2kw-line c7m2kw-line-b\"></span>\n</div>",
+      "css": ".c7m2kw-card {\n  width: min(300px, 100%); padding: 20px;\n  border-radius: 14px; border: 1px solid #2a2f3a;\n  background: linear-gradient(160deg, #1a1e2a, #12141c);\n  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);\n  animation: c7m2kw-tilt-in 1s ease both;\n}\n.c7m2kw-line { display: block; height: 10px; border-radius: 6px; background: #2c3140; }\n.c7m2kw-line-a { width: 70%; background: linear-gradient(90deg, #6a5cff, #8f7bff); }\n.c7m2kw-line-b { width: 45%; margin-top: 10px; }\n@keyframes c7m2kw-tilt-in {\n  0% { transform: perspective(600px) rotateY(30deg) translateY(-300px) skewY(-30deg); opacity: 0; }\n  100% { transform: perspective(600px) rotateY(0deg) translateY(0) skewY(0deg); opacity: 1; }\n}",
+      "js": null
+    },
+    {
       "id": "#d2k8vn",
       "slug": "desktop-acrylic",
       "category": "desktop",
@@ -703,6 +726,37 @@
       },
       "html": "<div class=\"d2k8vn-stage\">\n  <div class=\"d2k8vn-acrylic\">\n    <h3>{{panelTitle}}</h3>\n    <p>{{panelText}}</p>\n  </div>\n</div>",
       "css": ".d2k8vn-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden; border-radius: 8px;\n  background:\n    radial-gradient(circle at 20% 28%, rgba(72, 142, 255, .5) 0 14%, rgba(72, 142, 255, 0) 38%),\n    radial-gradient(circle at 42% 82%, rgba(255, 122, 84, .42) 0 13%, rgba(255, 122, 84, 0) 36%),\n    radial-gradient(circle at 66% 38%, rgba(158, 92, 255, .38) 0 12%, rgba(158, 92, 255, 0) 34%),\n    linear-gradient(120deg, #2b2f3a 0 40%, #1b1e27 40% 100%);\n}\n.d2k8vn-acrylic::after {\n  content: \"\"; position: absolute; inset: 0; border-radius: inherit;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27120%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27120%27 height=%27120%27 filter=%27url(%23n)%27 opacity=%270.6%27/%3E%3C/svg%3E\");\n  opacity: .07; pointer-events: none;\n}\n.d2k8vn-acrylic {\n  position: absolute; left: 24px; top: 24px; bottom: 24px; width: 200px;\n  padding: 18px 20px; border-radius: 12px;\n  background: rgba(20, 22, 28, .55);\n  backdrop-filter: blur(18px) saturate(1.3);\n  -webkit-backdrop-filter: blur(18px) saturate(1.3);\n  border: 1px solid rgba(255, 255, 255, .14);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,0,0,.45);\n  color: #e8eaf0;\n}\n.d2k8vn-acrylic h3 { margin: 0 0 6px; font-size: 15px; }\n.d2k8vn-acrylic p { margin: 0; font-size: 12.5px; color: #9aa0ae; }",
+      "js": null
+    },
+    {
+      "id": "#d9k4tp",
+      "slug": "desktop-hinge",
+      "category": "desktop",
+      "title": "Срыв на петлях",
+      "tags": [
+        "panel",
+        "dismiss",
+        "hinge",
+        "theatrical"
+      ],
+      "weight": "css",
+      "description": "Панель раскачивается на верхней петле и срывается вниз — как лист, оторванный от блокнота. Театрально закрывает окно или уведомление.",
+      "i18n": {
+        "en": {
+          "title": "Hinge peel-off",
+          "description": "The panel swings on a top hinge and tears off downward — like a page torn from a notebook. A theatrical way to close a window or notification.",
+          "demo": {
+            "title": "Notification",
+            "text": "The panel tore off its hinge and flew away."
+          }
+        }
+      },
+      "demo": {
+        "title": "Уведомление",
+        "text": "Панель сорвалась с петли и улетела вниз."
+      },
+      "html": "<div class=\"d9k4tp-note\">\n  <span class=\"d9k4tp-title\">{{title}}</span>\n  <p class=\"d9k4tp-text\">{{text}}</p>\n</div>",
+      "css": ".d9k4tp-note {\n  width: min(280px, 100%); padding: 16px 18px;\n  border-radius: 12px; border: 1px solid #3a3348;\n  background: linear-gradient(165deg, #241f33, #171420);\n  box-shadow: 0 14px 34px rgba(0, 0, 0, .4);\n  transform-origin: top left;\n  animation: d9k4tp-hinge 2s ease-in-out both;\n}\n.d9k4tp-title { display: block; color: #d8b4fe; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }\n.d9k4tp-text { margin: 8px 0 0; color: #c8ccd8; font-size: 14px; line-height: 1.45; }\n@keyframes d9k4tp-hinge {\n  0% { transform: rotate(0deg); animation-timing-function: ease-in-out; }\n  20%, 60% { transform: rotate(80deg); animation-timing-function: ease-in-out; }\n  40%, 80% { transform: rotate(60deg); opacity: 1; animation-timing-function: ease-in-out; }\n  100% { transform: translate3d(0, 340px, 0); opacity: 0; }\n}",
       "js": null
     },
     {
@@ -1115,6 +1169,35 @@
       },
       "html": "<h2 class=\"v982bf-text\">{{title}}</h2>",
       "css": ".v982bf-text {\n  margin: 0; font: 800 30px/1.25 system-ui, sans-serif;\n  background: linear-gradient(90deg, #ffd166, #ef476f, #06d6a0, #ffd166);\n  background-size: 200% 100%;\n  -webkit-background-clip: text; background-clip: text;\n  color: transparent;\n  animation: v982bf-slide 6s linear infinite;\n}\n@keyframes v982bf-slide { to { background-position: 200% 0; } }",
+      "js": null
+    },
+    {
+      "id": "#vf3n8q",
+      "slug": "fx-vibrate",
+      "category": "fx",
+      "title": "Вибрация уведомления",
+      "tags": [
+        "vibration",
+        "alert",
+        "attention",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Элемент быстро вибрирует на месте — телесный «заряд» внимания без звука. Так вибрируют новое уведомление или индикатор ожидания.",
+      "i18n": {
+        "en": {
+          "title": "Alert vibration",
+          "description": "The element vibrates quickly in place — a bodily charge of attention without sound. This is how a new notification or a waiting indicator buzzes.",
+          "demo": {
+            "label": "New notification"
+          }
+        }
+      },
+      "demo": {
+        "label": "Новое уведомление"
+      },
+      "html": "<div class=\"vf3n8q-alert\">\n  <span class=\"vf3n8q-dot\"></span>\n  <span>{{label}}</span>\n</div>",
+      "css": ".vf3n8q-alert {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 18px; border-radius: 999px;\n  border: 1px solid #2f3a2c; background: #161c14;\n  color: #c9e4c5; font-size: 14px;\n  animation: vf3n8q-vibrate .5s linear infinite;\n}\n.vf3n8q-dot { width: 9px; height: 9px; border-radius: 50%; background: #7ddc6f; box-shadow: 0 0 10px rgba(125, 220, 111, .8); }\n@keyframes vf3n8q-vibrate {\n  0% { transform: translate(0, 0); }\n  20% { transform: translate(2px, -2px); }\n  40% { transform: translate(2px, 2px); }\n  60% { transform: translate(-2px, 2px); }\n  80% { transform: translate(-2px, -2px); }\n  100% { transform: translate(0, 0); }\n}",
       "js": null
     },
     {

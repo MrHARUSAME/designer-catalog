@@ -1,0 +1,38 @@
+registerEntry({
+  id: '#c7m2kw',
+  category: 'card',
+  title: 'Наклон-въезд карточки',
+  tags: ['card', 'entrance', 'tilt', '3d'],
+  weight: 'css',
+  description: 'Карточка въезжает сверху с наклоном: поворот, сдвиг и лёгкий перекос собираются в ровное положение. Мягко вводит новые элементы списка или галереи.',
+  i18n: {
+    en: {
+      title: 'Tilt-in card entrance',
+      description: 'The card enters from the top with a tilt: rotation, shift and a slight skew settle into place. A soft way to introduce new list or gallery items.',
+    },
+  },
+  demo: null,
+  html: [
+    '<div class="c7m2kw-card">',
+    '  <span class="c7m2kw-line c7m2kw-line-a"></span>',
+    '  <span class="c7m2kw-line c7m2kw-line-b"></span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.c7m2kw-card {',
+    '  width: min(300px, 100%); padding: 20px;',
+    '  border-radius: 14px; border: 1px solid #2a2f3a;',
+    '  background: linear-gradient(160deg, #1a1e2a, #12141c);',
+    '  box-shadow: 0 12px 32px rgba(0, 0, 0, .35);',
+    '  animation: c7m2kw-tilt-in 1s ease both;',
+    '}',
+    '.c7m2kw-line { display: block; height: 10px; border-radius: 6px; background: #2c3140; }',
+    '.c7m2kw-line-a { width: 70%; background: linear-gradient(90deg, #6a5cff, #8f7bff); }',
+    '.c7m2kw-line-b { width: 45%; margin-top: 10px; }',
+    '@keyframes c7m2kw-tilt-in {',
+    '  0% { transform: perspective(600px) rotateY(30deg) translateY(-300px) skewY(-30deg); opacity: 0; }',
+    '  100% { transform: perspective(600px) rotateY(0deg) translateY(0) skewY(0deg); opacity: 1; }',
+    '}',
+  ].join('\n'),
+  js: null,
+});
