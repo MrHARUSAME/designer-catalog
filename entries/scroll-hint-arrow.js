@@ -1,0 +1,38 @@
+registerEntry({
+  id: '#s8m3vx',
+  category: 'scroll',
+  title: 'Стрелка-подсказка',
+  tags: ['scroll', 'hint', 'arrow', 'loop'],
+  weight: 'css',
+  description: 'Стрелка подпрыгивает внизу сцены — подсказка «прокрути дальше». Спокойный цикл с паузой, только transform.',
+  i18n: {
+    en: {
+      title: 'Scroll hint arrow',
+      description: 'The arrow bounces at the bottom of the scene — a «scroll further» hint. Calm paused loop, transform-only.',
+    },
+  },
+  html: [
+    '<div class="s8m3vx-hint">',
+    '  <span class="s8m3vx-arrow"></span>',
+    '</div>',
+  ].join('\n'),
+  css: [
+    '.s8m3vx-hint {',
+    '  display: flex; flex-direction: column; align-items: center;',
+    '  width: 120px; padding: 20px 0;',
+    '  border-radius: 12px; background: #14161c; border: 1px solid #23262e;',
+    '}',
+    '.s8m3vx-arrow {',
+    '  width: 14px; height: 14px;',
+    '  border-right: 3px solid #9aa1b0; border-bottom: 3px solid #9aa1b0;',
+    '  transform: rotate(45deg);',
+    '  animation: s8m3vx-hop 1.8s ease-in-out infinite;',
+    '}',
+    '@keyframes s8m3vx-hop {',
+    '  0%, 55%, 100% { transform: rotate(45deg) translate(0, 0); }',
+    '  70% { transform: rotate(45deg) translate(5px, 5px); }',
+    '  85% { transform: rotate(45deg) translate(0, 0); }',
+    '}',
+  ].join('\n'),
+  js: null,
+});

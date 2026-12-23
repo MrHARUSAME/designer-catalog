@@ -1,0 +1,30 @@
+registerEntry({
+  id: '#h3w8qn',
+  category: 'hover',
+  title: 'Наклон плитки',
+  tags: ['hover', 'tilt', 'tile', 'css'],
+  weight: 'css',
+  description: 'Плитка наклоняется и приподнимается при наведении — тактильный отклик галереи. Наклон собран из rotate и scale на hover.',
+  i18n: {
+    en: {
+      title: 'Tile tilt on hover',
+      description: 'The tile tilts and lifts on hover — a tactile response for galleries. The tilt is built from rotate and scale on hover.',
+    },
+  },
+  html: '<div class="h3w8qn-tile"></div>',
+  css: [
+    '.h3w8qn-tile {',
+    '  width: 140px; height: 140px; border-radius: 16px;',
+    '  background: linear-gradient(150deg, #6d5bd0, #3f9e6a 55%, #f4a259);',
+    '  border: 1px solid #343b4a;',
+    '  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);',
+    '  cursor: pointer;',
+    '  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s ease;',
+    '}',
+    '.h3w8qn-tile:hover {',
+    '  transform: rotate(-4deg) scale(1.07) translateY(-6px);',
+    '  box-shadow: 0 16px 32px rgba(0, 0, 0, .5);',
+    '}',
+  ].join('\n'),
+  js: null,
+});

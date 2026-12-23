@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.5.0",
-  "generated": "2026-12-23T22:43:53.602Z",
+  "generated": "2026-12-23T22:47:38.233Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -83,6 +83,29 @@
       },
       "html": "<div class=\"th3uvm22-stage\">\n  <div class=\"th3uvm22-ring\">\n    <div class=\"th3uvm22-panel\">{{p1}}</div>\n    <div class=\"th3uvm22-panel\">{{p2}}</div>\n    <div class=\"th3uvm22-panel\">{{p3}}</div>\n    <div class=\"th3uvm22-panel\">{{p4}}</div>\n  </div>\n</div>",
       "css": ".th3uvm22-stage {\n  width: 100%; height: 200px; overflow: hidden;\n  display: flex; align-items: center; justify-content: center;\n  background: #0e1016; border-radius: 14px;\n  perspective: 900px;\n}\n.th3uvm22-ring {\n  position: relative; width: 150px; height: 90px;\n  transform-style: preserve-3d;\n  animation: th3uvm22-spin 16s linear infinite;\n}\n.th3uvm22-stage:hover .th3uvm22-ring { animation-play-state: paused; }\n.th3uvm22-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  background: #14161c; border: 1px solid #23262e; border-radius: 10px;\n  color: #e8eaf0; font: 600 14px/1 system-ui, sans-serif;\n  backface-visibility: hidden;\n}\n.th3uvm22-panel:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(2) { transform: rotateY(90deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(3) { transform: rotateY(180deg) translateZ(160px); }\n.th3uvm22-panel:nth-child(4) { transform: rotateY(270deg) translateZ(160px); }\n@keyframes th3uvm22-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }",
+      "js": null
+    },
+    {
+      "id": "#3k7w2n",
+      "slug": "3d-coin-spin",
+      "category": "3d",
+      "title": "Монета",
+      "tags": [
+        "3d",
+        "rotate",
+        "coin",
+        "loop"
+      ],
+      "weight": "css",
+      "description": "Монета вращается вокруг вертикальной оси — простой пример объёма без картинок. Перспектива задаётся контейнеру, иначе вращение выглядит плоским.",
+      "i18n": {
+        "en": {
+          "title": "Spinning coin",
+          "description": "The coin spins around its vertical axis — a simple volume demo without images. Perspective goes on the container, otherwise the spin looks flat."
+        }
+      },
+      "html": "<div class=\"th3k7w2n-scene\">\n  <div class=\"th3k7w2n-coin\"></div>\n</div>",
+      "css": ".th3k7w2n-scene { perspective: 600px; width: 120px; height: 120px; }\n.th3k7w2n-coin {\n  width: 120px; height: 120px; border-radius: 50%;\n  background: radial-gradient(circle at 35% 30%, #ffe9a8, #f4b942 45%, #b97e1e 78%, #8a5c14);\n  box-shadow: inset 0 0 0 6px rgba(255, 235, 170, .3), 0 10px 24px rgba(0, 0, 0, .45);\n  animation: th3k7w2n-spin 2.6s linear infinite;\n}\n@keyframes th3k7w2n-spin {\n  from { transform: rotateY(0deg); }\n  to { transform: rotateY(360deg); }\n}",
       "js": null
     },
     {
@@ -418,6 +441,29 @@
       "js": "const stage = root.querySelector('.g6q3zd-stage');\nconst canvas = root.querySelector('.g6q3zd-canvas');\nconst ctx = canvas.getContext(\"2d\");\nconst N = 40;\nconst pts = Array.from({ length: N }, () => ({\n  x: Math.random(), y: Math.random(),\n  vx: (Math.random() - .5) * .0012,\n  vy: (Math.random() - .5) * .0012,\n}));\nconst mouse = { x: -1, y: -1 };\nlet W = 0, H = 0, raf = 0;\nfunction resize() {\n  const r = stage.getBoundingClientRect();\n  W = canvas.width = Math.max(1, r.width);\n  H = canvas.height = Math.max(1, r.height);\n}\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;\n}\nfunction onLeave() { mouse.x = -1; mouse.y = -1; }\nfunction tick() {\n  ctx.clearRect(0, 0, W, H);\n  for (const p of pts) {\n    p.x += p.vx; p.y += p.vy;\n    if (p.x < 0 || p.x > 1) p.vx *= -1;\n    if (p.y < 0 || p.y > 1) p.vy *= -1;\n    const x = p.x * W, y = p.y * H;\n    const dx = x - mouse.x, dy = y - mouse.y;\n    const d = Math.hypot(dx, dy);\n    if (d < 70 && d > 0) { p.x += (dx / d) * .004; p.y += (dy / d) * .004; }\n  }\n  ctx.lineWidth = 1;\n  ctx.strokeStyle = \"#ffd166\";\n  for (let i = 0; i < N; i++) {\n    for (let j = i + 1; j < N; j++) {\n      const ax = pts[i].x * W, ay = pts[i].y * H;\n      const bx = pts[j].x * W, by = pts[j].y * H;\n      const d = Math.hypot(ax - bx, ay - by);\n      if (d < 90) {\n        ctx.globalAlpha = (1 - d / 90) * .5;\n        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();\n      }\n    }\n  }\n  ctx.globalAlpha = 1;\n  ctx.fillStyle = \"#ffd166\";\n  for (const p of pts) {\n    ctx.beginPath();\n    ctx.arc(p.x * W, p.y * H, 2, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  raf = requestAnimationFrame(tick);\n}\nresize();\nwindow.addEventListener('resize', resize);\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  window.removeEventListener('resize', resize);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
     },
     {
+      "id": "#g9x4mk",
+      "slug": "bg-twinkling-stars",
+      "category": "bg",
+      "title": "Мерцающие звёзды",
+      "tags": [
+        "background",
+        "stars",
+        "twinkle",
+        "loop"
+      ],
+      "weight": "css",
+      "description": "Звёзды мерцают с разными задержками — живой ночной фон без единой картинки. Мерцание — смена прозрачности у точек-градиентов.",
+      "i18n": {
+        "en": {
+          "title": "Twinkling stars",
+          "description": "Stars twinkle with staggered delays — a living night background without a single image. Twinkling is opacity shifts on gradient dots."
+        }
+      },
+      "html": "<div class=\"g9x4mk-sky\"></div>",
+      "css": ".g9x4mk-sky {\n  position: relative; width: 100%; height: 140px;\n  border-radius: 12px; overflow: hidden;\n  background: linear-gradient(180deg, #0b1020, #16203a 70%, #1b2542);\n}\n.g9x4mk-sky::before, .g9x4mk-sky::after {\n  content: \"\"; position: absolute; inset: 0;\n  background-image:\n    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),\n    radial-gradient(1px 1px at 28% 64%, #cfe0ff, transparent),\n    radial-gradient(2px 2px at 44% 18%, #fff, transparent),\n    radial-gradient(1px 1px at 61% 47%, #cfe0ff, transparent),\n    radial-gradient(1.5px 1.5px at 77% 26%, #fff, transparent),\n    radial-gradient(1px 1px at 89% 68%, #cfe0ff, transparent);\n  animation: g9x4mk-twinkle 2.4s ease-in-out infinite alternate;\n}\n.g9x4mk-sky::after {\n  background-image:\n    radial-gradient(1px 1px at 19% 44%, #fff, transparent),\n    radial-gradient(1.5px 1.5px at 36% 81%, #cfe0ff, transparent),\n    radial-gradient(1px 1px at 53% 33%, #fff, transparent),\n    radial-gradient(2px 2px at 69% 72%, #cfe0ff, transparent),\n    radial-gradient(1px 1px at 84% 15%, #fff, transparent),\n    radial-gradient(1.5px 1.5px at 94% 52%, #cfe0ff, transparent);\n  animation-delay: -1.2s;\n}\n@keyframes g9x4mk-twinkle {\n  from { opacity: .25; }\n  to { opacity: 1; }\n}",
+      "js": null
+    },
+    {
       "id": "#br69rh",
       "slug": "btn-arrow-slide",
       "category": "btn",
@@ -592,6 +638,35 @@
       "js": null
     },
     {
+      "id": "#b8m4xq",
+      "slug": "btn-shine",
+      "category": "btn",
+      "title": "Блик на кнопке",
+      "tags": [
+        "button",
+        "hover",
+        "shine",
+        "css"
+      ],
+      "weight": "css",
+      "description": "По наведению через кнопку пробегает блик — аккуратный отклик для основных действий. Механизм: скошенный градиент, выезжающий через overflow-hidden.",
+      "i18n": {
+        "en": {
+          "title": "Button shine",
+          "description": "A shine sweeps across the button on hover — a neat response for primary actions. Mechanism: a skewed gradient sliding through an overflow-hidden box.",
+          "demo": {
+            "cta": "Send"
+          }
+        }
+      },
+      "demo": {
+        "cta": "Отправить"
+      },
+      "html": "<button class=\"b8m4xq-btn\">{{cta}}</button>",
+      "css": ".b8m4xq-btn {\n  position: relative; overflow: hidden;\n  padding: 12px 28px; border: 1px solid #3a4152; border-radius: 10px;\n  background: linear-gradient(160deg, #2b3140, #1a1e28);\n  color: #e8eaf0; font-size: 15px; font-weight: 600; cursor: pointer;\n}\n.b8m4xq-btn::after {\n  content: \"\"; position: absolute; top: 0; left: 0;\n  width: 50%; height: 100%;\n  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .28), transparent);\n  transform: translateX(-160%) skewX(-20deg);\n  transition: transform .55s ease;\n}\n.b8m4xq-btn:hover::after { transform: translateX(320%) skewX(-20deg); }",
+      "js": null
+    },
+    {
       "id": "#b2x8mq",
       "slug": "btn-spring-press",
       "category": "btn",
@@ -618,6 +693,37 @@
       },
       "html": "<button class=\"b2x8mq-btn\">{{label}}</button>",
       "css": ".b2x8mq-btn {\n  padding: 14px 36px; border: 0; border-radius: 12px;\n  background: #ffd166; color: #0b0c10;\n  font: 600 15px/1 system-ui, sans-serif; letter-spacing: .04em;\n  cursor: pointer;\n  box-shadow: 0 6px 18px rgba(255, 209, 102, .25);\n  transition: transform .5s cubic-bezier(.34, 1.8, .64, 1),\n              box-shadow .5s cubic-bezier(.34, 1.8, .64, 1);\n}\n.b2x8mq-btn:active {\n  transform: scale(.92, .86);\n  box-shadow: 0 2px 8px rgba(255, 209, 102, .18);\n  transition: transform .07s ease-out, box-shadow .07s ease-out;\n}\n.b2x8mq-btn:focus-visible {\n  outline: 2px solid #7dd3fc; outline-offset: 3px;\n}",
+      "js": null
+    },
+    {
+      "id": "#c6v9kw",
+      "slug": "card-badge-pop",
+      "category": "card",
+      "title": "Бейдж с прыжком",
+      "tags": [
+        "card",
+        "badge",
+        "hover",
+        "bounce"
+      ],
+      "weight": "css",
+      "description": "При наведении на карточку бейдж «Новинка» подпрыгивает с перелётом — акцент для промо-плиток. Пружинистый масштаб через ключевые кадры.",
+      "i18n": {
+        "en": {
+          "title": "Bouncing badge",
+          "description": "On card hover the «New» badge bounces with an overshoot — an accent for promo tiles. Springy scale via keyframes.",
+          "demo": {
+            "badge": "New",
+            "title": "Product card"
+          }
+        }
+      },
+      "demo": {
+        "badge": "Новинка",
+        "title": "Карточка товара"
+      },
+      "html": "<div class=\"c6v9kw-card\">\n  <span class=\"c6v9kw-badge\">{{badge}}</span>\n  <p class=\"c6v9kw-title\">{{title}}</p>\n</div>",
+      "css": ".c6v9kw-card {\n  position: relative; width: 220px; padding: 40px 18px 18px;\n  border-radius: 14px; border: 1px solid #23262e;\n  background: linear-gradient(160deg, #2b3140, #1a1e28);\n}\n.c6v9kw-badge {\n  position: absolute; top: -12px; left: 14px;\n  padding: 4px 12px; border-radius: 999px;\n  background: #f4a259; color: #1a1206;\n  font-size: 12px; font-weight: 800; letter-spacing: .02em;\n  transform: scale(0);\n}\n.c6v9kw-card:hover .c6v9kw-badge {\n  animation: c6v9kw-pop .5s cubic-bezier(.34, 1.56, .64, 1) both;\n}\n.c6v9kw-title { margin: 0; color: #e8eaf0; font-size: 15px; font-weight: 700; }\n@keyframes c6v9kw-pop {\n  0% { transform: scale(0); }\n  60% { transform: scale(1.25); }\n  100% { transform: scale(1); }\n}",
       "js": null
     },
     {
@@ -1036,6 +1142,29 @@
       "js": "const preview = root.querySelector('.d8xam9-preview');\nconst buttons = Array.from(root.querySelectorAll(\".d8xam9-layout\"));\nfunction onEnter(e) { preview.dataset.active = e.currentTarget.dataset.layout; }\nfunction onLeave() { delete preview.dataset.active; }\nbuttons.forEach((b) => {\n  b.addEventListener('mouseenter', onEnter);\n  b.addEventListener('mouseleave', onLeave);\n  b.addEventListener('focus', onEnter);\n  b.addEventListener('blur', onLeave);\n});\nreturn () => {\n  buttons.forEach((b) => {\n    b.removeEventListener('mouseenter', onEnter);\n    b.removeEventListener('mouseleave', onLeave);\n    b.removeEventListener('focus', onEnter);\n    b.removeEventListener('blur', onLeave);\n  });\n};"
     },
     {
+      "id": "#d4n7xk",
+      "slug": "desktop-taskbar-bounce",
+      "category": "desktop",
+      "title": "Прыгающая иконка",
+      "tags": [
+        "taskbar",
+        "bounce",
+        "loop",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Иконка на панели задач подпрыгивает со сплющиванием — так система показывает запуск приложения. Цикл с паузой, только transform.",
+      "i18n": {
+        "en": {
+          "title": "Bouncing taskbar icon",
+          "description": "The taskbar icon bounces with a squash — how the system signals an app launch. Paused loop, transform-only."
+        }
+      },
+      "html": "<div class=\"d4n7xk-taskbar\">\n  <span class=\"d4n7xk-icon\"></span>\n</div>",
+      "css": ".d4n7xk-taskbar {\n  display: flex; align-items: flex-end; justify-content: center;\n  width: 160px; height: 72px; padding-bottom: 8px;\n  border-radius: 12px; background: rgba(20, 22, 28, .85);\n  border: 1px solid #23262e;\n}\n.d4n7xk-icon {\n  width: 40px; height: 40px; border-radius: 10px;\n  background: linear-gradient(160deg, #7dd3a0, #3f9e6a);\n  transform-origin: bottom center;\n  animation: d4n7xk-bounce 1.6s ease-in-out infinite;\n}\n@keyframes d4n7xk-bounce {\n  0%, 55%, 100% { transform: translateY(0) scale(1, 1); }\n  65% { transform: translateY(-16px) scale(.96, 1.06); }\n  78% { transform: translateY(0) scale(1.08, .92); }\n  88% { transform: translateY(-6px) scale(.98, 1.03); }\n}",
+      "js": null
+    },
+    {
       "id": "#d9m4kx",
       "slug": "desktop-toast",
       "category": "desktop",
@@ -1151,6 +1280,35 @@
       },
       "html": "<div class=\"f4k8ms-field\">\n  <span class=\"f4k8ms-label\">{{label}}</span>\n  <span class=\"f4k8ms-input\"></span>\n</div>",
       "css": ".f4k8ms-field { width: min(260px, 100%); }\n.f4k8ms-label {\n  display: block; margin-bottom: 10px;\n  color: #9aa2b8; font-size: 13px; font-weight: 600; white-space: nowrap;\n  animation: f4k8ms-contract 1s ease both;\n}\n.f4k8ms-input {\n  display: block; height: 40px; border-radius: 10px;\n  border: 1px solid #2a2f3a; background: #12141c;\n}\n@keyframes f4k8ms-contract {\n  0% { letter-spacing: .35em; filter: blur(12px); opacity: 0; }\n  100% { letter-spacing: normal; filter: blur(0); opacity: 1; }\n}",
+      "js": null
+    },
+    {
+      "id": "#f7k3vm",
+      "slug": "form-focus-underline",
+      "category": "form",
+      "title": "Подчёркивание при фокусе",
+      "tags": [
+        "input",
+        "focus",
+        "underline",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Под полем прочерчивается линия при фокусе — спокойный акцент ввода. Линия рисуется масштабированием и не сдвигает layout.",
+      "i18n": {
+        "en": {
+          "title": "Focus underline",
+          "description": "A line draws under the field on focus — a calm input accent. The line is drawn by scaling and never shifts the layout.",
+          "demo": {
+            "placeholder": "Your email"
+          }
+        }
+      },
+      "demo": {
+        "placeholder": "Ваш email"
+      },
+      "html": "<span class=\"f7k3vm-field\">\n  <input class=\"f7k3vm-input\" type=\"text\" placeholder=\"{{placeholder}}\">\n</span>",
+      "css": ".f7k3vm-field { position: relative; display: inline-block; }\n.f7k3vm-field::after {\n  content: \"\"; position: absolute; left: 0; bottom: 0;\n  width: 100%; height: 2px; background: #7dd3a0;\n  transform: scaleX(0); transform-origin: left center;\n  transition: transform .3s ease;\n}\n.f7k3vm-field:focus-within::after { transform: scaleX(1); }\n.f7k3vm-input {\n  width: 220px; padding: 10px 4px 12px;\n  border: 0; border-bottom: 2px solid #343b4a;\n  background: transparent; color: #e8eaf0;\n  font-size: 15px; outline: none;\n}\n.f7k3vm-input::placeholder { color: #6b7280; }",
       "js": null
     },
     {
@@ -1725,6 +1883,29 @@
       "js": null
     },
     {
+      "id": "#h3w8qn",
+      "slug": "hover-tile-tilt",
+      "category": "hover",
+      "title": "Наклон плитки",
+      "tags": [
+        "hover",
+        "tilt",
+        "tile",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Плитка наклоняется и приподнимается при наведении — тактильный отклик галереи. Наклон собран из rotate и scale на hover.",
+      "i18n": {
+        "en": {
+          "title": "Tile tilt on hover",
+          "description": "The tile tilts and lifts on hover — a tactile response for galleries. The tilt is built from rotate and scale on hover."
+        }
+      },
+      "html": "<div class=\"h3w8qn-tile\"></div>",
+      "css": ".h3w8qn-tile {\n  width: 140px; height: 140px; border-radius: 16px;\n  background: linear-gradient(150deg, #6d5bd0, #3f9e6a 55%, #f4a259);\n  border: 1px solid #343b4a;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s ease;\n}\n.h3w8qn-tile:hover {\n  transform: rotate(-4deg) scale(1.07) translateY(-6px);\n  box-shadow: 0 16px 32px rgba(0, 0, 0, .5);\n}",
+      "js": null
+    },
+    {
       "id": "#l8j3pk",
       "slug": "loader-blob",
       "category": "loader",
@@ -1745,6 +1926,29 @@
       },
       "html": "<div class=\"l8j3pk-blob\"></div>",
       "css": ".l8j3pk-blob {\n  width: 72px; height: 72px;\n  background: linear-gradient(135deg, #7dd3fc, #c084fc);\n  border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%;\n  animation: l8j3pk-morph 4s ease-in-out infinite, l8j3pk-turn 7s linear infinite;\n}\n@keyframes l8j3pk-morph {\n  0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%; }\n  33% { border-radius: 40% 60% 45% 55% / 60% 45% 55% 40%; }\n  66% { border-radius: 55% 45% 60% 40% / 45% 55% 50% 50%; }\n}\n@keyframes l8j3pk-turn { to { transform: rotate(1turn); } }",
+      "js": null
+    },
+    {
+      "id": "#l5k7xm",
+      "slug": "loader-bouncing-dots",
+      "category": "loader",
+      "title": "Прыгающие точки",
+      "tags": [
+        "loader",
+        "dots",
+        "bounce",
+        "loop"
+      ],
+      "weight": "css",
+      "description": "Три точки прыгают по очереди — классический индикатор загрузки. Сдвинутые задержки гонят волну слева направо.",
+      "i18n": {
+        "en": {
+          "title": "Bouncing dots",
+          "description": "Three dots bounce in sequence — a classic loading indicator. Staggered delays send the wave left to right."
+        }
+      },
+      "html": "<div class=\"l5k7xm-dots\">\n  <span class=\"l5k7xm-dot\"></span><span class=\"l5k7xm-dot\"></span><span class=\"l5k7xm-dot\"></span>\n</div>",
+      "css": ".l5k7xm-dots { display: flex; gap: 10px; align-items: flex-end; height: 48px; }\n.l5k7xm-dot {\n  width: 14px; height: 14px; border-radius: 50%;\n  background: #7dd3a0;\n  animation: l5k7xm-hop 1.2s ease-in-out infinite;\n}\n.l5k7xm-dot:nth-child(2) { animation-delay: .15s; }\n.l5k7xm-dot:nth-child(3) { animation-delay: .3s; }\n@keyframes l5k7xm-hop {\n  0%, 60%, 100% { transform: translateY(0); opacity: .5; }\n  30% { transform: translateY(-18px); opacity: 1; }\n}",
       "js": null
     },
     {
@@ -2219,6 +2423,39 @@
       "js": "const burger = root.querySelector('.n9m4kq-burger');\nfunction onClick() {\n  burger.classList.toggle(\"open\");\n  const open = burger.classList.contains(\"open\");\n  burger.setAttribute(\"aria-label\", open ? d.closeMenu : d.openMenu);\n}\nburger.addEventListener('click', onClick);\nreturn () => burger.removeEventListener('click', onClick);"
     },
     {
+      "id": "#n7q2wk",
+      "slug": "nav-item-nudge",
+      "category": "nav",
+      "title": "Сдвиг пункта меню",
+      "tags": [
+        "menu",
+        "hover",
+        "nudge",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Пункт меню сдвигается вправо при наведении, проявляя акцент-полосу — навигация отзывается на курсор. Движение только через transform, соседи не прыгают.",
+      "i18n": {
+        "en": {
+          "title": "Menu item nudge",
+          "description": "A menu item nudges right on hover as an accent bar appears — navigation responds to the cursor. Transform-only motion; neighbours stay put.",
+          "demo": {
+            "a": "Home",
+            "b": "Work",
+            "c": "Contact"
+          }
+        }
+      },
+      "demo": {
+        "a": "Главная",
+        "b": "Проекты",
+        "c": "Контакты"
+      },
+      "html": "<nav class=\"n7q2wk-menu\">\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{a}}</span>\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{b}}</span>\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{c}}</span>\n</nav>",
+      "css": ".n7q2wk-menu { display: flex; flex-direction: column; gap: 6px; width: 180px; }\n.n7q2wk-item {\n  position: relative; padding: 10px 14px 10px 16px;\n  border-radius: 8px; color: #c8ccd8; font-size: 14px;\n  background: #14161c; border: 1px solid #23262e;\n  cursor: pointer; outline: none;\n  transition: transform .25s ease, color .25s ease;\n}\n.n7q2wk-item::before {\n  content: \"\"; position: absolute; left: 6px; top: 8px; bottom: 8px;\n  width: 3px; border-radius: 2px; background: #f4a259;\n  transform: scaleY(0); transition: transform .25s ease;\n}\n.n7q2wk-item:hover, .n7q2wk-item:focus-visible { transform: translateX(8px); color: #e8eaf0; }\n.n7q2wk-item:hover::before, .n7q2wk-item:focus-visible::before { transform: scaleY(1); }",
+      "js": null
+    },
+    {
       "id": "#n5k8rs",
       "slug": "nav-lightspeed",
       "category": "nav",
@@ -2463,6 +2700,29 @@
       "html": "<div class=\"s8k4ms-scroller\">\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line\"></i></span>\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line s8k4ms-line-short\"></i></span>\n  <span class=\"s8k4ms-row\"><i class=\"s8k4ms-avatar\"></i><i class=\"s8k4ms-line\"></i></span>\n</div>",
       "css": ".s8k4ms-scroller {\n  width: min(280px, 100%); height: 190px; overflow-y: auto;\n  display: flex; flex-direction: column; gap: 12px;\n  padding: 14px; border-radius: 12px;\n  border: 1px solid #2a2f3a; background: #12141c;\n  perspective: 400px;\n}\n.s8k4ms-row {\n  display: flex; align-items: center; gap: 12px;\n  padding: 12px 14px; border-radius: 10px;\n  border: 1px solid #262b38; background: #1a1e2a;\n  opacity: 0;\n}\n.s8k4ms-avatar {\n  width: 26px; height: 26px; border-radius: 50%;\n  background: linear-gradient(140deg, #6a5cff, #4c8dff); flex-shrink: 0;\n}\n.s8k4ms-line { display: block; height: 9px; border-radius: 5px; background: #2c3140; flex: 1; }\n.s8k4ms-line-short { flex: .6; }\n.s8k4ms-row.in { animation: s8k4ms-depth .8s ease both; }\n@keyframes s8k4ms-depth {\n  0% { transform: translateZ(-80px); opacity: 0; }\n  100% { transform: translateZ(0); opacity: 1; }\n}",
       "js": "const scroller = root.querySelector('.s8k4ms-scroller');\nconst io = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) {\n      e.target.classList.add('in');\n      io.unobserve(e.target);\n    }\n  }\n}, { root: scroller, threshold: .35 });\nscroller.querySelectorAll('.s8k4ms-row').forEach((el) => io.observe(el));\nreturn () => io.disconnect();"
+    },
+    {
+      "id": "#s8m3vx",
+      "slug": "scroll-hint-arrow",
+      "category": "scroll",
+      "title": "Стрелка-подсказка",
+      "tags": [
+        "scroll",
+        "hint",
+        "arrow",
+        "loop"
+      ],
+      "weight": "css",
+      "description": "Стрелка подпрыгивает внизу сцены — подсказка «прокрути дальше». Спокойный цикл с паузой, только transform.",
+      "i18n": {
+        "en": {
+          "title": "Scroll hint arrow",
+          "description": "The arrow bounces at the bottom of the scene — a «scroll further» hint. Calm paused loop, transform-only."
+        }
+      },
+      "html": "<div class=\"s8m3vx-hint\">\n  <span class=\"s8m3vx-arrow\"></span>\n</div>",
+      "css": ".s8m3vx-hint {\n  display: flex; flex-direction: column; align-items: center;\n  width: 120px; padding: 20px 0;\n  border-radius: 12px; background: #14161c; border: 1px solid #23262e;\n}\n.s8m3vx-arrow {\n  width: 14px; height: 14px;\n  border-right: 3px solid #9aa1b0; border-bottom: 3px solid #9aa1b0;\n  transform: rotate(45deg);\n  animation: s8m3vx-hop 1.8s ease-in-out infinite;\n}\n@keyframes s8m3vx-hop {\n  0%, 55%, 100% { transform: rotate(45deg) translate(0, 0); }\n  70% { transform: rotate(45deg) translate(5px, 5px); }\n  85% { transform: rotate(45deg) translate(0, 0); }\n}",
+      "js": null
     },
     {
       "id": "#s4k9nz",
@@ -2851,6 +3111,37 @@
       },
       "html": "<label class=\"c8m4q-stage\">\n  <input class=\"c8m4q-check\" type=\"checkbox\">\n  <span class=\"c8m4q-front\">{{front}}</span>\n  <span class=\"c8m4q-strips\">\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n    <span class=\"c8m4q-strip\"><span class=\"c8m4q-bcopy\">{{back}}</span></span>\n  </span>\n</label>",
       "css": ".c8m4q-stage {\n  position: relative; display: block; width: 100%; height: 170px;\n  border-radius: 8px; overflow: hidden; cursor: pointer; background: #0e1016;\n}\n.c8m4q-check { position: absolute; opacity: 0; }\n.c8m4q-front {\n  position: absolute; inset: 0; display: grid; place-items: center;\n  background: #14161c; color: #e8ecf5; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strips { position: absolute; inset: 0; display: flex; }\n.c8m4q-strip {\n  position: relative; flex: 1; overflow: hidden;\n  transition: transform .5s cubic-bezier(.6, 0, .3, 1);\n}\n.c8m4q-bcopy {\n  position: absolute; top: 0; left: 0; height: 100%; width: 600%;\n  display: grid; place-items: center;\n  background: linear-gradient(150deg, #2b3550, #171c2b);\n  color: #ffd166; font: 600 15px system-ui, sans-serif;\n}\n.c8m4q-strip:nth-child(2) .c8m4q-bcopy { left: -100%; }\n.c8m4q-strip:nth-child(3) .c8m4q-bcopy { left: -200%; }\n.c8m4q-strip:nth-child(4) .c8m4q-bcopy { left: -300%; }\n.c8m4q-strip:nth-child(5) .c8m4q-bcopy { left: -400%; }\n.c8m4q-strip:nth-child(6) .c8m4q-bcopy { left: -500%; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(1) { transform: translateY(-110%); }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(2) { transform: translateY(110%); transition-delay: .05s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(3) { transform: translateY(-110%); transition-delay: .1s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(4) { transform: translateY(110%); transition-delay: .15s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(5) { transform: translateY(-110%); transition-delay: .2s; }\n.c8m4q-check:checked ~ .c8m4q-strips .c8m4q-strip:nth-child(6) { transform: translateY(110%); transition-delay: .25s; }",
+      "js": null
+    },
+    {
+      "id": "#x2v7kn",
+      "slug": "transition-slide",
+      "category": "transition",
+      "title": "Слайд между экранами",
+      "tags": [
+        "transition",
+        "slide",
+        "panels",
+        "loop"
+      ],
+      "weight": "css",
+      "description": "Первый экран уезжает влево, второй приезжает справа — базовый слайд-переход. Проценты ключевых кадров синхронизируют оба экрана.",
+      "i18n": {
+        "en": {
+          "title": "Slide transition",
+          "description": "The first screen slides left as the second arrives from the right — a base slide transition. Keyframe percentages keep both screens in sync.",
+          "demo": {
+            "s1": "Screen one",
+            "s2": "Screen two"
+          }
+        }
+      },
+      "demo": {
+        "s1": "Экран один",
+        "s2": "Экран два"
+      },
+      "html": "<div class=\"x2v7kn-viewport\">\n  <div class=\"x2v7kn-panel x2v7kn-panel-a\">{{s1}}</div>\n  <div class=\"x2v7kn-panel x2v7kn-panel-b\">{{s2}}</div>\n</div>",
+      "css": ".x2v7kn-viewport {\n  position: relative; width: 220px; height: 120px;\n  border-radius: 12px; overflow: hidden;\n  background: #0e1016; border: 1px solid #23262e;\n}\n.x2v7kn-panel {\n  position: absolute; inset: 0;\n  display: flex; align-items: center; justify-content: center;\n  font-size: 15px; font-weight: 700; color: #e8eaf0;\n}\n.x2v7kn-panel-a {\n  background: linear-gradient(160deg, #2b3140, #1a1e28);\n  animation: x2v7kn-a 4s ease-in-out infinite;\n}\n.x2v7kn-panel-b {\n  background: linear-gradient(160deg, #3a2450, #23304e);\n  animation: x2v7kn-b 4s ease-in-out infinite;\n}\n@keyframes x2v7kn-a {\n  0%, 40% { transform: translateX(0); }\n  55%, 90% { transform: translateX(-100%); }\n  100% { transform: translateX(0); }\n}\n@keyframes x2v7kn-b {\n  0%, 40% { transform: translateX(100%); }\n  55%, 90% { transform: translateX(0); }\n  100% { transform: translateX(100%); }\n}",
       "js": null
     },
     {
