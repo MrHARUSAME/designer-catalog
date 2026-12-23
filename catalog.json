@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.5.0",
-  "generated": "2026-12-23T22:47:38.233Z",
+  "generated": "2026-12-23T22:57:10.370Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1826,8 +1826,8 @@
           "description": "The tile grows horizontally from its bottom-right corner on hover — a tidy gallery response. Keep the transform-origin on the shared edge so neighbouring tiles do not jump."
         }
       },
-      "html": "<div class=\"h8m2vw-row\">\n  <span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span>\n  <span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span>\n  <span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span>\n</div>",
-      "css": ".h8m2vw-row { display: flex; gap: 12px; }\n.h8m2vw-tile {\n  display: block; width: 86px; height: 86px; padding: 12px;\n  border-radius: 12px; border: 1px solid #2a2f3a;\n  background: linear-gradient(160deg, #1a1e2a, #12141c);\n  transform-origin: 100% 100%; cursor: pointer;\n}\n.h8m2vw-bar { display: block; height: 8px; border-radius: 4px; background: #2c3140; }\n.h8m2vw-bar-short { width: 60%; margin-top: 8px; background: linear-gradient(90deg, #4c8dff, #6a5cff); }\n.h8m2vw-tile:hover { animation: h8m2vw-scale-up .5s ease both; }\n@keyframes h8m2vw-scale-up {\n  0% { transform: scaleX(0.4); }\n  100% { transform: scaleX(1); }\n}",
+      "html": "<div class=\"h8m2vw-row\">\n  <span class=\"h8m2vw-cell\"><span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span></span>\n  <span class=\"h8m2vw-cell\"><span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span></span>\n  <span class=\"h8m2vw-cell\"><span class=\"h8m2vw-tile\"><i class=\"h8m2vw-bar\"></i><i class=\"h8m2vw-bar h8m2vw-bar-short\"></i></span></span>\n</div>",
+      "css": ".h8m2vw-row { display: flex; gap: 12px; }\n.h8m2vw-cell { display: block; width: 86px; height: 86px; cursor: pointer; }\n.h8m2vw-tile {\n  display: block; width: 86px; height: 86px; padding: 12px;\n  border-radius: 12px; border: 1px solid #2a2f3a;\n  background: linear-gradient(160deg, #1a1e2a, #12141c);\n  transform-origin: 100% 100%;\n}\n.h8m2vw-bar { display: block; height: 8px; border-radius: 4px; background: #2c3140; }\n.h8m2vw-bar-short { width: 60%; margin-top: 8px; background: linear-gradient(90deg, #4c8dff, #6a5cff); }\n.h8m2vw-cell:hover .h8m2vw-tile { animation: h8m2vw-scale-up .5s ease both; }\n@keyframes h8m2vw-scale-up {\n  0% { transform: scaleX(0.4); }\n  100% { transform: scaleX(1); }\n}",
       "js": null
     },
     {
@@ -1849,8 +1849,8 @@
           "description": "On hover a stepped shadow pops out from under the tile while the tile slides down-left — a retro lift effect. The steps read best on a light background."
         }
       },
-      "html": "<div class=\"h6k4vn-surface\">\n  <span class=\"h6k4vn-tile\">\n    <i class=\"h6k4vn-bar\"></i>\n    <i class=\"h6k4vn-bar h6k4vn-bar-short\"></i>\n  </span>\n</div>",
-      "css": ".h6k4vn-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.h6k4vn-tile {\n  display: block; width: 96px; height: 96px; padding: 14px;\n  border-radius: 12px; background: #fbfcfe; cursor: pointer;\n}\n.h6k4vn-bar { display: block; height: 9px; border-radius: 5px; background: #d6dae6; }\n.h6k4vn-bar-short { width: 60%; margin-top: 9px; background: linear-gradient(90deg, #ff8a5c, #ffc857); }\n.h6k4vn-tile:hover { animation: h6k4vn-pop .45s ease both; }\n@keyframes h6k4vn-pop {\n  0% {\n    box-shadow: 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e;\n    transform: translateX(0) translateY(0);\n  }\n  100% {\n    box-shadow: 1px -1px #3e3e3e, 2px -2px #3e3e3e, 3px -3px #3e3e3e, 4px -4px #3e3e3e, 5px -5px #3e3e3e, 6px -6px #3e3e3e, 7px -7px #3e3e3e, 8px -8px #3e3e3e;\n    transform: translateX(-8px) translateY(8px);\n  }\n}",
+      "html": "<div class=\"h6k4vn-surface\">\n  <span class=\"h6k4vn-cell\"><span class=\"h6k4vn-tile\">\n    <i class=\"h6k4vn-bar\"></i>\n    <i class=\"h6k4vn-bar h6k4vn-bar-short\"></i>\n  </span></span>\n</div>",
+      "css": ".h6k4vn-surface {\n  padding: 26px; border-radius: 16px;\n  background: linear-gradient(170deg, #e6e9f2, #cdd3e0);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);\n}\n.h6k4vn-cell { display: block; width: 96px; height: 96px; cursor: pointer; }\n.h6k4vn-tile {\n  display: block; width: 96px; height: 96px; padding: 14px;\n  border-radius: 12px; background: #fbfcfe;\n}\n.h6k4vn-bar { display: block; height: 9px; border-radius: 5px; background: #d6dae6; }\n.h6k4vn-bar-short { width: 60%; margin-top: 9px; background: linear-gradient(90deg, #ff8a5c, #ffc857); }\n.h6k4vn-cell:hover .h6k4vn-tile { animation: h6k4vn-pop .45s ease both; }\n@keyframes h6k4vn-pop {\n  0% {\n    box-shadow: 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e;\n    transform: translateX(0) translateY(0);\n  }\n  100% {\n    box-shadow: 1px -1px #3e3e3e, 2px -2px #3e3e3e, 3px -3px #3e3e3e, 4px -4px #3e3e3e, 5px -5px #3e3e3e, 6px -6px #3e3e3e, 7px -7px #3e3e3e, 8px -8px #3e3e3e;\n    transform: translateX(-8px) translateY(8px);\n  }\n}",
       "js": null
     },
     {
@@ -1878,8 +1878,8 @@
       "demo": {
         "label": "Хит"
       },
-      "html": "<span class=\"h9k4ms-tag\">\n  <span class=\"h9k4ms-pin\"></span>\n  <span>{{label}}</span>\n</span>",
-      "css": ".h9k4ms-tag {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 22px; border-radius: 10px;\n  border: 1px solid #3a2f4a; background: #1c1726;\n  color: #d9c8ff; font-size: 14px; font-weight: 700;\n  transform-origin: top center; cursor: pointer;\n}\n.h9k4ms-pin {\n  width: 10px; height: 10px; border-radius: 50%;\n  background: #b48fff; box-shadow: 0 0 10px rgba(180, 143, 255, .8);\n}\n.h9k4ms-tag:hover { animation: h9k4ms-swing 1s ease both; }\n@keyframes h9k4ms-swing {\n  0% { transform: perspective(600px) rotateX(0deg); }\n  35% { transform: perspective(600px) rotateX(28deg); }\n  65% { transform: perspective(600px) rotateX(-14deg); }\n  85% { transform: perspective(600px) rotateX(6deg); }\n  100% { transform: perspective(600px) rotateX(0deg); }\n}",
+      "html": "<span class=\"h9k4ms-cell\">\n  <span class=\"h9k4ms-tag\">\n    <span class=\"h9k4ms-pin\"></span>\n    <span>{{label}}</span>\n  </span>\n</span>",
+      "css": ".h9k4ms-cell { display: flex; cursor: pointer; }\n.h9k4ms-tag {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 22px; border-radius: 10px;\n  border: 1px solid #3a2f4a; background: #1c1726;\n  color: #d9c8ff; font-size: 14px; font-weight: 700;\n  transform-origin: top center;\n}\n.h9k4ms-pin {\n  width: 10px; height: 10px; border-radius: 50%;\n  background: #b48fff; box-shadow: 0 0 10px rgba(180, 143, 255, .8);\n}\n.h9k4ms-cell:hover .h9k4ms-tag { animation: h9k4ms-swing 1s ease both; }\n@keyframes h9k4ms-swing {\n  0% { transform: perspective(600px) rotateX(0deg); }\n  35% { transform: perspective(600px) rotateX(28deg); }\n  65% { transform: perspective(600px) rotateX(-14deg); }\n  85% { transform: perspective(600px) rotateX(6deg); }\n  100% { transform: perspective(600px) rotateX(0deg); }\n}",
       "js": null
     },
     {
@@ -1901,8 +1901,8 @@
           "description": "The tile tilts and lifts on hover — a tactile response for galleries. The tilt is built from rotate and scale on hover."
         }
       },
-      "html": "<div class=\"h3w8qn-tile\"></div>",
-      "css": ".h3w8qn-tile {\n  width: 140px; height: 140px; border-radius: 16px;\n  background: linear-gradient(150deg, #6d5bd0, #3f9e6a 55%, #f4a259);\n  border: 1px solid #343b4a;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s ease;\n}\n.h3w8qn-tile:hover {\n  transform: rotate(-4deg) scale(1.07) translateY(-6px);\n  box-shadow: 0 16px 32px rgba(0, 0, 0, .5);\n}",
+      "html": "<span class=\"h3w8qn-cell\"><div class=\"h3w8qn-tile\"></div></span>",
+      "css": ".h3w8qn-cell { display: block; width: 140px; height: 140px; cursor: pointer; }\n.h3w8qn-tile {\n  width: 140px; height: 140px; border-radius: 16px;\n  background: linear-gradient(150deg, #6d5bd0, #3f9e6a 55%, #f4a259);\n  border: 1px solid #343b4a;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);\n  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s ease;\n}\n.h3w8qn-cell:hover .h3w8qn-tile {\n  transform: rotate(-4deg) scale(1.07) translateY(-6px);\n  box-shadow: 0 16px 32px rgba(0, 0, 0, .5);\n}",
       "js": null
     },
     {
@@ -2451,8 +2451,8 @@
         "b": "Проекты",
         "c": "Контакты"
       },
-      "html": "<nav class=\"n7q2wk-menu\">\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{a}}</span>\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{b}}</span>\n  <span class=\"n7q2wk-item\" tabindex=\"0\">{{c}}</span>\n</nav>",
-      "css": ".n7q2wk-menu { display: flex; flex-direction: column; gap: 6px; width: 180px; }\n.n7q2wk-item {\n  position: relative; padding: 10px 14px 10px 16px;\n  border-radius: 8px; color: #c8ccd8; font-size: 14px;\n  background: #14161c; border: 1px solid #23262e;\n  cursor: pointer; outline: none;\n  transition: transform .25s ease, color .25s ease;\n}\n.n7q2wk-item::before {\n  content: \"\"; position: absolute; left: 6px; top: 8px; bottom: 8px;\n  width: 3px; border-radius: 2px; background: #f4a259;\n  transform: scaleY(0); transition: transform .25s ease;\n}\n.n7q2wk-item:hover, .n7q2wk-item:focus-visible { transform: translateX(8px); color: #e8eaf0; }\n.n7q2wk-item:hover::before, .n7q2wk-item:focus-visible::before { transform: scaleY(1); }",
+      "html": "<nav class=\"n7q2wk-menu\">\n  <span class=\"n7q2wk-cell\"><span class=\"n7q2wk-item\" tabindex=\"0\">{{a}}</span></span>\n  <span class=\"n7q2wk-cell\"><span class=\"n7q2wk-item\" tabindex=\"0\">{{b}}</span></span>\n  <span class=\"n7q2wk-cell\"><span class=\"n7q2wk-item\" tabindex=\"0\">{{c}}</span></span>\n</nav>",
+      "css": ".n7q2wk-menu { display: flex; flex-direction: column; gap: 6px; width: 180px; }\n.n7q2wk-cell { display: block; cursor: pointer; }\n.n7q2wk-item {\n  display: block; position: relative; padding: 10px 14px 10px 16px;\n  border-radius: 8px; color: #c8ccd8; font-size: 14px;\n  background: #14161c; border: 1px solid #23262e;\n  outline: none;\n  transition: transform .25s ease, color .25s ease;\n}\n.n7q2wk-item::before {\n  content: \"\"; position: absolute; left: 6px; top: 8px; bottom: 8px;\n  width: 3px; border-radius: 2px; background: #f4a259;\n  transform: scaleY(0); transition: transform .25s ease;\n}\n.n7q2wk-cell:hover .n7q2wk-item, .n7q2wk-item:focus-visible { transform: translateX(8px); color: #e8eaf0; }\n.n7q2wk-cell:hover .n7q2wk-item::before, .n7q2wk-item:focus-visible::before { transform: scaleY(1); }",
       "js": null
     },
     {
