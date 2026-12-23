@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.5.0",
-  "generated": "2026-12-23T22:19:15.287Z",
+  "generated": "2026-12-23T22:29:22.613Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2067,7 +2067,7 @@
       },
       "html": "<div class=\"m9v4zs-lane\">\n  <span class=\"m9v4zs-label\">{{labelSpring}}</span>\n  <span class=\"m9v4zs-track\"><span class=\"m9v4zs-chip m9v4zs-chip-spring\"></span></span>\n</div>\n<div class=\"m9v4zs-lane\">\n  <span class=\"m9v4zs-label\">{{labelEase}}</span>\n  <span class=\"m9v4zs-track\"><span class=\"m9v4zs-chip m9v4zs-chip-ease\"></span></span>\n</div>",
       "css": ".m9v4zs-lane { display: flex; align-items: center; gap: 12px; margin: 8px 0; }\n.m9v4zs-label { width: 84px; font-size: 13px; color: #9aa1b0; }\n.m9v4zs-track {\n  position: relative; display: block; flex: 1; max-width: 300px; height: 34px;\n  border-radius: 10px; background: #14161c; border: 1px solid #23262e;\n}\n.m9v4zs-chip {\n  position: absolute; top: 7px; left: 8px;\n  width: 18px; height: 18px; border-radius: 6px;\n}\n.m9v4zs-chip-spring { background: #f4a259; }\n.m9v4zs-chip-ease { background: #7dd3a0; }",
-      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst spring = a4.createSpring({ stiffness: 120, damping: 12 });\na4.animate(root.querySelector(\".m9v4zs-chip-spring\"), {\n  x: [0, 208],\n  duration: spring.duration,\n  ease: spring.ease,\n  loop: true,\n  alternate: true,\n});\na4.animate(root.querySelector(\".m9v4zs-chip-ease\"), {\n  x: [0, 208],\n  duration: 900,\n  ease: \"outCubic\",\n  loop: true,\n  alternate: true,\n});"
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst spring = a4.createSpring({ stiffness: 120, damping: 12 });\na4.animate(root.querySelector(\".m9v4zs-chip-spring\"), {\n  x: [\n    { to: 208, duration: 850, ease: spring.ease },\n    { to: 0, duration: 650, ease: \"outCubic\" },\n  ],\n  loop: true,\n});\na4.animate(root.querySelector(\".m9v4zs-chip-ease\"), {\n  x: [0, 208],\n  duration: 900,\n  ease: \"outCubic\",\n  loop: true,\n  alternate: true,\n});"
     },
     {
       "id": "#m9d4xq",
