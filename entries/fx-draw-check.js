@@ -1,0 +1,42 @@
+registerEntry({
+  id: '#v2c6rw',
+  category: 'fx',
+  title: 'Прорисовка галочки',
+  tags: ['svg', 'draw', 'path', 'check'],
+  weight: 'js',
+  description: 'SVG-путь рисуется сам из точки в точку — акцент успеха для форм и достижений. Длительность держите в районе секунды: дольше уже выглядит медленно.',
+  i18n: {
+    en: {
+      title: 'Checkmark draw-on',
+      description: 'The SVG path draws itself from start to end — a success accent for forms and achievements. Keep the duration around a second: longer reads as slow.',
+      demo: { errLib: 'Animation engine is not loaded' },
+    },
+  },
+  demo: { errLib: 'Движок анимации не загружен' },
+  html: [
+    '<svg class="v2c6rw-svg" viewBox="0 0 96 96" aria-hidden="true">',
+    '  <circle class="v2c6rw-ring" cx="48" cy="48" r="40" />',
+    '  <path class="v2c6rw-check" d="M30 50 L44 64 L68 34" />',
+    '</svg>',
+  ].join('\n'),
+  css: [
+    '.v2c6rw-svg { width: 120px; height: 120px; }',
+    '.v2c6rw-ring { fill: none; stroke: #23262e; stroke-width: 6; }',
+    '.v2c6rw-check {',
+    '  fill: none; stroke: #7dd3a0; stroke-width: 8;',
+    '  stroke-linecap: round; stroke-linejoin: round;',
+    '}',
+  ].join('\n'),
+  js: [
+    'if (!window.animejs4) throw new Error(d.errLib);',
+    'const a4 = window.animejs4;',
+    'const [check] = a4.svg.createDrawable(root.querySelector(".v2c6rw-check"));',
+    'a4.animate(check, {',
+    '  draw: ["0 0", "0 1"],',
+    '  duration: 1100,',
+    '  ease: "inOutQuad",',
+    '  loop: true,',
+    '  alternate: true,',
+    '});',
+  ].join('\n'),
+});
