@@ -16,7 +16,7 @@ registerEntry({
   html: '<p class="t7w2nk-line">{{text}}</p>',
   css: [
     '.t7w2nk-line {',
-    '  margin: 0; font-size: 26px; font-weight: 800;',
+    '  margin: 0; font-size: 22px; font-weight: 800;',
     '  color: #e8eaf0; letter-spacing: .01em;',
     '}',
     '.t7w2nk-char { display: inline-block; white-space: pre; }',

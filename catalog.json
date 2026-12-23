@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.5.0",
-  "generated": "2026-12-23T22:42:18.296Z",
+  "generated": "2026-12-23T22:43:53.602Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2904,7 +2904,7 @@
         "errLib": "Движок анимации не загружен"
       },
       "html": "<p class=\"t7w2nk-line\">{{text}}</p>",
-      "css": ".t7w2nk-line {\n  margin: 0; font-size: 26px; font-weight: 800;\n  color: #e8eaf0; letter-spacing: .01em;\n}\n.t7w2nk-char { display: inline-block; white-space: pre; }",
+      "css": ".t7w2nk-line {\n  margin: 0; font-size: 22px; font-weight: 800;\n  color: #e8eaf0; letter-spacing: .01em;\n}\n.t7w2nk-char { display: inline-block; white-space: pre; }",
       "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst line = root.querySelector(\".t7w2nk-line\");\nconst text = line.textContent;\nline.textContent = \"\";\nconst chars = [];\nfor (const ch of text) {\n  const s = document.createElement(\"span\");\n  s.className = \"t7w2nk-char\";\n  s.textContent = ch;\n  line.appendChild(s);\n  chars.push(s);\n}\na4.animate(chars, {\n  opacity: [0, 1],\n  y: [-14, 0],\n  duration: 480,\n  delay: a4.stagger(34),\n  ease: \"outCubic\",\n  loop: true,\n  alternate: true,\n});"
     },
     {
