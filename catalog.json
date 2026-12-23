@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.5.0",
-  "generated": "2026-12-23T22:34:07.978Z",
+  "generated": "2026-12-23T22:42:18.296Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1960,11 +1960,11 @@
         "cascade"
       ],
       "weight": "js",
-      "description": "Плитки вспыхивают волной от центра сетки, джиттер делает движение живым — подсвечивайте группу элементов одним жестом. Сдвиг задаётся одной строкой, без ручных задержек.",
+      "description": "Плитки вспыхивают каскадом: световая волна бежит по сетке — так подсвечивают группу элементов одним жестом. Джиттер добавляет живости, сдвиг задаётся одной строкой.",
       "i18n": {
         "en": {
           "title": "Grid wave cascade",
-          "description": "Tiles flash in a wave from the center of the grid, and jitter keeps the motion organic — highlight a group of elements in one gesture. The stagger is a single line, no manual delays.",
+          "description": "Tiles flash in a cascade: a wave of light runs across the grid — that is how you highlight a group of elements in one gesture. Jitter adds life, and the stagger is a single line.",
           "demo": {
             "errLib": "Animation engine is not loaded"
           }
@@ -1973,9 +1973,9 @@
       "demo": {
         "errLib": "Движок анимации не загружен"
       },
-      "html": "<div class=\"m5q8jd-grid\">\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n</div>",
-      "css": ".m5q8jd-grid {\n  display: grid; grid-template-columns: repeat(4, 56px);\n  gap: 10px; justify-content: center;\n}\n.m5q8jd-cell {\n  width: 56px; height: 56px; border-radius: 12px;\n  background: linear-gradient(160deg, #2b3140, #1a1e28);\n  border: 1px solid #343b4a;\n  opacity: .35; transform: scale(.82);\n}",
-      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst cells = root.querySelectorAll(\".m5q8jd-cell\");\na4.animate(cells, {\n  scale: [0.82, 1],\n  opacity: [0.35, 1],\n  duration: 420,\n  delay: a4.stagger(90, { grid: [4, 3], from: \"center\", jitter: 50 }),\n  ease: \"outCubic\",\n  loop: true,\n  alternate: true,\n});"
+      "html": "<div class=\"m5q8jd-grid\">\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n  <span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span><span class=\"m5q8jd-cell\"></span>\n</div>",
+      "css": ".m5q8jd-grid {\n  display: grid; grid-template-columns: repeat(6, 36px);\n  gap: 6px; justify-content: center;\n}\n.m5q8jd-cell {\n  width: 36px; height: 36px; border-radius: 9px;\n  background: linear-gradient(160deg, #2b3140, #1a1e28);\n  border: 1px solid #343b4a;\n  color: #f4a259; transform: scale(0);\n}",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst cells = [...root.querySelectorAll(\".m5q8jd-cell\")];\nfunction wave() {\n  if (!cells[0].isConnected) return;\n  a4.animate(cells, {\n    scale: [\n      { from: 0, to: 1.25, duration: 260, ease: \"outQuad\" },\n      { from: 1.25, to: 0, duration: 340, ease: \"inQuad\" },\n    ],\n    boxShadow: [\n      { from: \"0 0 0px 0 currentColor\", to: \"0 0 16px 2px currentColor\", duration: 260, ease: \"outQuad\" },\n      { from: \"0 0 16px 2px currentColor\", to: \"0 0 0px 0 currentColor\", duration: 340, ease: \"inQuad\" },\n    ],\n    delay: a4.stagger(300, { grid: [6, 4], from: a4.utils.random(0, 24), jitter: 40 }),\n    onComplete: wave,\n  });\n}\nwave();"
     },
     {
       "id": "#m4q8tv",
