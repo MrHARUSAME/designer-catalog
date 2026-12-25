@@ -42,7 +42,7 @@ registerEntry({
     'ring(0xffa14f, 1.15, .34);',
     'scene.add(group);',
     'const rtOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };',
-    'const rtScene = new THREE.WebGLRenderTarget(w * dpr, h * dpr, rtOpts);',
+    'const rtScene = new THREE.WebGLRenderTarget(w * dpr, h * dpr, Object.assign({ samples: 4 }, rtOpts));',
     'const rtA = new THREE.WebGLRenderTarget(Math.max(1, w * dpr >> 1), Math.max(1, h * dpr >> 1), rtOpts);',
     'const rtB = new THREE.WebGLRenderTarget(Math.max(1, w * dpr >> 1), Math.max(1, h * dpr >> 1), rtOpts);',
     'const quadScene = new THREE.Scene();',
