@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.7.0",
-  "generated": "2026-12-25T11:58:56.586Z",
+  "generated": "2026-12-25T12:28:37.861Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -244,6 +244,30 @@
       "js": null
     },
     {
+      "id": "#3x6kdr",
+      "slug": "3d-tile-wall",
+      "category": "3d",
+      "title": "3D-стена плиток",
+      "tags": [
+        "3d",
+        "css",
+        "gallery",
+        "tiles",
+        "perspective"
+      ],
+      "weight": "css",
+      "description": "Плитки висят стеной в 3D-пространстве на разной глубине, стена покачивается, а наведённая плитка выпирает к зрителю. Витрина проектов и галерея.",
+      "i18n": {
+        "en": {
+          "title": "3D tile wall",
+          "description": "Tiles hang as a wall in 3D space at different depths; the wall sways gently and a hovered tile pops toward the viewer. A showcase or project gallery."
+        }
+      },
+      "html": "<div class=\"t3x6kdr-scene\">\n  <div class=\"t3x6kdr-wall\">\n    <i class=\"t3x6kdr-tile\" style=\"left:0;top:0;--z:-18px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:78px;top:0;--z:14px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:156px;top:0;--z:-30px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:0;top:52px;--z:26px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:78px;top:52px;--z:-8px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:156px;top:52px;--z:20px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:0;top:104px;--z:8px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:78px;top:104px;--z:-26px\"></i>\n    <i class=\"t3x6kdr-tile\" style=\"left:156px;top:104px;--z:16px\"></i>\n  </div>\n</div>",
+      "css": ".t3x6kdr-scene { width: 100%; height: 170px; display: flex; align-items: center; justify-content: center; perspective: 640px; overflow: hidden; border-radius: 10px; background: radial-gradient(120% 120% at 50% 0%, #141830 0%, #07080f 70%); }\n.t3x6kdr-wall { position: relative; width: 220px; height: 148px; transform-style: preserve-3d; animation: t3x6kdr-sway 14s ease-in-out infinite alternate; }\n.t3x6kdr-scene:hover .t3x6kdr-wall { animation-play-state: paused; }\n@keyframes t3x6kdr-sway { from { transform: rotateY(-12deg) rotateX(4deg); } to { transform: rotateY(12deg) rotateX(-3deg); } }\n.t3x6kdr-tile { position: absolute; width: 64px; height: 44px; border-radius: 7px; background: linear-gradient(135deg, #334 0%, #223 60%, #1a2340 100%); border: 1px solid rgba(148, 163, 255, 0.22); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); transform: translateZ(var(--z)); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s, border-color 0.35s; }\n.t3x6kdr-tile:nth-child(3n+1) { background: linear-gradient(135deg, #23305c 0%, #141a33 100%); }\n.t3x6kdr-tile:nth-child(3n+2) { background: linear-gradient(135deg, #3d2358 0%, #1c1030 100%); }\n.t3x6kdr-tile:nth-child(3n) { background: linear-gradient(135deg, #16404a 0%, #0d2028 100%); }\n.t3x6kdr-tile:hover { transform: translateZ(calc(var(--z) + 46px)); border-color: rgba(190, 205, 255, 0.65); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 18px rgba(120, 140, 255, 0.25); }",
+      "js": null
+    },
+    {
       "id": "#g4r7ah",
       "slug": "bg-aurora",
       "category": "bg",
@@ -439,6 +463,35 @@
       "html": "<div class=\"g6q3zd-stage\"><canvas class=\"g6q3zd-canvas\"></canvas></div>",
       "css": ".g6q3zd-stage { position: relative; width: 100%; height: 160px; overflow: hidden; background: #0e1016; }\n.g6q3zd-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }",
       "js": "const stage = root.querySelector('.g6q3zd-stage');\nconst canvas = root.querySelector('.g6q3zd-canvas');\nconst ctx = canvas.getContext(\"2d\");\nconst N = 40;\nconst pts = Array.from({ length: N }, () => ({\n  x: Math.random(), y: Math.random(),\n  vx: (Math.random() - .5) * .0012,\n  vy: (Math.random() - .5) * .0012,\n}));\nconst mouse = { x: -1, y: -1 };\nlet W = 0, H = 0, raf = 0;\nfunction resize() {\n  const r = stage.getBoundingClientRect();\n  W = canvas.width = Math.max(1, r.width);\n  H = canvas.height = Math.max(1, r.height);\n}\nfunction onMove(e) {\n  const r = stage.getBoundingClientRect();\n  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;\n}\nfunction onLeave() { mouse.x = -1; mouse.y = -1; }\nfunction tick() {\n  ctx.clearRect(0, 0, W, H);\n  for (const p of pts) {\n    p.x += p.vx; p.y += p.vy;\n    if (p.x < 0 || p.x > 1) p.vx *= -1;\n    if (p.y < 0 || p.y > 1) p.vy *= -1;\n    const x = p.x * W, y = p.y * H;\n    const dx = x - mouse.x, dy = y - mouse.y;\n    const d = Math.hypot(dx, dy);\n    if (d < 70 && d > 0) { p.x += (dx / d) * .004; p.y += (dy / d) * .004; }\n  }\n  ctx.lineWidth = 1;\n  ctx.strokeStyle = \"#ffd166\";\n  for (let i = 0; i < N; i++) {\n    for (let j = i + 1; j < N; j++) {\n      const ax = pts[i].x * W, ay = pts[i].y * H;\n      const bx = pts[j].x * W, by = pts[j].y * H;\n      const d = Math.hypot(ax - bx, ay - by);\n      if (d < 90) {\n        ctx.globalAlpha = (1 - d / 90) * .5;\n        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();\n      }\n    }\n  }\n  ctx.globalAlpha = 1;\n  ctx.fillStyle = \"#ffd166\";\n  for (const p of pts) {\n    ctx.beginPath();\n    ctx.arc(p.x * W, p.y * H, 2, 0, Math.PI * 2);\n    ctx.fill();\n  }\n  raf = requestAnimationFrame(tick);\n}\nresize();\nwindow.addEventListener('resize', resize);\nstage.addEventListener('pointermove', onMove);\nstage.addEventListener('pointerleave', onLeave);\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  window.removeEventListener('resize', resize);\n  stage.removeEventListener('pointermove', onMove);\n  stage.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#g4t8wp",
+      "slug": "bg-procedural-sky",
+      "category": "bg",
+      "title": "Процедурное небо",
+      "tags": [
+        "sky",
+        "shader",
+        "webgl",
+        "background"
+      ],
+      "weight": "gpu",
+      "description": "Небо рисуется шейдером в реальном времени: градиент дня и заката, дрейфующее солнце и мягкие облака. Атмосферный фон для лендингов и промо-блоков.",
+      "i18n": {
+        "en": {
+          "title": "Procedural sky",
+          "description": "A sky rendered by a shader in real time: day-to-dusk gradient, drifting sun and soft clouds. An atmospheric backdrop for landing pages and promo blocks.",
+          "demo": {
+            "errLib": "Graphics engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Графический движок не загружен"
+      },
+      "html": "<div class=\"g4t8wp-stage\"></div>",
+      "css": ".g4t8wp-stage { width: 100%; height: 170px; overflow: hidden; border-radius: 10px; background: #0a0c16; }\n.g4t8wp-stage canvas { display: block; width: 100%; height: 100%; }",
+      "js": "if (!window.THREE) throw new Error(d.errLib);\nconst stage = root.querySelector('.g4t8wp-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);\nconst uniforms = {\n  uTime: { value: 0 },\n  uRes: { value: new THREE.Vector2(w, h) },\n};\nconst vertexShader = `\nvoid main() {\n  gl_Position = vec4(position, 1.0);\n}\n`;\nconst fragmentShader = `\nprecision highp float;\nuniform float uTime;\nuniform vec2 uRes;\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise(vec2 p) {\n  vec2 i = floor(p); vec2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),\n             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\nfloat fbm(vec2 p) {\n  float v = 0.0; float a = 0.5;\n  for (int k = 0; k < 4; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; }\n  return v;\n}\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uRes;\n  vec2 sun = vec2(0.5 + 0.22 * sin(uTime * 0.07), 0.60 + 0.10 * sin(uTime * 0.045 + 1.7));\n  vec2 sp = (uv - sun) * vec2(uRes.x / uRes.y, 1.0);\n  float d = length(sp);\n  float dayness = 0.5 + 0.5 * sin(uTime * 0.03);\n  vec3 top = mix(vec3(0.14, 0.14, 0.36), vec3(0.19, 0.42, 0.78), dayness);\n  vec3 hor = mix(vec3(0.97, 0.55, 0.34), vec3(0.78, 0.86, 0.94), dayness);\n  vec3 col = mix(hor, top, pow(clamp(uv.y * 1.15, 0.0, 1.0), 0.75));\n  col += vec3(1.0, 0.95, 0.80) * smoothstep(0.045, 0.020, d) * 1.2;\n  col += vec3(1.0, 0.75, 0.45) * exp(-d * 6.0) * 0.55;\n  float cl = fbm(vec2(uv.x * 3.0 + uTime * 0.02, uv.y * 5.0 - uTime * 0.008));\n  cl = smoothstep(0.55, 0.78, cl) * smoothstep(0.12, 0.42, uv.y)\n     * (1.0 - smoothstep(0.75, 1.0, uv.y) * 0.5);\n  vec3 cloudCol = mix(vec3(1.0, 0.82, 0.66), vec3(1.0), dayness);\n  col = mix(col, cloudCol, cl * 0.55);\n  col *= 1.0 - 0.25 * length(uv - 0.5);\n  gl_FragColor = vec4(col, 1.0);\n}\n`;\nconst mat = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });\nconst geo = new THREE.PlaneGeometry(2, 2);\nscene.add(new THREE.Mesh(geo, mat));\nconst clock = new THREE.Clock();\nlet raf = 0;\nfunction tick() {\n  uniforms.uTime.value = clock.getElapsedTime();\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  geo.dispose();\n  mat.dispose();\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
     },
     {
       "id": "#g9x4mk",
@@ -1400,6 +1453,29 @@
       "html": "<label class=\"fy7rzj-toggle\">\n  <input type=\"checkbox\" class=\"fy7rzj-input\" aria-label=\"{{label}}\">\n  <span class=\"fy7rzj-track\"><span class=\"fy7rzj-knob\"></span></span>\n  <span class=\"fy7rzj-label\">{{label}}</span>\n</label>",
       "css": ".fy7rzj-toggle {\n  position: relative; display: inline-flex; align-items: center; gap: 12px;\n  color: #e8eaf0; font: 500 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.fy7rzj-input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.fy7rzj-track {\n  position: relative; flex: none; width: 52px; height: 28px;\n  border-radius: 999px; background: #23262e; border: 1px solid #2a2e38;\n  transition: background .25s ease, border-color .25s ease;\n}\n.fy7rzj-knob {\n  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;\n  border-radius: 50%; background: #8a8f9c;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;\n}\n.fy7rzj-input:checked + .fy7rzj-track { background: #ffd166; border-color: #ffd166; }\n.fy7rzj-input:checked + .fy7rzj-track .fy7rzj-knob { transform: translateX(24px); background: #0b0c10; }\n.fy7rzj-input:focus-visible + .fy7rzj-track { outline: 2px solid #ffd166; outline-offset: 2px; }",
       "js": null
+    },
+    {
+      "id": "#v7s2qm",
+      "slug": "fx-boids-flock",
+      "category": "fx",
+      "title": "Живая стая",
+      "tags": [
+        "canvas",
+        "boids",
+        "flock",
+        "particles"
+      ],
+      "weight": "js",
+      "description": "Десятки точек ищут соседей и складываются в живую стаю — разделение, выравнивание и сближение. Живой фон и декор для экспериментальных экранов.",
+      "i18n": {
+        "en": {
+          "title": "Living flock",
+          "description": "Dozens of points look for neighbours and merge into a living flock — separation, alignment and cohesion. A living backdrop for experimental screens."
+        }
+      },
+      "html": "<canvas class=\"v7s2qm-cv\"></canvas>",
+      "css": ".v7s2qm-cv { display: block; width: 100%; height: 170px; border-radius: 10px; background: #0b0e1a; }",
+      "js": "const cv = root.querySelector('.v7s2qm-cv');\nconst w = cv.clientWidth || 300, h = cv.clientHeight || 170;\nconst dpr = Math.min(window.devicePixelRatio, 2);\ncv.width = w * dpr; cv.height = h * dpr;\nconst ctx = cv.getContext(\"2d\");\nctx.scale(dpr, dpr);\nconst N = 44, MAXV = 2.1, MAXF = 0.055, PERC = 50, SEPD = 22;\nconst bs = [];\nfor (let i = 0; i < N; i++) {\n  const a = Math.random() * Math.PI * 2;\n  bs.push({ x: Math.random() * w, y: Math.random() * h, vx: Math.cos(a), vy: Math.sin(a) });\n}\nfunction limit(vx, vy, max) {\n  const m = Math.hypot(vx, vy);\n  if (m > max && m > 0) { return [vx / m * max, vy / m * max]; }\n  return [vx, vy];\n}\nfunction step() {\n  for (let i = 0; i < N; i++) {\n    const b = bs[i];\n    let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;\n    for (let j = 0; j < N; j++) {\n      if (i === j) continue;\n      const o = bs[j];\n      const dx = o.x - b.x, dy = o.y - b.y;\n      const d = Math.hypot(dx, dy);\n      if (d > PERC) continue;\n      ax += o.vx; ay += o.vy;\n      cx += o.x; cy += o.y;\n      n++;\n      if (d < SEPD && d > 0) { sx -= dx / d * (1 - d / SEPD); sy -= dy / d * (1 - d / SEPD); }\n    }\n    if (n > 0) {\n      // выравнивание: средняя скорость соседей\n      let [avx, avy] = limit(ax / n, ay / n, MAXV);\n      [avx, avy] = limit(avx - b.vx, avy - b.vy, MAXF);\n      b.vx += avx; b.vy += avy;\n      // сближение: к центру масс соседей\n      let [cgx, cgy] = limit(cx / n - b.x, cy / n - b.y, MAXV);\n      [cgx, cgy] = limit(cgx - b.vx, cgy - b.vy, MAXF);\n      b.vx += cgx * 0.8; b.vy += cgy * 0.8;\n    }\n    const [spx, spy] = limit(sx * 0.09, sy * 0.09, MAXF * 1.4);\n    b.vx += spx; b.vy += spy;\n    const [fvx, fvy] = limit(b.vx, b.vy, MAXV);\n    b.vx = fvx; b.vy = fvy;\n    b.x += b.vx; b.y += b.vy;\n    if (b.x < -6) b.x = w + 6; if (b.x > w + 6) b.x = -6;\n    if (b.y < -6) b.y = h + 6; if (b.y > h + 6) b.y = -6;\n  }\n  ctx.fillStyle = \"rgba(11,14,26,0.30)\";\n  ctx.fillRect(0, 0, w, h);\n  for (let i = 0; i < N; i++) {\n    const b = bs[i];\n    const a = Math.atan2(b.vy, b.vx);\n    ctx.save();\n    ctx.translate(b.x, b.y);\n    ctx.rotate(a);\n    ctx.fillStyle = i % 5 ? \"#9db8ff\" : \"#e8ecff\";\n    ctx.beginPath();\n    ctx.moveTo(6, 0); ctx.lineTo(-4, 3.4); ctx.lineTo(-4, -3.4);\n    ctx.closePath(); ctx.fill();\n    ctx.restore();\n  }\n  raf = requestAnimationFrame(step);\n}\nlet raf = requestAnimationFrame(step);\nreturn () => cancelAnimationFrame(raf);"
     },
     {
       "id": "#v6k4mn",
