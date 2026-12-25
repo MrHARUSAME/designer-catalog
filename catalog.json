@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.8.0",
-  "generated": "2026-12-25T14:47:09.835Z",
+  "generated": "2026-12-25T15:33:17.723Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -538,6 +538,35 @@
       "html": "<div class=\"g9x4mk-sky\"></div>",
       "css": ".g9x4mk-sky {\n  position: relative; width: 100%; height: 140px;\n  border-radius: 12px; overflow: hidden;\n  background: linear-gradient(180deg, #0b1020, #16203a 70%, #1b2542);\n}\n.g9x4mk-sky::before, .g9x4mk-sky::after {\n  content: \"\"; position: absolute; inset: 0;\n  background-image:\n    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),\n    radial-gradient(1px 1px at 28% 64%, #cfe0ff, transparent),\n    radial-gradient(2px 2px at 44% 18%, #fff, transparent),\n    radial-gradient(1px 1px at 61% 47%, #cfe0ff, transparent),\n    radial-gradient(1.5px 1.5px at 77% 26%, #fff, transparent),\n    radial-gradient(1px 1px at 89% 68%, #cfe0ff, transparent);\n  animation: g9x4mk-twinkle 2.4s ease-in-out infinite alternate;\n}\n.g9x4mk-sky::after {\n  background-image:\n    radial-gradient(1px 1px at 19% 44%, #fff, transparent),\n    radial-gradient(1.5px 1.5px at 36% 81%, #cfe0ff, transparent),\n    radial-gradient(1px 1px at 53% 33%, #fff, transparent),\n    radial-gradient(2px 2px at 69% 72%, #cfe0ff, transparent),\n    radial-gradient(1px 1px at 84% 15%, #fff, transparent),\n    radial-gradient(1.5px 1.5px at 94% 52%, #cfe0ff, transparent);\n  animation-delay: -1.2s;\n}\n@keyframes g9x4mk-twinkle {\n  from { opacity: .25; }\n  to { opacity: 1; }\n}",
       "js": null
+    },
+    {
+      "id": "#g5v2ct",
+      "slug": "bg-volume-clouds",
+      "category": "bg",
+      "title": "Объёмные облака",
+      "tags": [
+        "clouds",
+        "volumetric",
+        "raymarch",
+        "webgl"
+      ],
+      "weight": "gpu",
+      "description": "Raymarch-облака над закатным небом: fbm-плотность, дрейф ветра и солнечный засвет на чистом WebGL. Атмосферный фон для промо-блоков.",
+      "i18n": {
+        "en": {
+          "title": "Volume clouds",
+          "description": "Raymarched clouds over a dusk sky: fbm density, wind drift and a sun glow on plain WebGL. An atmospheric backdrop for promo blocks.",
+          "demo": {
+            "errLib": "Graphics engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Графический движок не загружен"
+      },
+      "html": "<div class=\"g5v2ct-stage\"></div>",
+      "css": ".g5v2ct-stage { width: 100%; height: 170px; overflow: hidden; border-radius: 14px; background: #0b1020; }\n.g5v2ct-stage canvas { display: block; width: 100%; height: 100%; }",
+      "js": "const stage = root.querySelector('.g5v2ct-stage');\nconst cv = document.createElement(\"canvas\");\nstage.appendChild(cv);\nconst gl = cv.getContext(\"webgl2\") || cv.getContext(\"webgl\");\nif (!gl) throw new Error(d.errLib);\nconst dpr = Math.min(window.devicePixelRatio, 2);\nconst w = Math.max(1, Math.round((stage.clientWidth || 300) * dpr));\nconst h = Math.max(1, Math.round((stage.clientHeight || 170) * dpr));\ncv.width = w; cv.height = h;\nconst VS = `\nattribute vec3 position;\nvoid main() { gl_Position = vec4(position, 1.0); }\n`;\n\nconst FS = `\nprecision highp float;\nuniform float uT;\nuniform vec2 uRes;\nfloat hash(vec3 p) {\n  return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);\n}\nfloat vnoise(vec3 p) {\n  vec3 i = floor(p);\n  vec3 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  float a = hash(i);\n  float b = hash(i + vec3(1.0, 0.0, 0.0));\n  float c = hash(i + vec3(0.0, 1.0, 0.0));\n  float e = hash(i + vec3(1.0, 1.0, 1.0));\n  float g = hash(i + vec3(0.0, 0.0, 1.0));\n  float h1 = hash(i + vec3(1.0, 0.0, 1.0));\n  float k = hash(i + vec3(0.0, 1.0, 1.0));\n  float l = hash(i + vec3(1.0, 1.0, 1.0));\n  return mix(mix(mix(a, b, f.x), mix(c, e, f.x), f.y),\n             mix(mix(g, h1, f.x), mix(k, l, f.x), f.y), f.z);\n}\nfloat fbm(vec3 p) {\n  return 0.62 * vnoise(p) + 0.38 * vnoise(p * 2.13 + 7.7);\n}\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uRes;\n  vec2 q = uv * 2.0 - 1.0;\n  float a = uRes.x / uRes.y;\n  vec3 ro = vec3(0.0, -0.5, 0.0);\n  vec3 rd = normalize(vec3(q.x * a * 0.9, q.y * 0.85 + 0.12, -1.6));\n  vec3 sd = normalize(vec3(0.45, 0.12, -0.6));\n  float sun = pow(max(dot(rd, sd), 0.0), 16.0);\n  vec3 sky = mix(vec3(0.32, 0.18, 0.26), vec3(0.05, 0.09, 0.20), smoothstep(-0.30, 0.55, rd.y));\n  sky += vec3(1.0, 0.55, 0.30) * sun * 0.6;\n  float T = 1.0;\n  vec3 col = vec3(0.0);\n  float t = 1.2;\n  for (int i = 0; i < 18; i++) {\n    vec3 p = ro + rd * t;\n    float hf = smoothstep(-0.25, 0.2, p.y) * (1.0 - smoothstep(0.15, 0.8, p.y));\n    float n = fbm(p * 1.35 + vec3(uT * 0.05, uT * 0.012, uT * 0.02));\n    float d = max(0.0, n - 0.55) * hf * 2.4;\n    if (d > 0.001) {\n      float lit = smoothstep(0.35, 0.85, n);\n      vec3 c = mix(vec3(0.22, 0.22, 0.33), vec3(1.0, 0.78, 0.64), lit * 0.85 + sun * 0.35);\n      col += c * d * T * 1.7;\n      T *= exp(-d * 3.2);\n    }\n    t += 0.55;\n  }\n  vec3 outc = sky * T + col;\n  float dth = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);\n  gl_FragColor = vec4(outc + (dth - 0.5) / 255.0, 1.0);\n}`;\nconst mk = (type, src) => {\n  const s = gl.createShader(type);\n  gl.shaderSource(s, src);\n  gl.compileShader(s);\n  return s;\n};\nconst prog = gl.createProgram();\ngl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));\ngl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS));\ngl.linkProgram(prog);\nif (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));\ngl.useProgram(prog);\nconst buf = gl.createBuffer();\ngl.bindBuffer(gl.ARRAY_BUFFER, buf);\ngl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);\nconst loc = gl.getAttribLocation(prog, \"position\");\ngl.enableVertexAttribArray(loc);\ngl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);\nconst uT = gl.getUniformLocation(prog, \"uT\");\nconst uRes = gl.getUniformLocation(prog, \"uRes\");\ngl.uniform2f(uRes, w, h);\ngl.viewport(0, 0, w, h);\nconst t0 = performance.now();\nlet raf = 0;\nfunction tick(now) {\n  gl.uniform1f(uT, (now - t0) / 1000);\n  gl.drawArrays(gl.TRIANGLES, 0, 3);\n  raf = requestAnimationFrame(tick);\n}\nraf = requestAnimationFrame(tick);\nreturn () => {\n  cancelAnimationFrame(raf);\n  gl.deleteBuffer(buf);\n  gl.deleteProgram(prog);\n  const ext = gl.getExtension(\"WEBGL_lose_context\");\n  if (ext) ext.loseContext();\n  cv.remove();\n};"
     },
     {
       "id": "#br69rh",
@@ -1530,6 +1559,37 @@
       "js": null
     },
     {
+      "id": "#v2h8mk",
+      "slug": "fx-click-hold",
+      "category": "fx",
+      "title": "Нажми и держи",
+      "tags": [
+        "hold",
+        "charge",
+        "button",
+        "pointer"
+      ],
+      "weight": "js",
+      "description": "Кнопка-зарядка: удерживай, чтобы кольцо заполнилось, отпустишь раньше — сброс. На полном заряде — разряд-вспышка.",
+      "i18n": {
+        "en": {
+          "title": "Press & hold",
+          "description": "A charge button: hold to fill the ring, release early to reset. At full charge it discharges in a flash.",
+          "demo": {
+            "hold": "Hold",
+            "done": "Done"
+          }
+        }
+      },
+      "demo": {
+        "hold": "Держи",
+        "done": "Готово"
+      },
+      "html": "<div class=\"v2h8mk-stage\"><div class=\"v2h8mk-btn\"><span class=\"v2h8mk-label\"></span></div></div>",
+      "css": ".v2h8mk-stage { width: 100%; height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: radial-gradient(120% 120% at 50% 100%, #1a1030 0%, #0a0c18 70%); }\n.v2h8mk-btn { --p: 0; position: relative; width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; background: rgba(138, 180, 255, 0.08); border: 1px solid rgba(138, 180, 255, 0.25); transition: transform 0.15s ease, box-shadow 0.3s ease; }\n.v2h8mk-btn.hold { transform: scale(0.94); }\n.v2h8mk-btn::before { content: \"\"; position: absolute; inset: -7px; border-radius: 50%; background: conic-gradient(#8ab4ff calc(var(--p) * 1turn), rgba(138, 180, 255, 0.15) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); }\n.v2h8mk-label { font: 600 13px/1 system-ui, sans-serif; color: #cdd9ff; letter-spacing: 0.04em; }\n.v2h8mk-btn.done { box-shadow: 0 0 34px rgba(138, 180, 255, 0.75); }\n.v2h8mk-btn.done::after { content: \"\"; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid rgba(138, 180, 255, 0.9); animation: v2h8mk-burst 0.7s ease-out forwards; }\n@keyframes v2h8mk-burst { from { transform: scale(1); opacity: 1; } to { transform: scale(2.1); opacity: 0; } }",
+      "js": "const btn = root.querySelector('.v2h8mk-btn');\nconst label = root.querySelector('.v2h8mk-label');\nlabel.textContent = d.hold;\nconst DUR = 900;\nlet raf = 0, t0 = 0, doneT = 0, holding = false;\nfunction frame(t) {\n  if (!holding) return;\n  const k = Math.min(1, (t - t0) / DUR);\n  btn.style.setProperty(\"--p\", k.toFixed(3));\n  if (k >= 1) { holding = false; burst(); return; }\n  raf = requestAnimationFrame(frame);\n}\nfunction burst() {\n  btn.classList.add(\"done\");\n  label.textContent = d.done;\n  doneT = setTimeout(() => {\n    btn.classList.remove(\"done\");\n    label.textContent = d.hold;\n    btn.style.setProperty(\"--p\", 0);\n  }, 900);\n}\nconst down = (e) => {\n  if (btn.classList.contains(\"done\")) return;\n  e.preventDefault();\n  holding = true;\n  btn.classList.add(\"hold\");\n  t0 = performance.now();\n  raf = requestAnimationFrame(frame);\n};\nconst up = () => {\n  if (!holding) return;\n  holding = false;\n  cancelAnimationFrame(raf);\n  btn.classList.remove(\"hold\");\n  btn.style.setProperty(\"--p\", 0);\n};\nbtn.addEventListener(\"pointerdown\", down);\nwindow.addEventListener(\"pointerup\", up);\nbtn.addEventListener(\"pointerleave\", up);\nreturn () => {\n  holding = false;\n  cancelAnimationFrame(raf);\n  clearTimeout(doneT);\n  btn.removeEventListener(\"pointerdown\", down);\n  window.removeEventListener(\"pointerup\", up);\n  btn.removeEventListener(\"pointerleave\", up);\n};"
+    },
+    {
       "id": "#v2k9qm",
       "slug": "fx-crt-scanlines",
       "category": "fx",
@@ -2251,6 +2311,29 @@
       },
       "html": "<div class=\"l7x3mq-stage\"><svg class=\"l7x3mq-ring\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle class=\"l7x3mq-track\" cx=\"24\" cy=\"24\" r=\"20\" fill=\"none\" stroke=\"#232b3f\" stroke-width=\"4\"></circle><circle class=\"l7x3mq-arc\" cx=\"24\" cy=\"24\" r=\"20\" fill=\"none\" stroke=\"#ffd166\" stroke-width=\"4\" stroke-linecap=\"round\"></circle></svg></div>",
       "css": ".l7x3mq-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.l7x3mq-ring { width: 64px; height: 64px; animation: l7x3mq-rotate 1.6s linear infinite; }\n.l7x3mq-arc {\n  stroke-dasharray: 126;\n  animation: l7x3mq-dash 1.6s ease-in-out infinite;\n}\n@keyframes l7x3mq-rotate { to { transform: rotate(360deg); } }\n@keyframes l7x3mq-dash {\n  0% { stroke-dashoffset: 120; }\n  50% { stroke-dashoffset: 30; }\n  100% { stroke-dashoffset: 120; }\n}",
+      "js": null
+    },
+    {
+      "id": "#l4n7cq",
+      "slug": "loader-segment-ring",
+      "category": "loader",
+      "title": "Сегментный лоадер",
+      "tags": [
+        "loader",
+        "spinner",
+        "ring",
+        "css"
+      ],
+      "weight": "css",
+      "description": "Кольцевой лоадер из конического градиента: дуга тикает дискретными шагами, ядро пульсирует. Чистый CSS — без JS и картинок.",
+      "i18n": {
+        "en": {
+          "title": "Segment ring loader",
+          "description": "A ring loader built from a conic gradient: the arc ticks in discrete steps while the core pulses. Pure CSS — no JS, no images."
+        }
+      },
+      "html": "<div class=\"l4n7cq-stage\"><div class=\"l4n7cq-ring\"></div></div>",
+      "css": ".l4n7cq-stage { width: 100%; height: 170px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: radial-gradient(120% 120% at 50% 0%, #10162e 0%, #090c18 70%); }\n.l4n7cq-ring { position: relative; width: 92px; height: 92px; border-radius: 50%; background: conic-gradient(from -90deg, #8ab4ff 0 268deg, rgba(138, 180, 255, 0.14) 268deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); animation: l4n7cq-spin 1.2s steps(12, end) infinite; }\n.l4n7cq-ring::after { content: \"\"; position: absolute; inset: 35px; border-radius: 50%; background: #8ab4ff; box-shadow: 0 0 16px rgba(138, 180, 255, 0.8); animation: l4n7cq-pulse 1.2s ease-in-out infinite; }\n@keyframes l4n7cq-spin { to { transform: rotate(360deg); } }\n@keyframes l4n7cq-pulse { 0%, 100% { transform: scale(0.5); opacity: 0.45; } 50% { transform: scale(1); opacity: 1; } }",
       "js": null
     },
     {
@@ -2998,6 +3081,49 @@
       "html": "<div class=\"s8m3vx-hint\">\n  <span class=\"s8m3vx-arrow\"></span>\n</div>",
       "css": ".s8m3vx-hint {\n  display: flex; flex-direction: column; align-items: center;\n  width: 120px; padding: 20px 0;\n  border-radius: 12px; background: #14161c; border: 1px solid #23262e;\n}\n.s8m3vx-arrow {\n  width: 14px; height: 14px;\n  border-right: 3px solid #9aa1b0; border-bottom: 3px solid #9aa1b0;\n  transform: rotate(45deg);\n  animation: s8m3vx-hop 1.8s ease-in-out infinite;\n}\n@keyframes s8m3vx-hop {\n  0%, 55%, 100% { transform: rotate(45deg) translate(0, 0); }\n  70% { transform: rotate(45deg) translate(5px, 5px); }\n  85% { transform: rotate(45deg) translate(0, 0); }\n}",
       "js": null
+    },
+    {
+      "id": "#s4n7qc",
+      "slug": "scroll-narrative",
+      "category": "scroll",
+      "title": "Скролл-нарратив",
+      "tags": [
+        "scroll",
+        "story",
+        "reveal",
+        "chapters"
+      ],
+      "weight": "js",
+      "description": "Мини-глава за экраном: панели проявляются по мере прокрутки внутри демо-окна, сверху растёт полоса прогресса. Основа для сторителлинга на лендингах.",
+      "i18n": {
+        "en": {
+          "title": "Scroll narrative",
+          "description": "A mini chapter per screen: panels reveal as you scroll inside the demo window while a progress bar grows on top. A base for landing-page storytelling.",
+          "demo": {
+            "p1": "Night",
+            "s1": "The city sleeps, lights are sparse.",
+            "p2": "Dawn",
+            "s2": "The first train leaves for the fields.",
+            "p3": "Noon",
+            "s3": "Roofs glow in the sun.",
+            "p4": "Dusk",
+            "s4": "We head back home."
+          }
+        }
+      },
+      "demo": {
+        "p1": "Ночь",
+        "s1": "Город спит, огни редки.",
+        "p2": "Рассвет",
+        "s2": "Первый поезд уходит в поле.",
+        "p3": "Полдень",
+        "s3": "Крыши светятся от солнца.",
+        "p4": "Закат",
+        "s4": "Возвращаемся домой."
+      },
+      "html": "<div class=\"s4n7qc-stage\"><div class=\"s4n7qc-bar\"><i></i></div><div class=\"s4n7qc-scroll\"><div class=\"s4n7qc-panel n1\"><b></b><span></span></div><div class=\"s4n7qc-panel n2\"><b></b><span></span></div><div class=\"s4n7qc-panel n3\"><b></b><span></span></div><div class=\"s4n7qc-panel n4\"><b></b><span></span></div></div></div>",
+      "css": ".s4n7qc-stage { position: relative; width: 100%; height: 170px; border-radius: 14px; overflow: hidden; background: #0a0c18; }\n.s4n7qc-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2; background: rgba(138, 180, 255, 0.12); }\n.s4n7qc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8ab4ff, #c3d4ff); transform-origin: left; transform: scaleX(0); }\n.s4n7qc-scroll { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }\n.s4n7qc-scroll::-webkit-scrollbar { display: none; }\n.s4n7qc-panel { min-height: 100%; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 18px; text-align: center; opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }\n.s4n7qc-panel.on { opacity: 1; transform: translateY(0); }\n.s4n7qc-panel b { font: 700 21px/1.2 system-ui, sans-serif; color: #eef2ff; letter-spacing: 0.02em; }\n.s4n7qc-panel span { font: 400 13px/1.4 system-ui, sans-serif; color: rgba(220, 230, 255, 0.75); }\n.s4n7qc-panel.n1 { background: linear-gradient(180deg, #0c1030 0%, #141a3e 100%); }\n.s4n7qc-panel.n2 { background: linear-gradient(180deg, #2a1838 0%, #4a2440 100%); }\n.s4n7qc-panel.n3 { background: linear-gradient(180deg, #0e2a3a 0%, #144052 100%); }\n.s4n7qc-panel.n4 { background: linear-gradient(180deg, #301828 0%, #1c0f20 100%); }",
+      "js": "const stage = root.querySelector('.s4n7qc-scroll');\nconst fill = root.querySelector('.s4n7qc-bar i');\nconst panels = Array.from(stage.querySelectorAll('.s4n7qc-panel'));\nconst texts = [d.p1, d.s1, d.p2, d.s2, d.p3, d.s3, d.p4, d.s4];\npanels.forEach((p, i) => { p.querySelector(\"b\").textContent = texts[i * 2]; p.querySelector(\"span\").textContent = texts[i * 2 + 1]; });\nconst io = new IntersectionObserver((es) => {\n  es.forEach((e) => { if (e.isIntersecting) e.target.classList.add(\"on\"); });\n}, { root: stage, threshold: 0.35 });\npanels.forEach((p) => io.observe(p));\nconst onScroll = () => {\n  const max = stage.scrollHeight - stage.clientHeight;\n  fill.style.transform = \"scaleX(\" + (max > 0 ? stage.scrollTop / max : 0).toFixed(3) + \")\";\n};\nstage.addEventListener(\"scroll\", onScroll, { passive: true });\nonScroll();\nreturn () => { io.disconnect(); stage.removeEventListener(\"scroll\", onScroll); };"
     },
     {
       "id": "#s4k9nz",
