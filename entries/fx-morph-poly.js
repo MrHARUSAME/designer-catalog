@@ -34,7 +34,7 @@ registerEntry({
     '  const pts = [];',
     '  for (let i = 0; i < N; i++) {',
     '    const a = (2 * Math.PI * i) / N - Math.PI / 2;',
-    '    const r = 40 + 0.8 * Math.sin(a * 3) + 0.5 * Math.sin(a * 5 + 1.3);',
+    '    const r = 40;',
     '    pts.push((60 + r * Math.cos(a)).toFixed(1) + "," + (60 + r * Math.sin(a)).toFixed(1));',
     '  }',
     '  return pts.join(" ");',
