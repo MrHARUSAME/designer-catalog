@@ -16,6 +16,10 @@ node server.js
 Зависимостей нет — только Node (≥18). Библиотеки (anime.js, three.js) лежат в `vendor/`,
 каталог работает полностью офлайн.
 
+Архивы **Source code (zip/tar.gz)** со страницы Releases запускаются так же: распакуй
+и `node server.js`. Внутри архива уже есть готовый `catalog.json` и `vendor/` —
+`npm install` и `npm run build` не нужны.
+
 ## Команды
 
 | Команда | Что делает |
