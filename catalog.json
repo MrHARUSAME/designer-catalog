@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.6.0",
-  "generated": "2026-12-23T22:59:40.519Z",
+  "generated": "2026-12-25T11:17:58.432Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -1607,6 +1607,35 @@
       "js": null
     },
     {
+      "id": "#v5k3zd",
+      "slug": "fx-morph-poly",
+      "category": "fx",
+      "title": "Морфинг фигуры",
+      "tags": [
+        "fx",
+        "morph",
+        "svg",
+        "shape"
+      ],
+      "weight": "js",
+      "description": "Звезда плавно перетекает в мягкий круг и обратно — морфинг SVG-полигонов. Акцент для логотипов и плавных перемен состояний.",
+      "i18n": {
+        "en": {
+          "title": "Shape morph",
+          "description": "A star melts into a soft disc and back — SVG polygon morphing. An accent for logos and smooth state changes.",
+          "demo": {
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<svg class=\"v5k3zd-svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\" aria-hidden=\"true\">\n  <polygon class=\"v5k3zd-main\" points=\"\" />\n  <polygon class=\"v5k3zd-ref\" points=\"\" />\n</svg>",
+      "css": ".v5k3zd-svg { display: block; margin: 0 auto; }\n.v5k3zd-main { fill: none; stroke: #a78bfa; stroke-width: 3; stroke-linejoin: round; }\n.v5k3zd-ref { opacity: 0; }",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst main = root.querySelector(\".v5k3zd-main\");\nconst ref = root.querySelector(\".v5k3zd-ref\");\nfunction poly(n, rOuter, rInner) {\n  const pts = [];\n  for (let i = 0; i < n; i++) {\n    const a = (2 * Math.PI * i) / n - Math.PI / 2;\n    const r = i % 2 ? rInner : rOuter;\n    pts.push((60 + r * Math.cos(a)).toFixed(1) + \",\" + (60 + r * Math.sin(a)).toFixed(1));\n  }\n  return pts.join(\" \");\n}\nconst star = poly(12, 52, 22);\nconst disc = poly(12, 40, 40).split(\" \").map((p, i) => {\n  const [x, y] = p.split(\",\");\n  const wob = 3 * Math.sin(i * 2.3);\n  return (parseFloat(x) + wob).toFixed(1) + \",\" + y;\n}).join(\" \");\nmain.setAttribute(\"points\", star);\nref.setAttribute(\"points\", disc);\nlet toDisc = true;\nlet current = null;\nfunction step() {\n  if (!main.isConnected) return;\n  ref.setAttribute(\"points\", toDisc ? disc : star);\n  toDisc = !toDisc;\n  current = a4.animate(main, {\n    points: a4.svg.morphTo(ref),\n    duration: 800,\n    ease: \"inOutCirc\",\n    onComplete: step,\n  });\n}\nstep();\nreturn () => { if (current) current.cancel(); };"
+    },
+    {
       "id": "#v7k8ms",
       "slug": "fx-tin-shake",
       "category": "fx",
@@ -2153,6 +2182,37 @@
       "js": "if (!window.anime) throw new Error(d.errLib);\nconst num = root.querySelector('.m9qetu-num');\nconst obj = { v: 0 };\nconst anim = anime({\n  targets: obj,\n  v: 128,\n  round: 1,\n  duration: 1600,\n  easing: \"easeOutExpo\",\n  update: () => { num.textContent = obj.v; },\n});\nreturn () => { anim.pause(); };"
     },
     {
+      "id": "#m6v9tk",
+      "slug": "motion-drag-inertia",
+      "category": "motion",
+      "title": "Перетаскивание с инерцией",
+      "tags": [
+        "motion",
+        "drag",
+        "inertia",
+        "pointer"
+      ],
+      "weight": "js",
+      "description": "Фишка таскается внутри области и докручивается по инерции после отпускания. Для слайдеров, конструкторов и перестановки карточек.",
+      "i18n": {
+        "en": {
+          "title": "Drag with inertia",
+          "description": "The chip drags around inside the area and keeps gliding with inertia after release. For sliders, builders and card rearranging.",
+          "demo": {
+            "hint": "Drag the chip",
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "hint": "Потяни фишку",
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<div class=\"m6v9tk-wrap\">\n  <div class=\"m6v9tk-area\">\n    <span class=\"m6v9tk-chip\">✦</span>\n  </div>\n  <p class=\"m6v9tk-hint\">{{hint}}</p>\n</div>",
+      "css": ".m6v9tk-wrap { width: 100%; }\n.m6v9tk-area {\n  position: relative; height: 150px; border-radius: 12px;\n  border: 1px dashed #333a4a; background: #10121a;\n  overflow: hidden;\n}\n.m6v9tk-chip {\n  position: absolute; left: 14px; top: 43px;\n  display: grid; place-items: center; width: 64px; height: 64px;\n  border-radius: 16px; background: linear-gradient(150deg, #a78bfa, #7c5cd6);\n  color: #10121a; font-size: 24px; cursor: grab; touch-action: none;\n  user-select: none;\n}\n.m6v9tk-hint { margin: 10px 0 0; text-align: center; color: #6b7280; font-size: 12px; }",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst area = root.querySelector(\".m6v9tk-area\");\nconst chip = root.querySelector(\".m6v9tk-chip\");\nconst drag = a4.createDraggable(chip, {\n  container: area,\n  containerPadding: 8,\n  cursor: \"grab\",\n});\nreturn () => drag.revert();"
+    },
+    {
       "id": "#m5q8jd",
       "slug": "motion-grid-wave",
       "category": "motion",
@@ -2210,6 +2270,35 @@
       "html": "<div class=\"m4q8tv-odo\">\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n  <div class=\"m4q8tv-col\"><div class=\"m4q8tv-strip\"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>\n</div>",
       "css": ".m4q8tv-odo { display: flex; justify-content: center; gap: 8px; }\n.m4q8tv-col {\n  width: 44px; height: 56px; overflow: hidden;\n  border-radius: 8px; background: #12151f; border: 1px solid #232b3f;\n}\n.m4q8tv-strip { display: flex; flex-direction: column; will-change: transform; }\n.m4q8tv-strip span {\n  height: 56px; line-height: 56px; text-align: center;\n  color: #ffd166; font: 800 34px system-ui, sans-serif;\n}",
       "js": "if (!window.anime) throw new Error(d.errLib);\nconst CELL = 56;\nconst target = [8, 4, 7];\nconst anims = Array.from(root.querySelectorAll(\".m4q8tv-strip\")).map((strip, i) =>\n  anime({\n    targets: strip,\n    translateY: -target[i] * CELL,\n    duration: 1400 + i * 300,\n    delay: 200 + i * 150,\n    easing: \"easeOutExpo\",\n  })\n);\nreturn () => { anims.forEach((a) => a.pause()); };"
+    },
+    {
+      "id": "#m4t6wq",
+      "slug": "motion-path-flight",
+      "category": "motion",
+      "title": "Полёт по траектории",
+      "tags": [
+        "motion",
+        "path",
+        "svg",
+        "orbit"
+      ],
+      "weight": "js",
+      "description": "Точка облетает изогнутую трассу по невидимой траектории, а сама трасса прорисовывается при монтировании. Для орбит, «полёта» и связных траекторий.",
+      "i18n": {
+        "en": {
+          "title": "Motion path flight",
+          "description": "A dot sweeps along an invisible curved trajectory while the path draws itself on mount. For orbits, flying elements and connected trajectories.",
+          "demo": {
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<div class=\"m4t6wq-wrap\">\n  <svg class=\"m4t6wq-svg\" viewBox=\"0 0 240 130\" width=\"240\" height=\"130\" aria-hidden=\"true\">\n    <path class=\"m4t6wq-path\" d=\"M16,96 C16,32 96,32 120,64 C144,96 224,96 224,32\" fill=\"none\" />\n  </svg>\n  <span class=\"m4t6wq-dot\"></span>\n</div>",
+      "css": ".m4t6wq-wrap { position: relative; width: 240px; height: 130px; }\n.m4t6wq-svg { display: block; }\n.m4t6wq-path { stroke: #39415a; stroke-width: 2; stroke-linecap: round; }\n.m4t6wq-dot {\n  position: absolute; left: -6px; top: -6px;\n  width: 12px; height: 12px; border-radius: 50%;\n  background: radial-gradient(circle at 35% 35%, #c4b5fd, #7c5cd6);\n  box-shadow: 0 0 12px rgba(167, 139, 250, .8);\n}",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst path = root.querySelector(\".m4t6wq-path\");\nconst dot = root.querySelector(\".m4t6wq-dot\");\nconst anims = [\n  a4.animate(dot, {\n    ease: \"linear\",\n    duration: 4200,\n    loop: true,\n    ...a4.svg.createMotionPath(path),\n  }),\n];\nconst [drawable] = a4.svg.createDrawable(path);\nanims.push(a4.animate(drawable, { draw: [\"0 0\", \"0 1\"], duration: 900, ease: \"inOutQuad\" }));\nreturn () => anims.forEach((a) => a.cancel());"
     },
     {
       "id": "#m8k4ms",
@@ -2390,6 +2479,35 @@
       "html": "<div class=\"m2v7qa-stage\"><span class=\"m2v7qa-chip\">✦</span></div>",
       "css": ".m2v7qa-stage { display: flex; align-items: center; justify-content: center; height: 120px; }\n.m2v7qa-chip {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: 56px; height: 56px; border-radius: 16px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font-size: 24px;\n}",
       "js": "if (!window.anime) throw new Error(d.errLib);\nconst chip = root.querySelector(\".m2v7qa-chip\");\nanime.timeline({ loop: true })\n  .add({ targets: chip, translateY: [-28, 0], duration: 450, easing: \"easeInQuad\" })\n  .add({ targets: chip, scaleX: [1, 1.25, 1], scaleY: [1, .75, 1], duration: 180, easing: \"easeOutQuad\" }, \"-=60\")\n  .add({ targets: chip, rotate: [0, 180], duration: 400, easing: \"easeInOutQuad\" })\n  .add({ targets: chip, rotate: 180, translateY: [0, -10, 0], duration: 500, easing: \"easeOutElastic(1, .5)\" }, \"+=300\");"
+    },
+    {
+      "id": "#m8x2qv",
+      "slug": "motion-timeline-scene",
+      "category": "motion",
+      "title": "Таймлайн-сцена",
+      "tags": [
+        "motion",
+        "timeline",
+        "sequence",
+        "scene"
+      ],
+      "weight": "js",
+      "description": "Три узла загораются подряд, связи между ними заполняются, сцена пульсирует и идёт по кругу — секвенция с метками и офсетами. Для загрузочных сцен и онбординга.",
+      "i18n": {
+        "en": {
+          "title": "Timeline scene",
+          "description": "Three nodes light up in sequence, the connectors fill, the scene pulses and loops — a choreography with labels and offsets. For loading scenes and onboarding.",
+          "demo": {
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<div class=\"m8x2qv-stage\">\n  <span class=\"m8x2qv-node m8x2qv-n1\"></span>\n  <span class=\"m8x2qv-bar m8x2qv-b1\"></span>\n  <span class=\"m8x2qv-node m8x2qv-n2\"></span>\n  <span class=\"m8x2qv-bar m8x2qv-b2\"></span>\n  <span class=\"m8x2qv-node m8x2qv-n3\"></span>\n</div>",
+      "css": ".m8x2qv-stage { display: flex; align-items: center; justify-content: center; height: 130px; }\n.m8x2qv-node {\n  width: 34px; height: 34px; border-radius: 50%;\n  background: radial-gradient(circle at 35% 35%, #c4b5fd, #7c5cd6);\n  box-shadow: 0 0 14px rgba(167, 139, 250, .55);\n  opacity: 0;\n}\n.m8x2qv-bar {\n  width: 46px; height: 4px; border-radius: 2px;\n  background: linear-gradient(90deg, #7c5cd6, #a78bfa);\n  transform: scaleX(0); transform-origin: left center;\n}",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst [n1, n2, n3] = [...root.querySelectorAll(\".m8x2qv-node\")];\nconst [b1, b2] = [...root.querySelectorAll(\".m8x2qv-bar\")];\nconst tl = a4.createTimeline({ loop: true, loopDelay: 500, alternate: true });\ntl.label(\"start\", 0)\n  .add(n1, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"start\")\n  .label(\"leg1\", 340)\n  .add(b1, { scaleX: [0, 1], duration: 340, ease: \"inOutCubic\" }, \"leg1\")\n  .add(n2, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"<-=120\")\n  .label(\"leg2\", 760)\n  .add(b2, { scaleX: [0, 1], duration: 340, ease: \"inOutCubic\" }, \"leg2\")\n  .add(n3, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"<-=120\")\n  .label(\"finish\", 1350)\n  .add([n1, n2, n3], { scale: [1, 1.22, 1], duration: 280, delay: a4.stagger(70), ease: \"outQuad\" }, \"finish\");\nreturn () => tl.cancel();"
     },
     {
       "id": "#n9m4kq",
@@ -3006,6 +3124,74 @@
       "js": "const demo = root.querySelector('.x4k9nz-demo');\nconst go = root.querySelector('.x4k9nz-go');\nlet timer = 0;\nfunction onClick() {\n  if (demo.classList.contains(\"run\")) return;\n  demo.classList.add(\"run\");\n  timer = setTimeout(() => {\n    demo.classList.toggle(\"b\");\n    demo.classList.toggle(\"a\");\n  }, 450);\n  setTimeout(() => demo.classList.remove(\"run\"), 950);\n}\ngo.addEventListener('click', onClick);\nreturn () => {\n  clearTimeout(timer);\n  go.removeEventListener('click', onClick);\n};"
     },
     {
+      "id": "#x3v7mk",
+      "slug": "transition-flip-filter",
+      "category": "transition",
+      "title": "FLIP-фильтр списка",
+      "tags": [
+        "transition",
+        "flip",
+        "filter",
+        "list"
+      ],
+      "weight": "js",
+      "description": "При смене фильтра плитки плавно уезжают и въезжают на новые места — список перестраивается без скачков, техника FLIP. Для фильтров галерей и списков задач.",
+      "i18n": {
+        "en": {
+          "title": "FLIP list filter",
+          "description": "When the filter changes, tiles glide out and glide into their new slots — the list reflows without jumps, using the FLIP technique. For gallery filters and task lists.",
+          "demo": {
+            "all": "All",
+            "work": "Work",
+            "home": "Home",
+            "play": "Games",
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "all": "Все",
+        "work": "Работа",
+        "home": "Дом",
+        "play": "Игры",
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<div class=\"x3v7mk-wrap\">\n  <div class=\"x3v7mk-filters\">\n    <button class=\"x3v7mk-pill x3v7mk-pill-on\" data-cat=\"all\">{{all}}</button>\n    <button class=\"x3v7mk-pill\" data-cat=\"work\">{{work}}</button>\n    <button class=\"x3v7mk-pill\" data-cat=\"home\">{{home}}</button>\n    <button class=\"x3v7mk-pill\" data-cat=\"play\">{{play}}</button>\n  </div>\n  <div class=\"x3v7mk-list\">\n    <span class=\"x3v7mk-item\" data-cat=\"work\">▲</span>\n    <span class=\"x3v7mk-item\" data-cat=\"home\">●</span>\n    <span class=\"x3v7mk-item\" data-cat=\"play\">■</span>\n    <span class=\"x3v7mk-item\" data-cat=\"work\">▲</span>\n    <span class=\"x3v7mk-item\" data-cat=\"play\">■</span>\n    <span class=\"x3v7mk-item\" data-cat=\"home\">●</span>\n    <span class=\"x3v7mk-item\" data-cat=\"work\">▲</span>\n    <span class=\"x3v7mk-item\" data-cat=\"play\">■</span>\n  </div>\n</div>",
+      "css": ".x3v7mk-wrap { width: 100%; }\n.x3v7mk-filters { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }\n.x3v7mk-pill {\n  padding: 5px 12px; border-radius: 999px; border: 1px solid #2c3242;\n  background: #14161c; color: #9aa2b5; font-size: 12px; cursor: pointer;\n}\n.x3v7mk-pill-on { background: #232a3d; color: #cdd6ee; border-color: #3b4560; }\n.x3v7mk-list {\n  position: relative; display: flex; flex-wrap: wrap; gap: 8px;\n  justify-content: center; min-height: 112px; align-content: flex-start;\n}\n.x3v7mk-item {\n  display: grid; place-items: center; width: 48px; height: 48px;\n  border-radius: 12px; border: 1px solid #2c3242;\n  background: #171a22; font-size: 16px; cursor: default;\n}\n.x3v7mk-item[data-cat=\"work\"] { color: #7dd3fc; }\n.x3v7mk-item[data-cat=\"home\"] { color: #f4a259; }\n.x3v7mk-item[data-cat=\"play\"] { color: #a3e635; }",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst list = root.querySelector(\".x3v7mk-list\");\nconst pills = [...root.querySelectorAll(\".x3v7mk-pill\")];\nconst items = [...list.querySelectorAll(\".x3v7mk-item\")];\nconst exits = new Map();\nfunction apply(cat) {\n  const base = list.getBoundingClientRect();\n  const first = new Map();\n  const entering = [];\n  items.forEach((it) => {\n    const show = cat === \"all\" || it.dataset.cat === cat;\n    const wasVisible = it.style.display !== \"none\";\n    if (show) {\n      const ex = exits.get(it);\n      if (ex) { ex.cancel(); exits.delete(it); }\n      delete it.dataset.exiting;\n      it.style.position = \"\"; it.style.left = \"\"; it.style.top = \"\"; it.style.margin = \"\"; it.style.opacity = \"\";\n      if (!wasVisible) { it.style.display = \"\"; entering.push(it); }\n      else if (wasVisible) first.set(it, it.getBoundingClientRect());\n    } else if (wasVisible) {\n      const r = it.getBoundingClientRect();\n      it.dataset.exiting = \"1\";\n      it.style.position = \"absolute\";\n      it.style.left = (r.left - base.left) + \"px\";\n      it.style.top = (r.top - base.top) + \"px\";\n      it.style.margin = \"0\";\n      exits.set(it, a4.animate(it, {\n        opacity: 0, scale: .6, duration: 240, ease: \"inQuad\",\n        onComplete: () => {\n          if (it.dataset.exiting) {\n            it.style.display = \"none\";\n            it.style.position = \"\"; it.style.left = \"\"; it.style.top = \"\"; it.style.margin = \"\";\n          }\n          exits.delete(it);\n        },\n      }));\n    }\n  });\n  items.forEach((it) => {\n    if (it.style.display === \"none\") return;\n    const f = first.get(it);\n    const l = it.getBoundingClientRect();\n    if (!f) {\n      a4.animate(it, { opacity: [0, 1], scale: [.5, 1], duration: 320, delay: entering.indexOf(it) * 45, ease: \"outCubic\" });\n    } else {\n      const dx = f.left - l.left, dy = f.top - l.top;\n      if (dx || dy) a4.animate(it, { x: [dx, 0], y: [dy, 0], duration: 380, ease: \"outQuad\" });\n    }\n  });\n  pills.forEach((p) => p.classList.toggle(\"x3v7mk-pill-on\", p.dataset.cat === cat));\n}\nconst onClick = (e) => apply(e.currentTarget.dataset.cat);\npills.forEach((p) => p.addEventListener(\"click\", onClick));\nreturn () => pills.forEach((p) => p.removeEventListener(\"click\", onClick));"
+    },
+    {
+      "id": "#x8q2vn",
+      "slug": "transition-flip-swap",
+      "category": "transition",
+      "title": "Перестановка без скачков",
+      "tags": [
+        "transition",
+        "flip",
+        "swap",
+        "shuffle"
+      ],
+      "weight": "js",
+      "description": "Кнопка тасует плитки, и каждая плавно скользит на своё новое место — техника FLIP, без «мигания» списка. Для сортировок, колод и конструкторов.",
+      "i18n": {
+        "en": {
+          "title": "Jump-free shuffle",
+          "description": "The button shuffles the tiles and each one glides to its new spot — FLIP technique, no list flicker. For sortings, decks and builders.",
+          "demo": {
+            "shuffle": "Shuffle",
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "shuffle": "Перемешать",
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<div class=\"x8q2vn-wrap\">\n  <div class=\"x8q2vn-row\">\n    <span class=\"x8q2vn-tile x8q2vn-t1\">1</span>\n    <span class=\"x8q2vn-tile x8q2vn-t2\">2</span>\n    <span class=\"x8q2vn-tile x8q2vn-t3\">3</span>\n    <span class=\"x8q2vn-tile x8q2vn-t4\">4</span>\n  </div>\n  <button class=\"x8q2vn-btn\">{{shuffle}}</button>\n</div>",
+      "css": ".x8q2vn-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }\n.x8q2vn-row { display: flex; gap: 8px; }\n.x8q2vn-tile {\n  display: grid; place-items: center; width: 52px; height: 52px;\n  border-radius: 14px; font-size: 18px; font-weight: 800; color: #10121a;\n}\n.x8q2vn-t1 { background: linear-gradient(150deg, #a78bfa, #7c5cd6); }\n.x8q2vn-t2 { background: linear-gradient(150deg, #7dd3fc, #4aa3d8); }\n.x8q2vn-t3 { background: linear-gradient(150deg, #f4a259, #d97f35); }\n.x8q2vn-t4 { background: linear-gradient(150deg, #fb7185, #d84f66); }\n.x8q2vn-btn {\n  padding: 7px 18px; border-radius: 999px; border: 1px solid #3b4560;\n  background: #1a1e2a; color: #cdd6ee; font-size: 13px; cursor: pointer;\n}",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst row = root.querySelector(\".x8q2vn-row\");\nconst btn = root.querySelector(\".x8q2vn-btn\");\nfunction shuffle() {\n  const tiles = [...row.children];\n  const first = tiles.map((t) => t.getBoundingClientRect());\n  for (let i = tiles.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];\n  }\n  tiles.forEach((t) => row.appendChild(t));\n  tiles.forEach((t, i) => {\n    const l = t.getBoundingClientRect();\n    const dx = first[i].left - l.left, dy = first[i].top - l.top;\n    if (dx || dy) {\n      a4.animate(t, { x: [dx, 0], y: [dy, 0], duration: 460, ease: \"outCubic\" });\n    }\n  });\n}\nbtn.addEventListener(\"click\", shuffle);\nreturn () => btn.removeEventListener(\"click\", shuffle);"
+    },
+    {
       "id": "#x6k8ms",
       "slug": "transition-hole-out",
       "category": "transition",
@@ -3289,6 +3475,37 @@
       "html": "<div class=\"m8k3v-stage\">\n  <span class=\"m8k3v-word\">{{word}}</span>\n</div>",
       "css": ".m8k3v-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016; overflow: hidden;\n}\n.m8k3v-word {\n  color: #ffd166; font: 700 30px system-ui, sans-serif; letter-spacing: .06em;\n  clip-path: inset(100% 0 0 0); transform: translateY(12px);\n  animation: m8k3v-reveal 1s cubic-bezier(.2, .7, .3, 1) forwards;\n}\n@keyframes m8k3v-reveal {\n  to { clip-path: inset(0 0 0 0); transform: translateY(0); }\n}",
       "js": null
+    },
+    {
+      "id": "#t5m9xk",
+      "slug": "txt-scramble-settle",
+      "category": "txt",
+      "title": "Посимвольная дешифровка",
+      "tags": [
+        "text",
+        "scramble",
+        "decode",
+        "stagger"
+      ],
+      "weight": "js",
+      "description": "Глифы оседают в буквы слева направо и вспыхивают цветом — заголовок «расшифровывается» сам, по кругу. Живой акцент для экранов загрузки и промо-блоков.",
+      "i18n": {
+        "en": {
+          "title": "Character settle decode",
+          "description": "Glyphs settle into letters from left to right and flash into colour — the headline decodes itself, on a loop. A living accent for loading screens and promo blocks.",
+          "demo": {
+            "text": "DECRYPTION",
+            "errLib": "Animation engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "text": "ДЕШИФРОВКА",
+        "errLib": "Движок анимации не загружен"
+      },
+      "html": "<p class=\"t5m9xk-line\">{{text}}</p>",
+      "css": ".t5m9xk-line {\n  margin: 0; font-size: 24px; font-weight: 800;\n  letter-spacing: .06em; color: #61697a;\n}\n.t5m9xk-char { display: inline-block; white-space: pre; color: #61697a; }",
+      "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst line = root.querySelector(\".t5m9xk-line\");\nconst letters = [...line.textContent];\nline.textContent = \"\";\nconst GLYPHS = \"#%&$@!?/\\\\|_-=+*<>\";\nconst chars = letters.map((ch) => {\n  const s = document.createElement(\"span\");\n  s.className = \"t5m9xk-char\";\n  s.textContent = ch === \" \" ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n  line.appendChild(s);\n  return s;\n});\nconst anims = [];\nlet timer = 0;\nfunction run() {\n  if (!chars[0].isConnected) return;\n  chars.forEach((el, i) => {\n    el.textContent = letters[i] === \" \" ? letters[i] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n    anims.push(a4.animate({ p: 0 }, {\n      p: 1,\n      duration: 460,\n      delay: i * 55,\n      ease: \"linear\",\n      onUpdate: (self) => {\n        el.textContent = self.progress >= 1 ? letters[i] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n      },\n      onComplete: () => { el.textContent = letters[i]; },\n    }));\n    anims.push(a4.animate(el, {\n      color: [\"#61697a\", \"#ffd166\"],\n      duration: 320,\n      delay: i * 55 + 380,\n      ease: \"outQuad\",\n      onComplete: () => { el.style.color = \"#ffd166\"; },\n    }));\n  });\n  timer = setTimeout(run, letters.length * 55 + 2000);\n}\nrun();\nreturn () => {\n  clearTimeout(timer);\n  anims.forEach((a) => a.cancel());\n};"
     },
     {
       "id": "#t9v3mc",
