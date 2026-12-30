@@ -15,7 +15,8 @@ registerEntry({
   css: [
     '.v3v9kp-art {',
     '  display: block; width: 100%; height: 170px;',
-    '  border-radius: 10px; background: #0b0d13;',
+    '  border-radius: 10px;',
+    '  background: linear-gradient(180deg, #0b0d13 0%, #0b0d13 76.5%, #1b2130 77%, #131722 100%);',
     '}',
     '.v3v9kp-ball {',
     '  fill: #ffa06e;',
