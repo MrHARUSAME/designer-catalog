@@ -110,6 +110,8 @@ function buildCard(entry) {
 
   card.querySelector('.replay').addEventListener('click', () => mount(card, entry));
 
+  if (window.CatalogReview) CatalogReview.attach(card, entry);
+
   const toggle = card.querySelector('.code-toggle');
   const pre = card.querySelector('.code');
   toggle.addEventListener('click', () => {
@@ -590,6 +592,7 @@ function initFooterScramble() {
       'DESIGNER CATALOG - v' + catalog.catalogVersion;
     initFooterScramble();
     footerScramble();
+    if (window.CatalogReview) await CatalogReview.load(); // локальный tool: 404 в проде — просто без кнопок
     render();
   } catch (err) {
     const note = document.createElement('div');
