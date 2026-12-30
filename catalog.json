@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.11.0",
-  "generated": "2026-12-30T11:36:03.174Z",
+  "generated": "2026-12-30T11:46:06.328Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -696,6 +696,35 @@
       },
       "html": "<button class=\"br69rh-btn\"><span class=\"br69rh-label\">{{cta}}</span><span class=\"br69rh-arrow\">→</span></button>",
       "css": ".br69rh-btn {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 13px 26px; border-radius: 10px; cursor: pointer;\n  background: #1a1d24; border: 1px solid #2a2e38;\n  color: #e8eaf0; font: 600 15px/1 system-ui, sans-serif;\n  transition: border-color .25s ease;\n}\n.br69rh-btn:hover { border-color: #ffd166; }\n.br69rh-label { display: inline-block; transition: transform .25s cubic-bezier(.22,.61,.36,1); }\n.br69rh-arrow {\n  display: inline-block; color: #ffd166;\n  transform: translateX(-6px); opacity: 0;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), opacity .25s ease;\n}\n.br69rh-btn:hover .br69rh-label { transform: translateX(-3px); }\n.br69rh-btn:hover .br69rh-arrow { transform: translateX(0); opacity: 1; }",
+      "js": null
+    },
+    {
+      "id": "#b4h7dt",
+      "slug": "btn-heartbeat",
+      "category": "btn",
+      "title": "Сердцебиение",
+      "tags": [
+        "button",
+        "heartbeat",
+        "pulse",
+        "reaction"
+      ],
+      "weight": "css",
+      "description": "Сердце бьётся двойным ритмом: два коротких сжатия, затем долгая пауза — как на кардиомониторе. Живая альтернатива ровному пульсу для реакций и статусов «в сети».",
+      "i18n": {
+        "en": {
+          "title": "Heartbeat",
+          "description": "A heart beats in a double rhythm: two short squeezes, then a long pause — like on a heart monitor. A lively alternative to a steady pulse for reactions and online statuses.",
+          "demo": {
+            "label": "Pulse"
+          }
+        }
+      },
+      "demo": {
+        "label": "Пульс"
+      },
+      "html": "<div class=\"b4h7dt-stage\"><button class=\"b4h7dt-btn\" type=\"button\"><span class=\"b4h7dt-heart\">♥</span>{{label}}</button></div>",
+      "css": ".b4h7dt-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px;\n  background: radial-gradient(100% 100% at 50% 30%, #241220 0%, #0d0a12 75%);\n}\n.b4h7dt-btn {\n  display: inline-flex; align-items: center; gap: 9px;\n  padding: 12px 22px; border: 1px solid rgba(255, 92, 122, .35); border-radius: 999px;\n  background: linear-gradient(160deg, #2c1622 0%, #1d0f18 100%);\n  color: #ffd7e0; font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, .4);\n}\n.b4h7dt-heart {\n  color: #ff5c7a; font-size: 20px; line-height: 1;\n  text-shadow: 0 0 10px rgba(255, 92, 122, .6);\n  transform-origin: center center;\n  animation: b4h7dt-beat 1.7s infinite;\n}\n@keyframes b4h7dt-beat {\n  0% { transform: scale(1); animation-timing-function: ease-out; }\n  10% { transform: scale(.91); animation-timing-function: ease-in; }\n  17% { transform: scale(.98); animation-timing-function: ease-out; }\n  33% { transform: scale(.85); animation-timing-function: ease-in; }\n  45%, 100% { transform: scale(1); }\n}",
       "js": null
     },
     {
@@ -1483,6 +1512,35 @@
       "js": null
     },
     {
+      "id": "#f6c3bd",
+      "slug": "form-blink-caret",
+      "category": "form",
+      "title": "Мигающий курсор",
+      "tags": [
+        "input",
+        "caret",
+        "blink",
+        "terminal"
+      ],
+      "weight": "css",
+      "description": "Поле в стиле терминала с блочным курсором: каретка ровно мерцает меандром, приглашая ввести текст. Приём для командных строк, чатов и форм с характером.",
+      "i18n": {
+        "en": {
+          "title": "Blinking caret",
+          "description": "A terminal-style field with a block caret: the caret blinks in a steady square wave, inviting you to type. A move for command lines, chats and characterful forms.",
+          "demo": {
+            "word": "type your name"
+          }
+        }
+      },
+      "demo": {
+        "word": "введите имя"
+      },
+      "html": "<div class=\"f6c3bd-stage\"><div class=\"f6c3bd-field\"><span class=\"f6c3bd-prompt\">&gt;</span><span class=\"f6c3bd-text\">{{word}}</span><span class=\"f6c3bd-caret\"></span></div></div>",
+      "css": ".f6c3bd-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #10141f;\n}\n.f6c3bd-field {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 12px 16px; border-radius: 10px;\n  background: #0c1018; border: 1px solid rgba(126, 226, 160, .3);\n  box-shadow: 0 0 18px rgba(126, 226, 160, .08), inset 0 1px 0 rgba(255, 255, 255, .04);\n  font: 14px/1 ui-monospace, Consolas, monospace;\n}\n.f6c3bd-prompt { color: #7ee2a0; font-weight: 700; }\n.f6c3bd-text { color: #c9d6cb; }\n.f6c3bd-caret {\n  width: .6em; height: 1.15em; border-radius: 2px;\n  background: #7ee2a0;\n  animation: f6c3bd-blink 1.06s steps(1, end) infinite;\n}\n@keyframes f6c3bd-blink {\n  0%, 49.9% { opacity: 1; }\n  50%, 99.9% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+      "js": null
+    },
+    {
       "id": "#f2q7nh",
       "slug": "form-checkbox-draw",
       "category": "form",
@@ -1721,6 +1779,35 @@
       },
       "html": "<label class=\"fy7rzj-toggle\">\n  <input type=\"checkbox\" class=\"fy7rzj-input\" aria-label=\"{{label}}\">\n  <span class=\"fy7rzj-track\"><span class=\"fy7rzj-knob\"></span></span>\n  <span class=\"fy7rzj-label\">{{label}}</span>\n</label>",
       "css": ".fy7rzj-toggle {\n  position: relative; display: inline-flex; align-items: center; gap: 12px;\n  color: #e8eaf0; font: 500 14px/1 system-ui, sans-serif; cursor: pointer;\n}\n.fy7rzj-input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.fy7rzj-track {\n  position: relative; flex: none; width: 52px; height: 28px;\n  border-radius: 999px; background: #23262e; border: 1px solid #2a2e38;\n  transition: background .25s ease, border-color .25s ease;\n}\n.fy7rzj-knob {\n  position: absolute; top: 2px; left: 2px; width: 22px; height: 22px;\n  border-radius: 50%; background: #8a8f9c;\n  transition: transform .25s cubic-bezier(.22,.61,.36,1), background .25s ease;\n}\n.fy7rzj-input:checked + .fy7rzj-track { background: #ffd166; border-color: #ffd166; }\n.fy7rzj-input:checked + .fy7rzj-track .fy7rzj-knob { transform: translateX(24px); background: #0b0c10; }\n.fy7rzj-input:focus-visible + .fy7rzj-track { outline: 2px solid #ffd166; outline-offset: 2px; }",
+      "js": null
+    },
+    {
+      "id": "#v8b3rk",
+      "slug": "fx-blow-out",
+      "category": "fx",
+      "title": "Сдувает ветром",
+      "tags": [
+        "exit",
+        "wind",
+        "rotate",
+        "blur"
+      ],
+      "weight": "css",
+      "description": "Билет сдувает: ось поворота уезжает за пределы сцены, и он разворачивается на 160° вверх-вправо, растворяясь в размытии. Эффектный выход для карточек, тостов и уведомлений.",
+      "i18n": {
+        "en": {
+          "title": "Blown away",
+          "description": "A ticket gets blown off: the pivot slides outside the stage and the ticket swings 160° up-right, dissolving into blur. A dramatic exit for cards, toasts and notifications.",
+          "demo": {
+            "word": "TICKET"
+          }
+        }
+      },
+      "demo": {
+        "word": "БИЛЕТ"
+      },
+      "html": "<div class=\"v8b3rk-stage\"><div class=\"v8b3rk-ticket\"><span class=\"v8b3rk-word\">{{word}}</span><span class=\"v8b3rk-notch\"></span></div></div>",
+      "css": ".v8b3rk-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px;\n  background: linear-gradient(180deg, #16203a 0%, #0b0d15 100%);\n}\n.v8b3rk-ticket {\n  position: relative; padding: 10px 22px; border-radius: 8px;\n  background: linear-gradient(140deg, #f3e9d2 0%, #e2d3b4 100%);\n  box-shadow: 0 10px 22px rgba(0, 0, 0, .45);\n  animation: v8b3rk-blow 3.8s cubic-bezier(.5, 0, .7, .4) infinite;\n}\n.v8b3rk-word { color: #6b5636; font: 800 14px/1 system-ui, sans-serif; letter-spacing: .14em; }\n.v8b3rk-notch {\n  position: absolute; right: -6px; top: 50%; width: 12px; height: 12px;\n  margin-top: -6px; border-radius: 50%; background: #10162a;\n}\n@keyframes v8b3rk-blow {\n  0%, 12% {\n    opacity: 1; transform: rotate(0deg);\n    transform-origin: 50% 50%; filter: blur(0px);\n  }\n  55% {\n    opacity: 1; transform: rotate(160deg);\n    transform-origin: 200% 50%; filter: blur(0px);\n  }\n  85%, 100% {\n    opacity: 0; transform: rotate(160deg);\n    transform-origin: 200% 50%; filter: blur(20px);\n  }\n}",
       "js": null
     },
     {
@@ -2484,6 +2571,29 @@
       "js": null
     },
     {
+      "id": "#l9p4xc",
+      "slug": "loader-breathing-ring",
+      "category": "loader",
+      "title": "Дышащее кольцо",
+      "tags": [
+        "loader",
+        "spinner",
+        "pulse",
+        "breathing"
+      ],
+      "weight": "css",
+      "description": "Кольцо спокойно дышит: слегка сжимается и раскрывается обратно, не смещаясь с места. Успокаивающий индикатор для долгих загрузок.",
+      "i18n": {
+        "en": {
+          "title": "Breathing ring",
+          "description": "A ring breathes calmly: it gently squeezes and opens back up without moving from its spot. A soothing indicator for long loads."
+        }
+      },
+      "html": "<div class=\"l9p4xc-stage\"><div class=\"l9p4xc-ring\"></div></div>",
+      "css": ".l9p4xc-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #0b0d15;\n}\n.l9p4xc-ring {\n  width: 52px; height: 52px; border-radius: 50%;\n  border: 5px solid rgba(140, 224, 179, .25);\n  border-top-color: #8ce0b3;\n  border-left-color: #6fd3c7;\n  animation: l9p4xc-breathe 2.6s ease-in-out infinite;\n}\n@keyframes l9p4xc-breathe {\n  0%, 100% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(.86); opacity: .75; }\n}",
+      "js": null
+    },
+    {
       "id": "#l4k8vn",
       "slug": "loader-center-spin",
       "category": "loader",
@@ -2760,6 +2870,29 @@
       "html": "<div class=\"m6v9tk-wrap\">\n  <div class=\"m6v9tk-area\">\n    <span class=\"m6v9tk-chip\">✦</span>\n  </div>\n  <p class=\"m6v9tk-hint\">{{hint}}</p>\n</div>",
       "css": ".m6v9tk-wrap { width: 100%; }\n.m6v9tk-area {\n  position: relative; height: 150px; border-radius: 12px;\n  border: 1px dashed #333a4a; background: #10121a;\n  overflow: hidden;\n}\n.m6v9tk-chip {\n  position: absolute; left: 14px; top: 43px;\n  display: grid; place-items: center; width: 64px; height: 64px;\n  border-radius: 16px; background: linear-gradient(150deg, #a78bfa, #7c5cd6);\n  color: #10121a; font-size: 24px; cursor: grab; touch-action: none;\n  user-select: none;\n}\n.m6v9tk-hint { margin: 10px 0 0; text-align: center; color: #6b7280; font-size: 12px; }",
       "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst area = root.querySelector(\".m6v9tk-area\");\nconst chip = root.querySelector(\".m6v9tk-chip\");\nconst drag = a4.createDraggable(chip, {\n  container: area,\n  containerPadding: 8,\n  cursor: \"grab\",\n});\nreturn () => drag.revert();"
+    },
+    {
+      "id": "#m2f6jq",
+      "slug": "motion-foolish-hop",
+      "category": "motion",
+      "title": "Озорной прыжок",
+      "tags": [
+        "entrance",
+        "hop",
+        "playful",
+        "transform-origin"
+      ],
+      "weight": "css",
+      "description": "Плитка запрыгивает в пол-размера и скачет по углам сцены, меняя точку опоры, а в конце разворачивается в полный размер. Игривый акцент для наград и стикеров.",
+      "i18n": {
+        "en": {
+          "title": "Mischievous hop",
+          "description": "A tile hops in at half size and bounces around the corners of the stage, switching its pivot each time, then unfolds to full size. A playful accent for rewards and stickers."
+        }
+      },
+      "html": "<div class=\"m2f6jq-stage\"><div class=\"m2f6jq-tile\">✦</div></div>",
+      "css": ".m2f6jq-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px; background: #0b0d15;\n}\n.m2f6jq-tile {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: 58px; height: 58px; border-radius: 16px;\n  font-size: 26px; color: #0b0d15;\n  background: linear-gradient(140deg, #8ce0b3 0%, #5cc3e8 100%);\n  box-shadow: 0 10px 24px rgba(92, 195, 232, .3);\n  animation: m2f6jq-hop 4s cubic-bezier(.3, .6, .4, 1) infinite;\n}\n@keyframes m2f6jq-hop {\n  0% {\n    opacity: 0; transform-origin: 50% 50%;\n    transform: scale(0, 0) rotate(360deg);\n  }\n  18% { opacity: 1; transform-origin: 0% 100%; transform: scale(.5, .5) rotate(0deg); }\n  36% { transform-origin: 100% 100%; transform: scale(.5, .5) rotate(0deg); }\n  54% { transform-origin: 0% 50%; transform: scale(.5, .5) rotate(0deg); }\n  72% { transform-origin: 0% 0%; transform: scale(.5, .5) rotate(0deg); }\n  88%, 94% { opacity: 1; transform-origin: 50% 50%; transform: scale(1, 1) rotate(0deg); }\n  100% {\n    opacity: 0; transform-origin: 50% 50%;\n    transform: scale(0, 0) rotate(360deg);\n  }\n}",
+      "js": null
     },
     {
       "id": "#m5q8jd",
@@ -4363,6 +4496,35 @@
       },
       "html": "<h4 class=\"t8k4mn-head\">{{text}}</h4>",
       "css": ".t8k4mn-head {\n  margin: 0; max-width: 360px;\n  font-size: clamp(20px, 3.6vw, 28px); font-weight: 700; line-height: 1.3;\n  color: #e8eaf2; text-align: center;\n  animation: t8k4mn-track 1.2s ease both;\n}\n@keyframes t8k4mn-track {\n  0% { letter-spacing: -.5em; opacity: 0; }\n  40% { opacity: .6; }\n  100% { letter-spacing: 0; opacity: 1; }\n}",
+      "js": null
+    },
+    {
+      "id": "#t7r2km",
+      "slug": "txt-tracking",
+      "category": "txt",
+      "title": "Разрядка букв",
+      "tags": [
+        "text",
+        "tracking",
+        "letter-spacing",
+        "entrance"
+      ],
+      "weight": "css",
+      "description": "Надпись разъезжается: буквы стиснуты в плотный сгусток и медленно расползаются на свои места, проявляясь по пути. Элегантный въезд для заголовков и слоганов.",
+      "i18n": {
+        "en": {
+          "title": "Letter tracking",
+          "description": "A headline spreads apart: the letters start squeezed into a tight clump and slowly slide into place, appearing along the way. An elegant entrance for titles and slogans.",
+          "demo": {
+            "word": "HEADLINE"
+          }
+        }
+      },
+      "demo": {
+        "word": "ЗАГОЛОВОК"
+      },
+      "html": "<div class=\"t7r2km-stage\"><div class=\"t7r2km-word\">{{word}}</div><div class=\"t7r2km-rule\"></div></div>",
+      "css": ".t7r2km-stage {\n  display: grid; place-items: center; align-content: center; gap: 14px;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px;\n  background: radial-gradient(110% 110% at 50% 0%, #181d30 0%, #0b0d15 70%);\n}\n.t7r2km-word {\n  color: #eef1fb; font: 800 26px/1.2 system-ui, sans-serif;\n  text-transform: uppercase; white-space: nowrap;\n  animation: t7r2km-track 4.2s cubic-bezier(.2, .7, .3, 1) infinite;\n}\n.t7r2km-rule {\n  width: 120px; height: 3px; border-radius: 2px;\n  background: linear-gradient(90deg, #7fb4ff, #b48cff);\n}\n@keyframes t7r2km-track {\n  0% { letter-spacing: -.45em; opacity: 0; }\n  22% { opacity: .5; }\n  55%, 82% { letter-spacing: .08em; opacity: 1; }\n  100% { letter-spacing: .08em; opacity: 0; }\n}",
       "js": null
     },
     {
