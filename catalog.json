@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.10.0",
-  "generated": "2026-12-30T11:15:55.859Z",
+  "generated": "2026-12-30T11:27:09.505Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -728,6 +728,35 @@
       "js": null
     },
     {
+      "id": "#b8k5rm",
+      "slug": "btn-inset-press",
+      "category": "btn",
+      "title": "Утапливающаяся кнопка",
+      "tags": [
+        "button",
+        "inset",
+        "shadow",
+        "press"
+      ],
+      "weight": "css",
+      "description": "Кнопка «утапливается» под курсор: внутренняя тень нарастает от краёв, и плоский прямоугольник становится как физическая клавиша, продавленная пальцем. Тактильный отклик для форм и тулбаров.",
+      "i18n": {
+        "en": {
+          "title": "Sinking button",
+          "description": "The button sinks under the cursor: an inner shadow grows from the edges and the flat rectangle feels like a physical key pressed by a finger. Tactile feedback for forms and toolbars.",
+          "demo": {
+            "label": "Press"
+          }
+        }
+      },
+      "demo": {
+        "label": "Нажми"
+      },
+      "html": "<div class=\"b8k5rm-stage\"><button class=\"b8k5rm-btn\" type=\"button\">{{label}}</button></div>",
+      "css": ".b8k5rm-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px;\n  background: linear-gradient(180deg, #dfe4f0 0%, #c9d0e2 100%);\n}\n.b8k5rm-btn {\n  padding: 13px 34px; border: 0; border-radius: 12px;\n  background: linear-gradient(160deg, #5a7bd8 0%, #3d5ab0 100%);\n  color: #eef2ff; font: 600 14px/1 system-ui, sans-serif; cursor: pointer;\n  box-shadow: 0 8px 18px rgba(40, 60, 120, .35), inset 0 1px 0 rgba(255, 255, 255, .25);\n  transition: box-shadow .25s ease, transform .25s ease;\n}\n.b8k5rm-btn:hover {\n  box-shadow: 0 3px 8px rgba(40, 60, 120, .3),\n    inset 0 0 16px 2px rgba(10, 16, 40, .55);\n  transform: translateY(2px);\n}\n.b8k5rm-btn:active {\n  box-shadow: 0 1px 3px rgba(40, 60, 120, .3),\n    inset 0 0 20px 4px rgba(10, 16, 40, .7);\n  transform: translateY(3px);\n}",
+      "js": null
+    },
+    {
       "id": "#b7k4ms",
       "slug": "btn-jelly",
       "category": "btn",
@@ -784,6 +813,35 @@
       "html": "<button class=\"b9w3te-btn\">{{cta}}</button>",
       "css": ".b9w3te-btn {\n  padding: 16px 36px; border: none; border-radius: 999px;\n  background: linear-gradient(135deg, #ffd166, #fb7185);\n  color: #0b0c10; font: 700 15px/1 system-ui, sans-serif;\n  cursor: pointer; will-change: transform;\n  transition: transform .35s cubic-bezier(.22,.61,.36,1);\n}",
       "js": "const btn = root.querySelector('.b9w3te-btn');\nconst strength = 0.35;\nfunction onMove(e) {\n  const r = btn.getBoundingClientRect();\n  const x = e.clientX - (r.left + r.width / 2);\n  const y = e.clientY - (r.top + r.height / 2);\n  btn.style.transition = \"transform 0s\";\n  btn.style.transform = `translate(${x * strength}px, ${y * strength}px)`;\n}\nfunction onLeave() {\n  btn.style.transition = \"\";\n  btn.style.transform = \"\";\n}\nbtn.addEventListener('pointermove', onMove);\nbtn.addEventListener('pointerleave', onLeave);\nreturn () => {\n  btn.removeEventListener('pointermove', onMove);\n  btn.removeEventListener('pointerleave', onLeave);\n};"
+    },
+    {
+      "id": "#b3v7nk",
+      "slug": "btn-neon-flicker",
+      "category": "btn",
+      "title": "Неон с мерцанием",
+      "tags": [
+        "neon",
+        "flicker",
+        "glow",
+        "sign"
+      ],
+      "weight": "css",
+      "description": "Неоновая кнопка-вывеска: тлеющее свечение пульсирует, а раз в несколько секунд лампа «захлёбывается» и на миг гаснет. Ретро-атмосфера для вывесок, статусов и промо.",
+      "i18n": {
+        "en": {
+          "title": "Flickering neon",
+          "description": "A neon sign button: the glow smolders and pulses, and every few seconds the tube stutters and cuts out for a moment. Retro mood for signs, statuses and promos.",
+          "demo": {
+            "label": "OPEN"
+          }
+        }
+      },
+      "demo": {
+        "label": "ОТКРЫТО"
+      },
+      "html": "<div class=\"b3v7nk-stage\"><span class=\"b3v7nk-sign\">{{label}}</span></div>",
+      "css": ".b3v7nk-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px;\n  background: radial-gradient(90% 90% at 50% 45%, #14101f 0%, #08060d 100%);\n}\n.b3v7nk-sign {\n  padding: 12px 26px; border: 2px solid #ff5ca8; border-radius: 999px;\n  color: #ffd7e8; font: 700 17px/1 system-ui, sans-serif; letter-spacing: .22em;\n  text-shadow: 0 0 6px rgba(255, 92, 168, .9), 0 0 18px rgba(255, 92, 168, .55);\n  box-shadow: 0 0 14px rgba(255, 92, 168, .35), inset 0 0 10px rgba(255, 92, 168, .18);\n  animation: b3v7nk-buzz 5.2s linear infinite;\n}\n@keyframes b3v7nk-buzz {\n  0%, 100% { opacity: 1; }\n  46% { opacity: 1; }\n  46.5% { opacity: .25; }\n  47.5% { opacity: 1; }\n  62% { opacity: 1; }\n  62.4% { opacity: .15; }\n  63% { opacity: .8; }\n  63.6% { opacity: .2; }\n  64.4%, 88% { opacity: 1; }\n  88.4% { opacity: .3; }\n  89% { opacity: 1; }\n}",
+      "js": null
     },
     {
       "id": "#bp8m4x",
@@ -1096,6 +1154,29 @@
       },
       "html": "<div class=\"q7m4v-stage\">\n  <div class=\"q7m4v-card\">\n    <div class=\"q7m4v-body\">\n      <div class=\"q7m4v-title\">{{title}}</div>\n      <div class=\"q7m4v-line\"></div>\n      <div class=\"q7m4v-line q7m4v-line-short\"></div>\n    </div>\n    <div class=\"q7m4v-panel\">{{detail}}</div>\n  </div>\n</div>",
       "css": ".q7m4v-stage {\n  display: grid; place-items: center; width: 100%; height: 170px;\n  border-radius: 8px; background: #0e1016;\n}\n.q7m4v-card {\n  position: relative; width: 220px; height: 128px; overflow: hidden;\n  border-radius: 12px; background: #14161c; border: 1px solid #23262e;\n  cursor: pointer;\n}\n.q7m4v-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }\n.q7m4v-title { color: #e8ecf5; font: 600 14px system-ui, sans-serif; }\n.q7m4v-line { height: 8px; border-radius: 4px; background: #232b3f; }\n.q7m4v-line-short { width: 60%; }\n.q7m4v-panel {\n  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px;\n  transform: translateY(100%);\n  transition: transform .45s cubic-bezier(.2, .7, .3, 1);\n  background: rgba(255, 209, 102, .95); color: #0b0c10;\n  font: 600 13px system-ui, sans-serif;\n}\n.q7m4v-card:hover .q7m4v-panel { transform: translateY(0); }",
+      "js": null
+    },
+    {
+      "id": "#c7v2km",
+      "slug": "card-space-in",
+      "category": "card",
+      "title": "Прилёт из глубины",
+      "tags": [
+        "card",
+        "entrance",
+        "scale",
+        "depth"
+      ],
+      "weight": "css",
+      "description": "Карточка влетает снизу из глубокой перспективы: крошечная и размытая тенью масштаба, она разворачивается в полный размер и остаётся на месте. Приём для галерей и дашбордов.",
+      "i18n": {
+        "en": {
+          "title": "Fly-in from depth",
+          "description": "A card flies in from below in deep perspective: tiny, shrunk into a blurry shadow, it unfolds to full size and settles. A move for galleries and dashboards."
+        }
+      },
+      "html": "<div class=\"c7v2km-stage\"><div class=\"c7v2km-card\"><div class=\"c7v2km-head\"></div><div class=\"c7v2km-line c7v2km-l1\"></div><div class=\"c7v2km-line c7v2km-l2\"></div></div></div>",
+      "css": ".c7v2km-stage {\n  display: grid; place-items: end center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px;\n  background: radial-gradient(120% 100% at 50% 100%, #1b2136 0%, #0b0d15 70%);\n}\n.c7v2km-card {\n  width: 168px; height: 104px; margin-bottom: 18px; padding: 12px;\n  border-radius: 12px;\n  background: linear-gradient(160deg, #232a44 0%, #171c2e 100%);\n  border: 1px solid rgba(140, 170, 255, .22);\n  box-shadow: 0 18px 30px rgba(0, 0, 0, .5);\n  transform-origin: 50% 100%;\n  animation: c7v2km-fly 4.4s cubic-bezier(.22, .8, .3, 1) infinite;\n}\n.c7v2km-head {\n  width: 44px; height: 8px; border-radius: 4px;\n  background: linear-gradient(90deg, #7fb4ff, #b48cff);\n  margin-bottom: 12px;\n}\n.c7v2km-line { height: 6px; border-radius: 3px; background: rgba(232, 236, 248, .28); margin-bottom: 8px; }\n.c7v2km-l1 { width: 88%; }\n.c7v2km-l2 { width: 62%; }\n@keyframes c7v2km-fly {\n  0% { opacity: 0; transform: scale(.18) translateY(130%); }\n  26% { opacity: 1; transform: scale(1) translateY(0); }\n  78% { opacity: 1; transform: scale(1) translateY(0); }\n  94%, 100% { opacity: 0; transform: scale(.18) translateY(130%); }\n}",
       "js": null
     },
     {
@@ -2519,6 +2600,29 @@
       "js": null
     },
     {
+      "id": "#l7v4mk",
+      "slug": "loader-rotate-scale",
+      "category": "loader",
+      "title": "Раскрутка с пульсом",
+      "tags": [
+        "loader",
+        "spinner",
+        "rotate",
+        "scale"
+      ],
+      "weight": "css",
+      "description": "Спиннер, который раскручивается и одновременно дышит масштабом: к середине оборота кольцо разрастается вдвое и к концу оборота оседает обратно. Живой индикатор загрузки без единого кадра GIF.",
+      "i18n": {
+        "en": {
+          "title": "Rotate with pulse",
+          "description": "A spinner that rotates while breathing in scale: mid-turn the ring grows to double size and settles back by the end of the turn. A living loading indicator without a single GIF frame."
+        }
+      },
+      "html": "<div class=\"l7v4mk-stage\"><div class=\"l7v4mk-ring\"></div></div>",
+      "css": ".l7v4mk-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #0b0d15;\n}\n.l7v4mk-ring {\n  width: 46px; height: 46px; border-radius: 50%;\n  border: 5px solid rgba(138, 180, 255, .18);\n  border-top-color: #8ab4ff;\n  border-right-color: #b48cff;\n  animation: l7v4mk-turn 2.4s cubic-bezier(.45, .05, .55, .95) infinite;\n}\n@keyframes l7v4mk-turn {\n  0% { transform: scale(1) rotateZ(0deg); }\n  50% { transform: scale(1.85) rotateZ(180deg); }\n  100% { transform: scale(1) rotateZ(360deg); }\n}",
+      "js": null
+    },
+    {
       "id": "#l4n7cq",
       "slug": "loader-segment-ring",
       "category": "loader",
@@ -2983,6 +3087,62 @@
       "html": "<div class=\"m8x2qv-stage\">\n  <span class=\"m8x2qv-node m8x2qv-n1\"></span>\n  <span class=\"m8x2qv-bar m8x2qv-b1\"></span>\n  <span class=\"m8x2qv-node m8x2qv-n2\"></span>\n  <span class=\"m8x2qv-bar m8x2qv-b2\"></span>\n  <span class=\"m8x2qv-node m8x2qv-n3\"></span>\n</div>",
       "css": ".m8x2qv-stage { display: flex; align-items: center; justify-content: center; height: 130px; }\n.m8x2qv-node {\n  width: 34px; height: 34px; border-radius: 50%;\n  background: radial-gradient(circle at 35% 35%, #c4b5fd, #7c5cd6);\n  box-shadow: 0 0 14px rgba(167, 139, 250, .55);\n  opacity: 0;\n}\n.m8x2qv-bar {\n  width: 46px; height: 4px; border-radius: 2px;\n  background: linear-gradient(90deg, #7c5cd6, #a78bfa);\n  transform: scaleX(0); transform-origin: left center;\n}",
       "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst [n1, n2, n3] = [...root.querySelectorAll(\".m8x2qv-node\")];\nconst [b1, b2] = [...root.querySelectorAll(\".m8x2qv-bar\")];\nconst tl = a4.createTimeline({ loop: true, loopDelay: 500, alternate: true });\ntl.label(\"start\", 0)\n  .add(n1, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"start\")\n  .label(\"leg1\", 340)\n  .add(b1, { scaleX: [0, 1], duration: 340, ease: \"inOutCubic\" }, \"leg1\")\n  .add(n2, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"<-=120\")\n  .label(\"leg2\", 760)\n  .add(b2, { scaleX: [0, 1], duration: 340, ease: \"inOutCubic\" }, \"leg2\")\n  .add(n3, { scale: [0, 1], opacity: [0, 1], duration: 320, ease: \"outCubic\" }, \"<-=120\")\n  .label(\"finish\", 1350)\n  .add([n1, n2, n3], { scale: [1, 1.22, 1], duration: 280, delay: a4.stagger(70), ease: \"outQuad\" }, \"finish\");\nreturn () => tl.cancel();"
+    },
+    {
+      "id": "#m4k8vn",
+      "slug": "motion-twister",
+      "category": "motion",
+      "title": "Закручивание с прилётом",
+      "tags": [
+        "twister",
+        "entrance",
+        "rotate",
+        "scale"
+      ],
+      "weight": "css",
+      "description": "Элемент влетает, закручиваясь вокруг своего угла: из точки в 360° и нулевого размера он раскручивается и разворачивается в полный размер. Акцент для появления плит и виджетов.",
+      "i18n": {
+        "en": {
+          "title": "Twisting fly-in",
+          "description": "An element flies in while twisting around its corner: from a point at 360° and zero size it unwinds and unfolds to full size. An accent for tiles and widgets appearing."
+        }
+      },
+      "html": "<div class=\"m4k8vn-stage\"><div class=\"m4k8vn-tile\">✦</div></div>",
+      "css": ".m4k8vn-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px; background: #0b0d15;\n}\n.m4k8vn-tile {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: 72px; height: 72px; border-radius: 18px;\n  font-size: 30px; color: #0b0d15;\n  background: linear-gradient(140deg, #ffd166 0%, #ff8f6e 100%);\n  box-shadow: 0 12px 26px rgba(255, 143, 110, .3);\n  animation: m4k8vn-twist 3.6s cubic-bezier(.3, .7, .3, 1) infinite;\n}\n@keyframes m4k8vn-twist {\n  0%, 28% {\n    opacity: 0;\n    transform-origin: 0 100%;\n    transform: scale(0, 0) rotate(360deg) translateY(-100%);\n  }\n  62%, 86% {\n    opacity: 1;\n    transform-origin: 100% 100%;\n    transform: scale(1, 1) rotate(0deg) translateY(0%);\n  }\n  100% {\n    opacity: 0;\n    transform-origin: 0 100%;\n    transform: scale(0, 0) rotate(360deg) translateY(-100%);\n  }\n}",
+      "js": null
+    },
+    {
+      "id": "#n5k9vm",
+      "slug": "nav-bounce-in",
+      "category": "nav",
+      "title": "Упругое меню",
+      "tags": [
+        "menu",
+        "bounce",
+        "nav",
+        "stagger"
+      ],
+      "weight": "css",
+      "description": "Пункты меню выпрыгивают каскадом при наведении: каждый пружинит серией отскоков, со смещением по очереди. Живой отклик для выпадающих списков и боковых панелей.",
+      "i18n": {
+        "en": {
+          "title": "Bouncy menu",
+          "description": "Menu items pop out in a cascade on hover: each springs through a series of rebounds, staggered one after another. Lively feedback for dropdowns and side panels.",
+          "demo": {
+            "m1": "Profile",
+            "m2": "Settings",
+            "m3": "Exit"
+          }
+        }
+      },
+      "demo": {
+        "m1": "Профиль",
+        "m2": "Настройки",
+        "m3": "Выход"
+      },
+      "html": "<div class=\"n5k9vm-stage\"><nav class=\"n5k9vm-menu\"><span class=\"n5k9vm-item n5k9vm-i1\">{{m1}}</span><span class=\"n5k9vm-item n5k9vm-i2\">{{m2}}</span><span class=\"n5k9vm-item n5k9vm-i3\">{{m3}}</span></nav></div>",
+      "css": ".n5k9vm-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #0e1120;\n}\n.n5k9vm-menu { display: grid; gap: 8px; }\n.n5k9vm-item {\n  min-width: 132px; padding: 9px 16px; border-radius: 10px;\n  background: linear-gradient(160deg, #2a3355 0%, #1d2440 100%);\n  border: 1px solid rgba(140, 170, 255, .2);\n  color: #dfe6f8; font: 600 13px/1 system-ui, sans-serif;\n  transform: scale(0); transform-origin: 50% 50%;\n}\n.n5k9vm-stage:hover .n5k9vm-item { animation: n5k9vm-pop .9s cubic-bezier(.25, .8, .35, 1) both; }\n.n5k9vm-stage:hover .n5k9vm-i2 { animation-delay: .1s; }\n.n5k9vm-stage:hover .n5k9vm-i3 { animation-delay: .2s; }\n@keyframes n5k9vm-pop {\n  0% { transform: scale(0); opacity: 0; }\n  38% { transform: scale(1); opacity: 1; }\n  55% { transform: scale(.7); }\n  72% { transform: scale(1); }\n  81% { transform: scale(.84); }\n  89% { transform: scale(1); }\n  95% { transform: scale(.95); }\n  100% { transform: scale(1); opacity: 1; }\n}",
+      "js": null
     },
     {
       "id": "#n9m4kq",
@@ -4146,6 +4306,35 @@
       "html": "<h2 class=\"t2n5kw-title\">{{title}}</h2>",
       "css": ".t2n5kw-title {\n  margin: 0; font: 800 clamp(24px, 4vw, 40px)/1.15 system-ui, sans-serif;\n  letter-spacing: -.01em; color: #e8eaf0;\n}\n.t2n5kw-title span {\n  display: inline-block; opacity: 0;\n  transform: translateY(.6em);\n  animation: t2n5kw-in .5s cubic-bezier(.22,.61,.36,1) forwards;\n}\n@keyframes t2n5kw-in {\n  to { opacity: 1; transform: translateY(0); }\n}",
       "js": "const title = root.querySelector('.t2n5kw-title');\nconst text = title.textContent;\ntitle.textContent = \"\";\nconst frag = document.createDocumentFragment();\n[...text].forEach((ch, i) => {\n  const s = document.createElement(\"span\");\n  s.textContent = ch === \" \" ? \"\\u00A0\" : ch;\n  s.style.animationDelay = (i * 35) + \"ms\";\n  frag.appendChild(s);\n});\ntitle.appendChild(frag);"
+    },
+    {
+      "id": "#t6v3wk",
+      "slug": "txt-stamp",
+      "category": "txt",
+      "title": "Штамп",
+      "tags": [
+        "stamp",
+        "text",
+        "scale",
+        "overshoot"
+      ],
+      "weight": "css",
+      "description": "Надпись врезается как штамп: выпрыгивает из точки с одним лёгким овершутом и оседает в размер. Акцент для статусов, меток и подтверждений.",
+      "i18n": {
+        "en": {
+          "title": "Stamp",
+          "description": "A label gets pressed like a stamp: it pops out of a point with a single light overshoot and settles into size. An accent for statuses, badges and confirmations.",
+          "demo": {
+            "word": "STAMP"
+          }
+        }
+      },
+      "demo": {
+        "word": "ШТАМП"
+      },
+      "html": "<div class=\"t6v3wk-stage\"><div class=\"t6v3wk-doc\"><div class=\"t6v3wk-seal\">{{word}}</div><div class=\"t6v3wk-line\"></div><div class=\"t6v3wk-line t6v3wk-short\"></div></div></div>",
+      "css": ".t6v3wk-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #10131d;\n}\n.t6v3wk-doc {\n  position: relative; width: 190px; padding: 16px 14px;\n  border-radius: 10px; background: #e9ecf4;\n  box-shadow: 0 14px 26px rgba(0, 0, 0, .45);\n}\n.t6v3wk-seal {\n  position: absolute; right: 10px; top: 8px;\n  padding: 5px 9px; border: 2.5px solid #d6455c; border-radius: 6px;\n  color: #d6455c; font: 800 12px/1 system-ui, sans-serif; letter-spacing: .08em;\n  transform-origin: 50% 50%;\n  animation: t6v3wk-stamp 3.2s cubic-bezier(.25, .9, .35, 1.2) infinite;\n}\n.t6v3wk-line { height: 6px; border-radius: 3px; background: #b9c0d4; margin-bottom: 8px; }\n.t6v3wk-short { width: 55%; margin-bottom: 0; }\n@keyframes t6v3wk-stamp {\n  0% { opacity: 0; transform: scale(0, 0) rotate(-14deg); }\n  34% { opacity: 1; transform: scale(1.14, 1.14) rotate(-14deg); }\n  46% { transform: scale(.94, .94) rotate(-14deg); }\n  56%, 84% { opacity: 1; transform: scale(1, 1) rotate(-14deg); }\n  96%, 100% { opacity: 0; transform: scale(0, 0) rotate(-14deg); }\n}",
+      "js": null
     },
     {
       "id": "#t8k4mn",
