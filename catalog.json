@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.11.0",
-  "generated": "2026-12-30T11:46:06.328Z",
+  "generated": "2026-12-30T11:56:24.387Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -2590,7 +2590,7 @@
         }
       },
       "html": "<div class=\"l9p4xc-stage\"><div class=\"l9p4xc-ring\"></div></div>",
-      "css": ".l9p4xc-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #0b0d15;\n}\n.l9p4xc-ring {\n  width: 52px; height: 52px; border-radius: 50%;\n  border: 5px solid rgba(140, 224, 179, .25);\n  border-top-color: #8ce0b3;\n  border-left-color: #6fd3c7;\n  animation: l9p4xc-breathe 2.6s ease-in-out infinite;\n}\n@keyframes l9p4xc-breathe {\n  0%, 100% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(.86); opacity: .75; }\n}",
+      "css": ".l9p4xc-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px;\n  border-radius: 10px; background: #0b0d15;\n}\n.l9p4xc-ring {\n  width: 52px; height: 52px; border-radius: 50%;\n  border: 5px solid #8ce0b3;\n  box-shadow: 0 0 18px rgba(140, 224, 179, .28);\n  animation: l9p4xc-breathe 2.6s ease-in-out infinite;\n}\n@keyframes l9p4xc-breathe {\n  0%, 100% { transform: scale(1); opacity: 1; }\n  50% { transform: scale(.86); opacity: .75; }\n}",
       "js": null
     },
     {
