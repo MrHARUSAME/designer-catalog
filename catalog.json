@@ -1,7 +1,7 @@
 {
   "version": 1,
   "catalogVersion": "1.9.0",
-  "generated": "2026-12-30T10:42:06.510Z",
+  "generated": "2026-12-30T11:01:17.677Z",
   "categories": {
     "3": "3d",
     "b": "btn",
@@ -19,6 +19,35 @@
     "d": "desktop"
   },
   "entries": [
+    {
+      "id": "#3a9k2m",
+      "slug": "3d-anime-three",
+      "category": "3d",
+      "title": "Адаптер anime.js × three.js",
+      "tags": [
+        "anime",
+        "three",
+        "webgl",
+        "adapter"
+      ],
+      "weight": "gpu",
+      "description": "Мост двух движков: anime.js дирижирует прокси-значениями, а update-колбэк перекладывает их в повороты, подъёмы и пульс mesh-объектов three.js. Так собирают фирменные 3D-сцены без единого собственного шейдера.",
+      "i18n": {
+        "en": {
+          "title": "anime.js × three.js adapter",
+          "description": "A bridge between two engines: anime.js drives proxy values while the update callback maps them onto the rotations, lifts and pulses of three.js meshes. How signature 3D scenes are assembled without a single custom shader.",
+          "demo": {
+            "errLib": "Graphics engine is not loaded"
+          }
+        }
+      },
+      "demo": {
+        "errLib": "Графический движок не загружен"
+      },
+      "html": "<div class=\"a9k2m-stage\"></div>",
+      "css": ".a9k2m-stage { width: 100%; height: 170px; overflow: hidden; border-radius: 10px; background: #0b0e17; }\n.a9k2m-stage canvas { display: block; width: 100%; height: 100%; }",
+      "js": "if (!window.anime || !window.THREE) throw new Error(d.errLib);\nconst stage = root.querySelector(\".a9k2m-stage\");\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst dpr = Math.min(window.devicePixelRatio, 2);\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(dpr);\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x0b0e17);\nconst camera = new THREE.PerspectiveCamera(45, w / h, .1, 100);\ncamera.position.set(0, 0, 7.5);\nscene.add(new THREE.AmbientLight(0x8899bb, .55));\nconst sun = new THREE.DirectionalLight(0xffffff, 1.15);\nsun.position.set(3, 4, 5);\nscene.add(sun);\nconst DEG = Math.PI / 180;\nconst mk = (geo, color, x) => {\n  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: .35, roughness: .35 }));\n  m.position.x = x;\n  scene.add(m);\n  return m;\n};\nconst ma = mk(new THREE.TorusGeometry(.55, .2, 16, 48), 0xff6e9e, -2.3);\nconst mb = mk(new THREE.BoxGeometry(.9, .9, .9), 0x6ea8ff, 0);\nconst mc = mk(new THREE.IcosahedronGeometry(.72, 0), 0xffd166, 2.3);\nconst pa = { spin: 0, lift: 0, pulse: 1 };\nconst pb = { spin: 0, lift: 0, pulse: 1 };\nconst pc = { spin: 0, lift: 0, pulse: 1 };\nconst sync = (m, p) => {\n  m.rotation.y = p.spin * DEG;\n  m.rotation.x = p.spin * .5 * DEG;\n  m.position.y = p.lift;\n  m.scale.set(p.pulse, p.pulse, p.pulse);\n};\nconst tl = anime.timeline({ loop: true })\n  .add({ targets: pa, spin: [0, 360], lift: [0, .7, 0], pulse: [1, 1.22, 1], duration: 2600, easing: \"easeInOutSine\", update: () => sync(ma, pa) })\n  .add({ targets: pb, spin: [0, -360], lift: [0, -.6, 0], pulse: [1, 1.25, 1], duration: 2600, easing: \"easeInOutSine\", update: () => sync(mb, pb) }, \"-=2200\")\n  .add({ targets: pc, spin: [0, 360], lift: [0, .65, 0], pulse: [1, 1.2, 1], duration: 2600, easing: \"easeInOutSine\", update: () => sync(mc, pc) }, \"-=2200\");\nlet raf = 0;\nconst tick = () => { renderer.render(scene, camera); raf = requestAnimationFrame(tick); };\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  tl.pause();\n  anime.remove([pa, pb, pc]);\n  ma.geometry.dispose(); ma.material.dispose();\n  mb.geometry.dispose(); mb.material.dispose();\n  mc.geometry.dispose(); mc.material.dispose();\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
+    },
     {
       "id": "#3k7d4m",
       "slug": "3d-book-cover",
@@ -213,6 +242,29 @@
       "html": "<div class=\"th35x8kp-stage\"></div>",
       "css": ".th35x8kp-stage { width: 100%; height: 170px; overflow: hidden; background: #0e1016; }\n.th35x8kp-stage canvas { display: block; width: 100%; height: 100%; }",
       "js": "if (!window.THREE) throw new Error(d.errLib);\nconst stage = root.querySelector('.th35x8kp-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(50, w / h, .1, 100);\ncamera.position.z = 4;\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(1.6, 1.6, 1.6),\n  new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: .3, roughness: .4 }),\n);\ncube.add(new THREE.LineSegments(\n  new THREE.EdgesGeometry(cube.geometry),\n  new THREE.LineBasicMaterial({ color: 0x0b0c10 }),\n));\nscene.add(cube);\nscene.add(new THREE.AmbientLight(0xffffff, .7));\nconst dl = new THREE.DirectionalLight(0xffffff, 1.1);\ndl.position.set(2, 3, 4);\nscene.add(dl);\nlet raf = 0;\nfunction tick() {\n  cube.rotation.x += .006;\n  cube.rotation.y += .009;\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
+    },
+    {
+      "id": "#3s7h2p",
+      "slug": "3d-shader-surface",
+      "category": "3d",
+      "title": "Шейдерная поверхность",
+      "tags": [
+        "surface",
+        "gradient",
+        "sheen",
+        "perspective"
+      ],
+      "weight": "css",
+      "description": "Поверхность как у шейдера: анизотропичный конический блик вращается, горячий луч скользит по наклонной плоскости — всё на CSS-переменных с @property, без WebGL. Живая фактура для карточек и хедеров.",
+      "i18n": {
+        "en": {
+          "title": "Shader surface",
+          "description": "A shader-like surface: an anisotropic conic sheen rotates while a hot highlight glides across the tilted plane — all on @property custom properties, no WebGL. Living texture for cards and headers."
+        }
+      },
+      "html": "<div class=\"s7h2p-stage\"><div class=\"s7h2p-plane\"></div></div>",
+      "css": "@property --s7h2p-a { syntax: \"<angle>\"; inherits: false; initial-value: 0deg; }\n@property --s7h2p-x { syntax: \"<percentage>\"; inherits: false; initial-value: 25%; }\n.s7h2p-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px; background: #080a12;\n  perspective: 700px;\n}\n.s7h2p-plane {\n  width: 232px; height: 128px; border-radius: 14px;\n  transform: rotateX(52deg) rotateZ(-10deg);\n  border: 1px solid rgba(140, 170, 255, .25);\n  box-shadow: 0 26px 42px rgba(0, 0, 0, .55), 0 0 32px rgba(90, 130, 255, .12);\n  background:\n    radial-gradient(circle at var(--s7h2p-x) 38%, rgba(150, 190, 255, .5) 0%, rgba(150, 190, 255, 0) 42%),\n    conic-gradient(from var(--s7h2p-a) at 50% 50%, #141826 0%, #2c3a5e 25%, #10131f 50%, #27334f 75%, #141826 100%),\n    linear-gradient(180deg, #0d1017 0%, #161c2c 100%);\n  animation: s7h2p-sweep 7s ease-in-out infinite, s7h2p-spin 11s linear infinite;\n}\n@keyframes s7h2p-sweep {\n  0%, 100% { --s7h2p-x: 22%; }\n  50% { --s7h2p-x: 78%; }\n}\n@keyframes s7h2p-spin {\n  to { --s7h2p-a: 360deg; }\n}",
+      "js": null
     },
     {
       "id": "#38n2vj",
@@ -541,6 +593,29 @@
       "html": "<div class=\"g4t8wp-stage\"></div>",
       "css": ".g4t8wp-stage { width: 100%; height: 170px; overflow: hidden; border-radius: 10px; background: #0a0c16; }\n.g4t8wp-stage canvas { display: block; width: 100%; height: 100%; }",
       "js": "if (!window.THREE) throw new Error(d.errLib);\nconst stage = root.querySelector('.g4t8wp-stage');\nconst w = stage.clientWidth || 300, h = stage.clientHeight || 170;\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nrenderer.setSize(w, h);\nstage.appendChild(renderer.domElement);\nconst scene = new THREE.Scene();\nconst camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);\nconst uniforms = {\n  uTime: { value: 0 },\n  uRes: { value: new THREE.Vector2(w, h) },\n};\nconst vertexShader = `\nvoid main() {\n  gl_Position = vec4(position, 1.0);\n}\n`;\nconst fragmentShader = `\nprecision highp float;\nuniform float uTime;\nuniform vec2 uRes;\nfloat hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat noise(vec2 p) {\n  vec2 i = floor(p); vec2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),\n             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);\n}\nfloat fbm(vec2 p) {\n  float v = 0.0; float a = 0.5;\n  for (int k = 0; k < 4; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; }\n  return v;\n}\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / uRes;\n  vec2 sun = vec2(0.5 + 0.22 * sin(uTime * 0.07), 0.60 + 0.10 * sin(uTime * 0.045 + 1.7));\n  vec2 sp = (uv - sun) * vec2(uRes.x / uRes.y, 1.0);\n  float d = length(sp);\n  float dayness = 0.5 + 0.5 * sin(uTime * 0.03);\n  vec3 top = mix(vec3(0.14, 0.14, 0.36), vec3(0.19, 0.42, 0.78), dayness);\n  vec3 hor = mix(vec3(0.97, 0.55, 0.34), vec3(0.78, 0.86, 0.94), dayness);\n  vec3 col = mix(hor, top, pow(clamp(uv.y * 1.15, 0.0, 1.0), 0.75));\n  col += vec3(1.0, 0.95, 0.80) * smoothstep(0.045, 0.020, d) * 1.2;\n  col += vec3(1.0, 0.75, 0.45) * exp(-d * 6.0) * 0.55;\n  float cl = fbm(vec2(uv.x * 3.0 + uTime * 0.02, uv.y * 5.0 - uTime * 0.008));\n  cl = smoothstep(0.55, 0.78, cl) * smoothstep(0.12, 0.42, uv.y)\n     * (1.0 - smoothstep(0.75, 1.0, uv.y) * 0.5);\n  vec3 cloudCol = mix(vec3(1.0, 0.82, 0.66), vec3(1.0), dayness);\n  col = mix(col, cloudCol, cl * 0.55);\n  col *= 1.0 - 0.25 * length(uv - 0.5);\n  gl_FragColor = vec4(col, 1.0);\n}\n`;\nconst mat = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });\nconst geo = new THREE.PlaneGeometry(2, 2);\nscene.add(new THREE.Mesh(geo, mat));\nconst clock = new THREE.Clock();\nlet raf = 0;\nfunction tick() {\n  uniforms.uTime.value = clock.getElapsedTime();\n  renderer.render(scene, camera);\n  raf = requestAnimationFrame(tick);\n}\ntick();\nreturn () => {\n  cancelAnimationFrame(raf);\n  geo.dispose();\n  mat.dispose();\n  renderer.dispose();\n  renderer.domElement.remove();\n};"
+    },
+    {
+      "id": "#g5r2fc",
+      "slug": "bg-rack-focus",
+      "category": "bg",
+      "title": "Перевод фокуса",
+      "tags": [
+        "blur",
+        "depth",
+        "focus",
+        "bokeh"
+      ],
+      "weight": "css",
+      "description": "Киношный перевод фокуса: резкость последовательно переезжает с заднего плана на средний и передний, а расфокусированные слои расплываются гауссовым blur и слегка растут. Приём глубины для обоев и hero-секций.",
+      "i18n": {
+        "en": {
+          "title": "Rack focus",
+          "description": "Cinematic rack focus: sharpness travels from the back plane to the mid and front layers while defocused layers melt into gaussian blur and swell slightly. A depth move for wallpapers and hero sections."
+        }
+      },
+      "html": "<div class=\"g5r2fc-stage\"><div class=\"g5r2fc-layer g5r2fc-back\"></div><div class=\"g5r2fc-layer g5r2fc-mid\"></div><div class=\"g5r2fc-layer g5r2fc-front\"></div><div class=\"g5r2fc-vignette\"></div></div>",
+      "css": ".g5r2fc-stage {\n  position: relative; width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px;\n  background: linear-gradient(180deg, #10142a 0%, #0a0d1c 100%);\n}\n.g5r2fc-layer { position: absolute; animation: g5r2fc-pull 12s ease-in-out infinite; }\n.g5r2fc-back {\n  right: 12%; top: 13%; width: 74px; height: 74px; border-radius: 50%;\n  background: radial-gradient(circle at 38% 34%, #ffe9c4 0%, #f2b46a 72%);\n}\n.g5r2fc-mid {\n  left: 16%; top: 33%; width: 122px; height: 78px; border-radius: 12px;\n  background: linear-gradient(140deg, #5a7bd8 0%, #35509e 100%);\n  animation-delay: -8s;\n}\n.g5r2fc-front {\n  right: 20%; bottom: 15%; width: 54px; height: 54px; border-radius: 16px;\n  background: linear-gradient(140deg, #ff9d6e 0%, #e2603f 100%);\n  animation-delay: -4s;\n}\n.g5r2fc-vignette {\n  position: absolute; inset: 0; pointer-events: none;\n  background: radial-gradient(120% 95% at 50% 45%, transparent 52%, rgba(0, 0, 0, .55) 100%);\n}\n@keyframes g5r2fc-pull {\n  0%, 26% { filter: blur(0); transform: scale(1); }\n  34%, 92% { filter: blur(5px); transform: scale(1.04); }\n  100% { filter: blur(0); transform: scale(1); }\n}",
+      "js": null
     },
     {
       "id": "#g9x4mk",
@@ -1356,6 +1431,41 @@
       "js": null
     },
     {
+      "id": "#f4d8bk",
+      "slug": "form-dialog-blur",
+      "category": "form",
+      "title": "Блюр под диалогом",
+      "tags": [
+        "dialog",
+        "modal",
+        "backdrop",
+        "blur"
+      ],
+      "weight": "css",
+      "description": "Модальное окно над живой сценой: пока оно закрыто, всё в резкости, а под scrim'ом включается backdrop-filter и фон плывёт. Как BackdropFilter у Flutter — фокус на окне, чистый CSS без JS.",
+      "i18n": {
+        "en": {
+          "title": "Dialog backdrop blur",
+          "description": "A modal over a living scene: everything stays sharp until the scrim switches on backdrop-filter and the background melts. Like Flutter's BackdropFilter — focus on the window, pure CSS, no JS.",
+          "demo": {
+            "open": "Open dialog",
+            "title": "Dialog over the scene",
+            "text": "The world behind melts away — focus stays on the window.",
+            "close": "Close"
+          }
+        }
+      },
+      "demo": {
+        "open": "Открыть диалог",
+        "title": "Диалог поверх сцены",
+        "text": "Мир за окном расплывается — фокус остаётся на окне.",
+        "close": "Закрыть"
+      },
+      "html": "<div class=\"f4d8bk-desk\"><input class=\"f4d8bk-input\" type=\"checkbox\" id=\"f4d8bk-t\"><div class=\"f4d8bk-scene\"></div><label class=\"f4d8bk-open\" for=\"f4d8bk-t\">{{open}}</label><label class=\"f4d8bk-scrim\" for=\"f4d8bk-t\"></label><div class=\"f4d8bk-dialog\" role=\"dialog\" aria-label=\"{{title}}\"><div class=\"f4d8bk-h\">{{title}}</div><p class=\"f4d8bk-p\">{{text}}</p><label class=\"f4d8bk-close\" for=\"f4d8bk-t\">{{close}}</label></div></div>",
+      "css": ".f4d8bk-desk {\n  position: relative; width: 100%; height: 170px;\n  overflow: hidden; border-radius: 10px;\n}\n.f4d8bk-input { position: absolute; width: 1px; height: 1px; opacity: 0; }\n.f4d8bk-scene {\n  position: absolute; inset: 0;\n  background:\n    radial-gradient(circle at 20% 28%, #ff8f6e 0 12%, transparent 13%),\n    radial-gradient(circle at 76% 20%, #58a6ff 0 14%, transparent 15%),\n    radial-gradient(circle at 62% 76%, #ffd166 0 10%, transparent 11%),\n    radial-gradient(circle at 30% 80%, #7bd88f 0 9%, transparent 10%),\n    linear-gradient(160deg, #232a4d 0%, #12142a 100%);\n}\n.f4d8bk-open {\n  position: absolute; left: 50%; top: 50%; z-index: 3;\n  transform: translate(-50%, -50%);\n  padding: 9px 18px; border-radius: 999px;\n  background: #eef2ff; color: #14161f;\n  font: 600 13px/1 system-ui, sans-serif; cursor: pointer;\n  transition: transform .2s ease;\n}\n.f4d8bk-open:hover { transform: translate(-50%, -50%) scale(1.06); }\n.f4d8bk-input:focus-visible ~ .f4d8bk-open {\n  outline: 2px solid #7fb4ff; outline-offset: 3px;\n}\n.f4d8bk-scrim {\n  position: absolute; inset: 0; z-index: 4;\n  background: rgba(8, 10, 18, .25);\n  opacity: 0; pointer-events: none;\n  transition: opacity .35s ease;\n}\n.f4d8bk-dialog {\n  position: absolute; left: 50%; top: 50%; z-index: 5;\n  width: 212px; padding: 14px 16px; border-radius: 12px;\n  background: rgba(20, 23, 34, .92); color: #e8ecf8;\n  transform: translate(-50%, -46%) scale(.9);\n  opacity: 0; pointer-events: none;\n  transition: transform .35s cubic-bezier(.2, .9, .3, 1.15), opacity .3s ease;\n}\n.f4d8bk-h { font: 700 14px/1.2 system-ui, sans-serif; margin-bottom: 6px; }\n.f4d8bk-p { margin: 0 0 10px; font: 400 12px/1.45 system-ui, sans-serif; color: #aeb6cc; }\n.f4d8bk-close {\n  display: inline-block; padding: 7px 14px; border-radius: 8px;\n  background: #3b4368; color: #eef2ff;\n  font: 600 12px/1 system-ui, sans-serif; cursor: pointer;\n}\n.f4d8bk-input:checked ~ .f4d8bk-scrim {\n  opacity: 1; pointer-events: auto;\n  -webkit-backdrop-filter: blur(9px) saturate(1.1);\n  backdrop-filter: blur(9px) saturate(1.1);\n}\n.f4d8bk-input:checked ~ .f4d8bk-dialog {\n  opacity: 1; pointer-events: auto;\n  transform: translate(-50%, -50%) scale(1);\n}",
+      "js": null
+    },
+    {
       "id": "#f8h3jd",
       "slug": "form-floating-label",
       "category": "form",
@@ -1585,6 +1695,29 @@
       "js": null
     },
     {
+      "id": "#v2k8ca",
+      "slug": "fx-chromatic-aberration",
+      "category": "fx",
+      "title": "Хроматическая аберрация",
+      "tags": [
+        "chromatic",
+        "aberration",
+        "rgb",
+        "optics"
+      ],
+      "weight": "css",
+      "description": "Оптическая аберрация объектива: контур эмблемы расщепляется на RGB-каналы, они расползаются в стороны и собираются обратно. Приём для промо-баннеров и ретро-футуристичных заголовков.",
+      "i18n": {
+        "en": {
+          "title": "Chromatic aberration",
+          "description": "Lens-style chromatic aberration: an emblem outline splits into RGB channels that drift apart and snap back together. A move for promo banners and retro-futurist headers."
+        }
+      },
+      "html": "<div class=\"v2k8ca-stage\"><div class=\"v2k8ca-mark\"><div class=\"v2k8ca-layer v2k8ca-r\"></div><div class=\"v2k8ca-layer v2k8ca-g\"></div><div class=\"v2k8ca-layer v2k8ca-b\"></div><div class=\"v2k8ca-core\"></div></div></div>",
+      "css": ".v2k8ca-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; overflow: hidden;\n  border-radius: 10px; background: #07080d;\n}\n.v2k8ca-mark { position: relative; width: 92px; height: 92px; }\n.v2k8ca-layer, .v2k8ca-core { position: absolute; inset: 0; border-radius: 50%; }\n.v2k8ca-layer { border: 5px solid; mix-blend-mode: screen; }\n.v2k8ca-r { border-color: rgba(255, 42, 77, .9); animation: v2k8ca-r 4.6s ease-in-out infinite; }\n.v2k8ca-g { border-color: rgba(64, 255, 140, .8); animation: v2k8ca-g 4.6s ease-in-out infinite; }\n.v2k8ca-b { border-color: rgba(64, 132, 255, .9); animation: v2k8ca-b 4.6s ease-in-out infinite; }\n.v2k8ca-core {\n  border: 5px solid #eef2ff;\n  box-shadow: 0 0 18px rgba(238, 242, 255, .25);\n  animation: v2k8ca-core 4.6s ease-in-out infinite;\n}\n.v2k8ca-core::after {\n  content: \"\"; position: absolute; inset: 37px;\n  border-radius: 50%;\n  background: radial-gradient(circle, #eef2ff 0 42%, transparent 43%);\n}\n@keyframes v2k8ca-r {\n  0%, 100% { transform: translate(0, 0); filter: blur(0); }\n  30% { transform: translate(-7px, 3px); filter: blur(.6px); }\n  55% { transform: translate(-4px, 5px); filter: blur(.3px); }\n  80% { transform: translate(-8px, 1px); filter: blur(.6px); }\n}\n@keyframes v2k8ca-g {\n  0%, 100% { transform: translate(0, 0); filter: blur(0); }\n  30% { transform: translate(2px, -5px); filter: blur(.4px); }\n  55% { transform: translate(-2px, -6px); }\n  80% { transform: translate(3px, -4px); filter: blur(.4px); }\n}\n@keyframes v2k8ca-b {\n  0%, 100% { transform: translate(0, 0); filter: blur(0); }\n  30% { transform: translate(7px, -3px); filter: blur(.6px); }\n  55% { transform: translate(4px, -5px); filter: blur(.3px); }\n  80% { transform: translate(8px, -1px); filter: blur(.6px); }\n}\n@keyframes v2k8ca-core {\n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.04); }\n}",
+      "js": null
+    },
+    {
       "id": "#v2h8mk",
       "slug": "fx-click-hold",
       "category": "fx",
@@ -1701,6 +1834,29 @@
       "html": "<svg class=\"v2c6rw-svg\" viewBox=\"0 0 96 96\" aria-hidden=\"true\">\n  <circle class=\"v2c6rw-ring\" cx=\"48\" cy=\"48\" r=\"40\" />\n  <path class=\"v2c6rw-check\" d=\"M30 50 L44 64 L68 34\" />\n</svg>",
       "css": ".v2c6rw-svg { width: 120px; height: 120px; }\n.v2c6rw-ring { fill: none; stroke: #23262e; stroke-width: 6; }\n.v2c6rw-check {\n  fill: none; stroke: #7dd3a0; stroke-width: 8;\n  stroke-linecap: round; stroke-linejoin: round;\n}",
       "js": "if (!window.animejs4) throw new Error(d.errLib);\nconst a4 = window.animejs4;\nconst [check] = a4.svg.createDrawable(root.querySelector(\".v2c6rw-check\"));\na4.animate(check, {\n  draw: [\"0 0\", \"0 1\"],\n  duration: 1100,\n  ease: \"inOutQuad\",\n  loop: true,\n  alternate: true,\n});"
+    },
+    {
+      "id": "#v6k4ra",
+      "slug": "fx-filter-grading",
+      "category": "fx",
+      "title": "Грейдинг-чейн фильтра",
+      "tags": [
+        "filter",
+        "grading",
+        "color",
+        "shadow"
+      ],
+      "weight": "css",
+      "description": "Пакетная обработка кадра одной декларацией filter(): яркость, контраст, насыщенность, оттенок и тень перетекает из закатного grade в усиленный и ночной. Как MultiEffect в Qt — всё свойством-цепочкой, без библиотек.",
+      "i18n": {
+        "en": {
+          "title": "Filter-chain grading",
+          "description": "Batch frame grading in a single filter() declaration: brightness, contrast, saturation, hue and shadow flow from a sunset grade into a boosted and a night one. Like Qt's MultiEffect — one property chain, no libraries."
+        }
+      },
+      "html": "<div class=\"v6k4ra-stage\"><div class=\"v6k4ra-photo\"></div></div>",
+      "css": ".v6k4ra-stage {\n  display: grid; place-items: center;\n  width: 100%; height: 170px; border-radius: 10px; background: #0b0d13;\n}\n.v6k4ra-photo {\n  width: 224px; height: 128px; border-radius: 8px;\n  background:\n    radial-gradient(circle at 72% 30%, #ffe9b8 0 8%, rgba(255, 233, 184, 0) 9%),\n    linear-gradient(155deg, rgba(0, 0, 0, 0) 55%, #1d1430 55.5%, #150e26 72%, rgba(0, 0, 0, 0) 72.5%),\n    linear-gradient(205deg, rgba(0, 0, 0, 0) 62%, #241a3a 62.5%, #1a1230 78%, rgba(0, 0, 0, 0) 78.5%),\n    linear-gradient(180deg, #2b1a4d 0%, #7a3b6e 38%, #e8734a 72%, #f7b267 100%);\n  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);\n  animation: v6k4ra-grade 9s ease-in-out infinite;\n}\n@keyframes v6k4ra-grade {\n  0%, 100% {\n    filter: brightness(1) saturate(1) contrast(1) hue-rotate(0deg)\n      drop-shadow(0 10px 22px rgba(0, 0, 0, .45));\n  }\n  33% {\n    filter: brightness(1.12) saturate(1.55) contrast(1.06) hue-rotate(-12deg)\n      drop-shadow(0 12px 26px rgba(255, 122, 61, .38));\n  }\n  66% {\n    filter: brightness(.62) saturate(.8) contrast(1.3) hue-rotate(200deg)\n      drop-shadow(0 8px 18px rgba(30, 70, 140, .5));\n  }\n}",
+      "js": null
     },
     {
       "id": "#v8t5hs",
@@ -1905,6 +2061,29 @@
       },
       "html": "<span class=\"v7k8ms-tag\">\n  <span class=\"v7k8ms-star\"></span>\n  <span>{{label}}</span>\n</span>",
       "css": ".v7k8ms-tag {\n  display: inline-flex; align-items: center; gap: 10px;\n  padding: 10px 20px; border-radius: 10px;\n  border: 1px solid #4a3a1a; background: #241c0d;\n  color: #ffd76a; font-size: 14px; font-weight: 700; letter-spacing: .04em;\n  animation: v7k8ms-tin 1.2s linear both;\n}\n.v7k8ms-star {\n  width: 10px; height: 10px; border-radius: 50%;\n  background: #ffc857; box-shadow: 0 0 10px rgba(255, 200, 87, .8);\n}\n@keyframes v7k8ms-tin {\n  0% { opacity: 0; transform: scale(1, 1) translateY(900%); }\n  50%, 70%, 90% { opacity: 1; transform: scale(1.1, 1.1) translateY(0); }\n  60%, 80%, 100% { opacity: 1; transform: scale(1, 1) translateY(0); }\n}",
+      "js": null
+    },
+    {
+      "id": "#v3v9kp",
+      "slug": "fx-vector-loop",
+      "category": "fx",
+      "title": "Векторная петля",
+      "tags": [
+        "svg",
+        "vector",
+        "loop",
+        "squash"
+      ],
+      "weight": "css",
+      "description": "Классика векторной анимации в духе After Effects: мяч прыгает со squash & stretch, тень дышит в противофазе, пунктирное кольцо со спутником вращаются. Всё на чистом SVG и CSS — готовая петля без Lottie.",
+      "i18n": {
+        "en": {
+          "title": "Vector loop",
+          "description": "Vector-animation classics in the After Effects spirit: a ball bounces with squash & stretch while the shadow breathes in counter-phase and a dashed ring with its moon spins. Pure SVG and CSS — a ready loop without Lottie."
+        }
+      },
+      "html": "<svg class=\"v3v9kp-art\" viewBox=\"0 0 220 150\" aria-hidden=\"true\"><ellipse class=\"v3v9kp-shadow\" cx=\"66\" cy=\"124\" rx=\"22\" ry=\"5\"/><circle class=\"v3v9kp-ball\" cx=\"66\" cy=\"100\" r=\"15\"/><circle class=\"v3v9kp-ring\" cx=\"158\" cy=\"75\" r=\"30\"/><g class=\"v3v9kp-orbit\"><circle class=\"v3v9kp-moon\" cx=\"158\" cy=\"45\" r=\"5\"/></g></svg>",
+      "css": ".v3v9kp-art {\n  display: block; width: 100%; height: 170px;\n  border-radius: 10px; background: #0b0d13;\n}\n.v3v9kp-ball {\n  fill: #ffa06e;\n  transform-box: fill-box; transform-origin: 50% 100%;\n  animation: v3v9kp-ball 1.6s cubic-bezier(.36, 0, .64, 1) infinite;\n}\n.v3v9kp-shadow {\n  fill: rgba(0, 0, 0, .55);\n  transform-box: fill-box; transform-origin: 50% 50%;\n  animation: v3v9kp-shadow 1.6s cubic-bezier(.36, 0, .64, 1) infinite;\n}\n.v3v9kp-ring {\n  fill: none; stroke: #7fb4ff; stroke-width: 3; stroke-dasharray: 12 9;\n  transform-box: view-box; transform-origin: 158px 75px;\n  animation: v3v9kp-spin 7s linear infinite;\n}\n.v3v9kp-orbit {\n  transform-box: view-box; transform-origin: 158px 75px;\n  animation: v3v9kp-spin 4.2s linear infinite;\n}\n.v3v9kp-moon { fill: #ffd166; }\n@keyframes v3v9kp-ball {\n  0% { transform: translateY(0) scale(1.28, .72); }\n  12% { transform: translateY(-16px) scale(.92, 1.12); }\n  45% { transform: translateY(-64px) scale(1, 1); }\n  78% { transform: translateY(-14px) scale(.94, 1.08); }\n  90%, 100% { transform: translateY(0) scale(1.28, .72); }\n}\n@keyframes v3v9kp-shadow {\n  0%, 90%, 100% { transform: scaleX(1.3); opacity: .55; }\n  45% { transform: scaleX(.68); opacity: .22; }\n}\n@keyframes v3v9kp-spin {\n  to { transform: rotate(360deg); }\n}",
       "js": null
     },
     {
