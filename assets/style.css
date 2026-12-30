@@ -329,3 +329,20 @@ body.home .layout { grid-template-columns: 1fr; }
   #site-footer { height: auto; padding: 8px 12px; }
   .site-footer-line { flex-wrap: wrap; white-space: normal; justify-content: center; }
 }
+
+/* prefers-reduced-motion: CSS-анимации и переходы интерфейса сворачиваются
+   в конечное состояние. Демо-сцена (.stage) — контент каталога, а не хром:
+   эффекты карточек играют всегда. JS/GPU-демо (canvas/WebGL) тоже работают. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.stage, .stage *) {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  *:not(.stage, .stage *)::before,
+  *:not(.stage, .stage *)::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
